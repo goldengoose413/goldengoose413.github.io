@@ -152,7 +152,7 @@ var HUBROOT='https://goldengoose413.com/';
 var HUBMEDIA=HUBROOT+'games/goose/media/videos/';
 var SONGS=['money-dont-spend-it-all','money-sharing-circle','money-patience-pays','money-little-investor','money-smart-choices','money-waiting-game','money-needs-vs-wants','money-try-again-tomorrow'].map(function(n){return HUBROOT+n+'.mp3'});
 var CELEB=['golden-goose-homerun','tetris-1','tetris-2'].map(function(n){return HUBMEDIA+n+'.mp4'});
-var CLIP_BEST=HUBMEDIA+'golden-goose-homerun.mp4',CLIP_TRY=HUBMEDIA+'tetris-fifth.mp4';
+var CLIP_BEST=HUBMEDIA+'golden-goose-homerun.mp4',CLIP_TRY=HUBROOT+'daniel-noah-keep-trying.mp4';
 var music=new Audio();music.preload='none';music.volume=.35;
 var song=Math.floor(Math.random()*SONGS.length),songFails=0,musicWanted=false,musicGone=false,clipSound=false;
 function musicPlay(){
@@ -531,7 +531,7 @@ function gameOver(){
   if(isBest){best=sc;store.best=best}
   store.totalEggs=totalEggs;persist();
   $('overTitle').textContent=isBest&&sc>0?'New best! ★':'Oops! Bump!';
-  $('overMsg').textContent=isBest&&sc>0?'You’re a super runner!':(G.eggs>=10?'So many eggs — great run!':'Nice try! Run again?');
+  $('overMsg').textContent=isBest&&sc>0?'You’re a super runner!':'Keep trying, keep trying!';
   $('oScore').textContent=sc;$('oEggs').textContent=G.eggs;$('oBest').textContent=best;
   hideCeleb();
   ovid.src=(isBest&&sc>0)?CLIP_BEST:CLIP_TRY;$('overBtn').textContent='Skip ✕';ocard.hidden=true;
