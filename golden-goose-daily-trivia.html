@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<title>Golden Goose Daily Trivia · The Golden Goose of Springfield</title>
+<style>
+:root{--bg:#0a0a0a;--surface:#161410;--line:rgba(217,164,33,.45);--line-soft:rgba(245,239,221,.16);--gold:#d9a421;--gold-light:#f2cd6b;--gold-deep:#8a6410;--cream:#f5efdd;--muted:#cfc7ae;--good:#3ecf6e;--bad:#e5484d;--radius:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--cream);font-family:"Cinzel",Georgia,"Times New Roman",serif}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(900px 500px at 50% -10%,rgba(217,164,33,.28),transparent 70%),radial-gradient(600px 400px at 100% 100%,rgba(217,164,33,.12),transparent 70%),var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);user-select:none;-webkit-user-select:none}
+.wrap{max-width:640px;margin:0 auto;padding:14px 16px 28px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 10px;border-bottom:1px solid var(--line-soft)}
+header.top a{white-space:nowrap;color:var(--gold-light);text-decoration:none;font:600 14px/1 system-ui,sans-serif;padding:10px 6px}
+header.top .brand{font-weight:700;letter-spacing:.14em;font-size:12px;color:var(--gold);text-transform:uppercase;text-align:right}
+.screen{display:none;flex:1;flex-direction:column}
+.screen.active{display:flex}
+h1{font-size:clamp(28px,8vw,44px);line-height:1.05;margin:14px 0 6px;text-align:center;background:linear-gradient(180deg,#fff2b3,#d9a421 55%,#8a6410);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.03em}
+.sub{text-align:center;color:var(--muted);font:italic 500 16px/1.4 "Playfair Display",Georgia,serif;margin:0 0 14px}
+.goose{display:block;margin:6px auto 0;width:min(40vw,150px);height:auto;filter:drop-shadow(0 6px 18px rgba(217,164,33,.45))}
+.card{background:linear-gradient(180deg,#1b1810,var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:0 0 0 1px rgba(0,0,0,.6) inset,0 10px 30px rgba(0,0,0,.5)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{text-align:center;padding:10px 4px}
+.stat b{display:block;font-size:26px;color:var(--gold-light)}
+.stat span{font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.btn{display:block;width:100%;min-height:58px;border-radius:var(--radius);border:1px solid var(--gold);padding:14px 18px;font-weight:700;font-size:18px;letter-spacing:.06em;text-transform:uppercase;color:#1b1203;background:linear-gradient(180deg,#fff0a8,#f2cd6b 40%,#d9a421 75%,#a87710);box-shadow:0 4px 0 #6d4b08,0 10px 24px rgba(217,164,33,.25);margin:8px 0;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6d4b08}
+.btn.ghost{background:transparent;color:var(--gold-light);box-shadow:none;border:1px solid var(--line)}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn[disabled]{opacity:.55}
+.note{color:var(--muted);font:500 13px/1.4 system-ui,sans-serif;text-align:center;margin:8px 0}
+/* quiz */
+.hud{display:flex;align-items:center;justify-content:space-between;font:700 14px system-ui,sans-serif;color:var(--gold-light);padding:10px 0 6px;letter-spacing:.05em}
+.hud .score{font-size:18px}
+.bar{height:12px;border-radius:99px;background:#241f12;border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#f2cd6b,#d9a421);transform-origin:left;transition:none}
+.bar.low i{background:linear-gradient(90deg,#ff8a5c,#e5484d)}
+.cat{margin:16px 0 4px;text-align:center;font:700 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.q{font-size:clamp(20px,5.6vw,28px);line-height:1.25;text-align:center;margin:6px 0 14px;font-weight:700;min-height:3.8em;display:flex;align-items:center;justify-content:center}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;text-align:left;padding:12px 14px;border-radius:var(--radius);border:1.5px solid var(--line);background:linear-gradient(180deg,#1d1a11,#13110c);color:var(--cream);font-size:clamp(16px,4.6vw,20px);font-weight:600;line-height:1.2;transition:transform .08s,border-color .15s,background .15s}
+.opt .k{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--gold-deep);color:#fff4c4;font:800 15px system-ui,sans-serif}
+.opt:active{transform:scale(.985)}
+@media (hover:hover){.opt:not([disabled]):hover{border-color:var(--gold-light);background:linear-gradient(180deg,#26210f,#17140b)}}
+.opt.right{border-color:var(--good);background:linear-gradient(180deg,#14351f,#0e2315)}
+.opt.right .k{background:var(--good);color:#04200e}
+.opt.wrong{border-color:var(--bad);background:linear-gradient(180deg,#3a1517,#240d0f)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt.dim{opacity:.5}
+.fb{min-height:46px;text-align:center;font:700 17px system-ui,sans-serif;margin:12px 0 0;color:var(--gold-light)}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.fb small{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+/* end */
+.big{font-size:clamp(54px,18vw,92px);text-align:center;font-weight:900;margin:8px 0 0;background:linear-gradient(180deg,#fff2b3,#d9a421 60%,#8a6410);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.dots{display:flex;gap:6px;justify-content:center;margin:12px 0;flex-wrap:wrap;font-size:24px}
+.rank{text-align:center;font:italic 600 20px "Playfair Display",Georgia,serif;color:var(--gold-light);margin:6px 0 4px}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);background:#000;border:1px solid var(--gold);color:var(--gold-light);padding:12px 18px;border-radius:99px;font:700 14px system-ui,sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#copybox{display:none;width:100%;min-height:110px;margin:8px 0;background:#000;color:var(--cream);border:1px solid var(--gold);border-radius:10px;padding:10px;font:14px/1.4 system-ui,sans-serif;user-select:text;-webkit-user-select:text}
+.sparkle{position:fixed;pointer-events:none;font-size:22px;animation:fall 1.8s ease-in forwards;z-index:8}
+@keyframes fall{from{transform:translateY(-20px) rotate(0);opacity:1}to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+
+/* media */
+.mbtn{font:700 13px/1 system-ui,sans-serif;color:var(--gold-light);background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 14px;white-space:nowrap}
+.mbtn[aria-pressed="false"]{color:var(--muted);border-color:var(--line-soft)}
+.mbtn:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.clip{position:relative;margin:10px auto 6px;width:min(100%,260px);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 8px 24px rgba(0,0,0,.55),0 0 18px rgba(217,164,33,.25)}
+.clip[hidden]{display:none}
+.clip video{display:block;width:100%;max-height:30vh;object-fit:contain;background:#000}
+.clip .cbtn{position:absolute;right:6px;bottom:6px;min-height:44px;min-width:44px;padding:0 12px;border-radius:99px;border:1px solid var(--gold);background:rgba(0,0,0,.72);color:var(--gold-light);font:700 13px system-ui,sans-serif}
+.clip .cap{position:absolute;left:0;right:0;top:0;padding:4px 8px;font:700 11px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff4c4;background:linear-gradient(180deg,rgba(0,0,0,.7),transparent);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.sparkle{display:none}*{transition:none!important}}
+@media (max-height:640px){.goose{width:80px}.q{min-height:3em;margin-bottom:8px}.opt{min-height:54px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a href="../kids-corner.html" id="backlink" onclick="return goBack(event)">← Games</a><button class="mbtn" id="btnMusic" type="button" aria-pressed="true" aria-label="Music on">♫ Music on</button></header>
+  <div class="brandline" style="text-align:center;font:700 11px system-ui,sans-serif;letter-spacing:.16em;color:var(--gold);text-transform:uppercase;padding:8px 0 0">The Golden Goose of Springfield</div>
+
+  <section id="home" class="screen active" aria-label="Home">
+    <svg class="goose" viewBox="0 0 240 220" aria-hidden="true">
+      <defs><linearGradient id="gg" x1="60" y1="55" x2="180" y2="195" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4bb"/><stop offset=".35" stop-color="#edcc72"/><stop offset=".64" stop-color="#bf882b"/><stop offset=".84" stop-color="#f8dc87"/><stop offset="1" stop-color="#93601b"/></linearGradient></defs>
+      <ellipse cx="117" cy="205" rx="72" ry="6" fill="#d9a421" opacity=".2"/>
+      <path d="M103 174l-4 22-17 5h30l-4-6 5-21M139 174l5 22-12 5h29l-11-7-1-24" fill="url(#gg)" stroke="#8c601f" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M46 123l-22-18 8 31c4 29 35 48 76 48 33 0 55-11 62-35 7-23-8-41-7-61 0-10 5-16 14-16 15 0 24-7 24-18 0-13-10-21-24-21-20 0-32 16-32 38 0 21 9 38 6 48-3 9-12 11-24 8-29-9-58-8-81-4Z" fill="url(#gg)" stroke="#8c601f" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M197 51l23 9-24 7c4-5 4-10 1-16Z" fill="#c8801f" stroke="#80521b" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="187" cy="42" r="3.6" fill="#1b1203"/>
+      <path d="M170 24l5-14 8 9 8-11 6 14z" fill="#fff0a8" stroke="#a87710" stroke-width="2" stroke-linejoin="round"/>
+    </svg>
+    <h1>Golden Goose<br>Daily Trivia</h1>
+    <p class="sub">Ten questions. Fifteen seconds each. One new set every day.</p>
+    <div class="clip" id="introClip" hidden><video id="introVid" muted playsinline loop preload="none" aria-label="Daniel the Golden Goose welcomes you"></video><span class="cap">Daniel says hi</span><button class="cbtn" id="introBtn" type="button">🔊 Hear it</button></div>
+    <div class="card stats" style="padding:6px">
+      <div class="stat"><b id="sStreak">0</b><span>Day streak 🔥</span></div>
+      <div class="stat"><b id="sBest">0</b><span>Best score</span></div>
+      <div class="stat"><b id="sToday">—</b><span>Today</span></div>
+    </div>
+    <button class="btn" id="btnDaily">Play today’s trivia</button>
+    <button class="btn ghost" id="btnPractice">Play practice round</button>
+    <p class="note" id="homeNote">Everyone gets the same ten questions each day. Practice rounds are random and don’t count toward your streak.</p>
+    <p class="note">No sign-up. Your scores stay on this device. Works offline.</p>
+  </section>
+
+  <section id="quiz" class="screen" aria-label="Quiz">
+    <div class="hud"><span id="qnum">Question 1 / 10</span><span class="score" id="score">0</span><span id="mode">Daily</span></div>
+    <div class="bar" id="bar" role="progressbar" aria-label="Time left" aria-valuemin="0" aria-valuemax="15"><i id="barfill"></i></div>
+    <div class="cat" id="cat"></div>
+    <div class="q" id="q" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn" id="btnNext" style="display:none">Next →</button>
+  </section>
+
+  <section id="end" class="screen" aria-label="Results">
+    <h1 id="endTitle">Great round!</h1>
+    <div class="big" id="endScore">0</div>
+    <p class="note" style="margin-top:2px">points</p>
+    <p class="rank" id="endRank"></p>
+    <div class="clip" id="resultClip" hidden><video id="resultVid" playsinline preload="none" aria-label="Daniel the Golden Goose reacts to your score"></video><span class="cap" id="resultCap">Daniel’s reaction</span><button class="cbtn" id="resultBtn" type="button">Skip ✕</button></div>
+    <div class="dots" id="endDots"></div>
+    <div class="card stats" style="padding:6px">
+      <div class="stat"><b id="eCorrect">0/10</b><span>Correct</span></div>
+      <div class="stat"><b id="eStreak">0</b><span>Day streak 🔥</span></div>
+      <div class="stat"><b id="eBest">0</b><span>Best score</span></div>
+    </div>
+    <p class="note" id="endNote"></p>
+    <button class="btn" id="btnShare">Share score</button>
+    <textarea id="copybox" readonly aria-label="Score text to copy"></textarea>
+    <button class="btn ghost" id="btnPractice2">Play practice round</button>
+    <button class="btn ghost" id="btnHome">Home</button>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// c: M music, F movies/TV, P Puerto Rico, S Springfield/MA/New England, G general
+// [cat, question, CORRECT, wrong1, wrong2, wrong3]
+var BANK = [
+// ---------- MUSIC ----------
+["M","Which artist's 2004 hit “Gasolina” helped bring reggaeton to a worldwide audience?","Daddy Yankee","Don Omar","Wisin","Tego Calderón"],
+["M","Which singer teamed up with Daddy Yankee on the 2017 smash “Despacito”?","Luis Fonsi","Ricky Martin","Marc Anthony","Enrique Iglesias"],
+["M","In which Puerto Rican town was Bad Bunny raised?","Vega Baja","Ponce","Mayagüez","Caguas"],
+["M","Which band released “Bohemian Rhapsody” in 1975?","Queen","The Rolling Stones","Led Zeppelin","Pink Floyd"],
+["M","Which band recorded “Stairway to Heaven”?","Led Zeppelin","Deep Purple","The Who","Black Sabbath"],
+["M","In which English city did The Beatles form?","Liverpool","London","Manchester","Birmingham"],
+["M","Which artist released the 1982 album “Thriller”?","Michael Jackson","Prince","Stevie Wonder","Lionel Richie"],
+["M","In which New York City borough did hip-hop begin in the 1970s?","The Bronx","Brooklyn","Queens","Staten Island"],
+["M","Who sings the chorus of Jay-Z’s “Empire State of Mind”?","Alicia Keys","Beyoncé","Rihanna","Mary J. Blige"],
+["M","Eminem’s “Lose Yourself” was written for which 2002 film?","8 Mile","Training Day","Boyz n the Hood","Save the Last Dance"],
+["M","Who is known as the “Queen of Salsa”?","Celia Cruz","La Lupe","Gloria Estefan","Selena"],
+["M","In which Puerto Rican city was salsa singer Héctor Lavoe born?","Ponce","San Juan","Arecibo","Bayamón"],
+["M","Which singer recorded the salsa hit “Vivir Mi Vida” in 2013?","Marc Anthony","Víctor Manuelle","Gilberto Santa Rosa","Rubén Blades"],
+["M","Bandleader Tito Puente was nicknamed “El Rey del ...” what?","Timbal","Piano","Bongó","Cuatro"],
+["M","Which Puerto Rican star had the 1999 hit “Livin’ la Vida Loca”?","Ricky Martin","Chayanne","Marc Anthony","José Feliciano"],
+["M","How many strings does a standard guitar have?","Six","Four","Five","Eight"],
+["M","Elvis Presley is famously nicknamed what?","The King of Rock and Roll","The Boss","The Godfather of Soul","The Man in Black"],
+["M","Who is the lead singer of The Rolling Stones?","Mick Jagger","Robert Plant","Roger Daltrey","Steven Tyler"],
+["M","Which band released the 1973 album “The Dark Side of the Moon”?","Pink Floyd","Genesis","Yes","Queen"],
+["M","Which Australian band recorded the 1980 album “Back in Black”?","AC/DC","INXS","Midnight Oil","Men at Work"],
+["M","Which band recorded “Hotel California”?","Eagles","Fleetwood Mac","Journey","Boston"],
+["M","Which island is home to reggaeton stars Daddy Yankee and Don Omar?","Puerto Rico","Cuba","Jamaica","Dominican Republic"],
+["M","Which rapper’s real name is Marshall Mathers?","Eminem","Dr. Dre","50 Cent","Snoop Dogg"],
+["M","Which Compton, California rapper won the 2018 Pulitzer Prize for Music for the album “DAMN.”?","Kendrick Lamar","Ice Cube","Dr. Dre","Tyler, the Creator"],
+["M","Which country is singer Karol G from?","Colombia","Mexico","Argentina","Spain"],
+["M","Which singer was nicknamed the “Queen of Tejano music”?","Selena","Shakira","Gloria Estefan","Jenni Rivera"],
+["M","Reggae legend Bob Marley came from which country?","Jamaica","Cuba","Haiti","Barbados"],
+["M","In which Austrian city was composer Mozart born?","Salzburg","Vienna","Linz","Graz"],
+["M","Rapper Pitbull’s nickname is “Mr. ...” what?","Worldwide","Miami","Dade","Reggaeton"],
+// ---------- MOVIES / TV ----------
+["F","Who directed the 1975 thriller “Jaws”?","Steven Spielberg","George Lucas","Martin Scorsese","Francis Ford Coppola"],
+["F","In “The Lion King,” what is the name of Simba’s father?","Mufasa","Scar","Rafiki","Timon"],
+["F","Who directed the 1997 film “Titanic”?","James Cameron","Ridley Scott","Christopher Nolan","Michael Bay"],
+["F","Which actor played Captain Jack Sparrow in “Pirates of the Caribbean”?","Johnny Depp","Orlando Bloom","Brad Pitt","Geoffrey Rush"],
+["F","Which actor played Vito Corleone in the 1972 film “The Godfather”?","Marlon Brando","Al Pacino","Robert De Niro","James Caan"],
+["F","Which studio made “Toy Story,” the first feature film made entirely with computer animation?","Pixar","DreamWorks","Blue Sky Studios","Illumination"],
+["F","Who created the TV show “The Simpsons”?","Matt Groening","Seth MacFarlane","Trey Parker","Mike Judge"],
+["F","How many main friends are there in the TV show “Friends”?","Six","Four","Five","Seven"],
+["F","Which author wrote the novels that inspired “Game of Thrones”?","George R. R. Martin","J. R. R. Tolkien","Brandon Sanderson","Patrick Rothfuss"],
+["F","What is the name of the small town in “Stranger Things”?","Hawkins","Sunnydale","Twin Peaks","Riverdale"],
+["F","In the US version of “The Office,” the main Dunder Mifflin branch is in which Pennsylvania city?","Scranton","Harrisburg","Allentown","Erie"],
+["F","Who wrote the novel “Jurassic Park”?","Michael Crichton","Stephen King","Isaac Asimov","Dean Koontz"],
+["F","Pixar’s “Coco” is built around which holiday?","Día de los Muertos","Cinco de Mayo","Three Kings Day","Carnival"],
+["F","Disney’s “Encanto” is set in which country?","Colombia","Mexico","Brazil","Peru"],
+["F","Which actor played T’Challa in “Black Panther” (2018)?","Chadwick Boseman","Michael B. Jordan","Idris Elba","Donald Glover"],
+["F","What is the name of Dorothy’s dog in “The Wizard of Oz”?","Toto","Rex","Lassie","Benji"],
+["F","Which actor played Kevin McCallister in “Home Alone”?","Macaulay Culkin","Haley Joel Osment","Jonathan Lipnicki","Cole Sprouse"],
+["F","In “Rocky,” Rocky Balboa famously runs up the museum steps in which city?","Philadelphia","Boston","New York","Chicago"],
+["F","Who voices Dory in “Finding Nemo”?","Ellen DeGeneres","Tina Fey","Amy Poehler","Kristen Bell"],
+["F","Where does SpongeBob SquarePants live?","A pineapple","A shell","An anchor","A boot"],
+["F","Who voices Donkey in the “Shrek” movies?","Eddie Murphy","Mike Myers","Chris Rock","Jim Carrey"],
+["F","What is the name of the starship in the original “Star Trek” TV series?","USS Enterprise","Millennium Falcon","Serenity","Nostromo"],
+["F","Who wrote the Harry Potter books?","J.K. Rowling","Roald Dahl","C.S. Lewis","Suzanne Collins"],
+["F","Which sitcom starred Will Smith as a teen sent to live with relatives in Bel-Air?","The Fresh Prince of Bel-Air","Family Matters","Martin","Living Single"],
+["F","In “Breaking Bad,” what is Walter White’s job at the start of the series?","High-school chemistry teacher","Police detective","Pharmacist","Lawyer"],
+["F","Which movie series features the line “May the Force be with you”?","Star Wars","Star Trek","Dune","Alien"],
+["F","In “Toy Story,” what is the name of the cowboy doll?","Woody","Buzz","Rex","Slinky"],
+["F","Which animated movie features a singing snowman named Olaf?","Frozen","Moana","Tangled","Brave"],
+// ---------- PUERTO RICO ----------
+["P","What is the capital of Puerto Rico?","San Juan","Ponce","Mayagüez","Arecibo"],
+["P","What does “Puerto Rico” mean in English?","Rich Port","Beautiful Island","Green Mountain","Golden Coast"],
+["P","Puerto Rico’s nickname “La Isla del Encanto” means what?","The Island of Enchantment","The Island of Fire","The Island of Gold","The Island of Winds"],
+["P","Mofongo is mainly made from which ingredient?","Fried green plantains","Rice and beans","Corn","Breadfruit"],
+["P","Traditional Puerto Rican pasteles are wrapped in what?","Banana leaves","Corn husks","Grape leaves","Aluminum foil"],
+["P","The coquí, whose chirp is a symbol of Puerto Rico, is a type of what?","Frog","Cricket","Songbird","Lizard"],
+["P","Which cocktail is the official drink of Puerto Rico?","Piña colada","Mojito","Margarita","Cuba libre"],
+["P","El Yunque is the only what in the US National Forest System?","Tropical rainforest","Desert","Glacier","Prairie"],
+["P","Mosquito Bay on the island of Vieques is famous for what?","Glowing bioluminescent water","Pink sand","Hot springs","Giant waves"],
+["P","Which famous Spanish fort guards the entrance to San Juan Bay?","El Morro","Fort Sumter","Fort Ticonderoga","Alcatraz"],
+["P","Which explorer reached Puerto Rico in 1493?","Christopher Columbus","Ferdinand Magellan","Hernán Cortés","Francis Drake"],
+["P","After which war did Spain hand Puerto Rico to the United States?","The Spanish–American War","The Mexican–American War","The Civil War","World War I"],
+["P","In what year did Puerto Ricans receive US citizenship?","1917","1898","1952","1967"],
+["P","What did the Taíno people call the island?","Borikén","Quisqueya","Xaymaca","Cubanacán"],
+["P","Bomba and plena are what?","Traditional Puerto Rican music and dance","Types of pastry","Native birds","Plantain dishes"],
+["P","Hall of Famer Roberto Clemente, from Puerto Rico, played baseball for which team?","Pittsburgh Pirates","New York Yankees","Boston Red Sox","Chicago Cubs"],
+["P","The Arecibo Observatory was famous for its giant what?","Radio telescope","Rocket launcher","Weather balloon","Solar farm"],
+["P","What is the highest mountain in Puerto Rico?","Cerro de Punta","El Yunque","Pico Duarte","Monte Britton"],
+["P","Which city is nicknamed “La Perla del Sur,” the Pearl of the South?","Ponce","Arecibo","Caguas","Fajardo"],
+["P","How many stripes are on the Puerto Rican flag?","Five","Three","Seven","Thirteen"],
+["P","Which sea lies along the south coast of Puerto Rico?","The Caribbean Sea","The Gulf of Mexico","The Mediterranean Sea","The Baltic Sea"],
+["P","Which two islands are Puerto Rican municipalities off the main island’s east coast?","Vieques and Culebra","Aruba and Curaçao","Nevis and Saba","Bimini and Eleuthera"],
+["P","Tostones are made by twice frying slices of what?","Green plantain","Sweet potato","Taro","Breadfruit"],
+["P","The creamy holiday drink coquito is made with which tropical ingredient?","Coconut","Pumpkin","Peanut","Mango"],
+["P","On what date is Three Kings Day (Día de Reyes) celebrated?","January 6","December 25","February 14","November 1"],
+["P","Which two languages are official in Puerto Rico?","Spanish and English","Spanish and French","English and Taíno","Spanish and Portuguese"],
+["P","Which hurricane devastated Puerto Rico in September 2017?","Maria","Katrina","Sandy","Andrew"],
+["P","How many municipalities does Puerto Rico have?","78","52","100","24"],
+["P","A piragua is a Puerto Rican treat made of what?","Shaved ice with fruit syrup","Fried dough","Grilled fish","Sweet coffee bread"],
+["P","The cuatro, Puerto Rico’s national instrument, is what kind of instrument?","A stringed instrument","A drum","A flute","A trumpet"],
+["P","Which Puerto Rican–born actress won an Oscar for “West Side Story” (1961)?","Rita Moreno","Jennifer Lopez","Raquel Welch","Eva Longoria"],
+["P","“Hamilton” creator Lin-Manuel Miranda’s family roots are in which place?","Puerto Rico","Cuba","Mexico","Spain"],
+// ---------- SPRINGFIELD / MASSACHUSETTS / NEW ENGLAND ----------
+["S","Which sport was invented in Springfield, Massachusetts, in 1891?","Basketball","Baseball","Football","Hockey"],
+["S","What did the first basketball players shoot at?","Peach baskets","Metal hoops","Barrels","Trash cans"],
+["S","Which beloved author of “The Cat in the Hat” was born in Springfield, Massachusetts?","Dr. Seuss","Maurice Sendak","Eric Carle","Roald Dahl"],
+["S","Which river runs through Springfield, Massachusetts?","The Connecticut River","The Hudson River","The Charles River","The Merrimack River"],
+["S","The Springfield Armory is famous for making what?","Rifles","Cars","Textiles","Ships"],
+["S","Springfield is the county seat of which Massachusetts county?","Hampden County","Suffolk County","Essex County","Berkshire County"],
+["S","Springfield, Massachusetts is nicknamed the “City of ...” what?","Homes","Lights","Bridges","Mills"],
+["S","Which motorcycle company was founded in Springfield in 1901?","Indian Motorcycle","Harley-Davidson","Triumph","Ducati"],
+["S","Which famous dictionary publisher is based in Springfield?","Merriam-Webster","Oxford","Collins","Rand McNally"],
+["S","The Big E fair is held in which Massachusetts town, just across the river from Springfield?","West Springfield","Amherst","Worcester","Pittsfield"],
+["S","In which Massachusetts city is the Naismith Memorial Basketball Hall of Fame?","Springfield","Boston","Worcester","Lowell"],
+["S","Which sport was invented in Holyoke, Massachusetts, in 1895?","Volleyball","Soccer","Tennis","Golf"],
+["S","The Duryea brothers built an early American gasoline-powered car in which city in 1893?","Springfield","Detroit","Cleveland","Hartford"],
+["S","Springfield’s Thunderbirds play which sport?","Ice hockey","Basketball","Baseball","Lacrosse"],
+["S","What is the capital of Massachusetts?","Boston","Worcester","Springfield","Cambridge"],
+["S","The Boston Red Sox play their home games at which ballpark?","Fenway Park","Wrigley Field","Yankee Stadium","Camden Yards"],
+["S","In what year did the Boston Tea Party take place?","1773","1620","1776","1812"],
+["S","In 1620 the Pilgrims founded a colony at which Massachusetts town?","Plymouth","Salem","Concord","Gloucester"],
+["S","What is Massachusetts’s state nickname?","The Bay State","The Granite State","The Ocean State","The Pine Tree State"],
+["S","How many states make up New England?","Six","Five","Seven","Eight"],
+["S","Which is the smallest US state, located in New England?","Rhode Island","Connecticut","Vermont","Delaware"],
+["S","Which New England state is known as the Green Mountain State?","Vermont","Maine","New Hampshire","Connecticut"],
+["S","What is the capital of New Hampshire?","Concord","Manchester","Portsmouth","Nashua"],
+["S","What is the capital of Connecticut?","Hartford","New Haven","Stamford","Bridgeport"],
+["S","Which New England state is the largest by area?","Maine","Massachusetts","Vermont","New Hampshire"],
+["S","Mount Washington, the highest peak in the northeastern US, is in which state?","New Hampshire","Maine","Vermont","Massachusetts"],
+["S","Which city hosts the Boston Marathon, the world’s oldest annual marathon, first run in 1897?","Boston","New York","Chicago","Philadelphia"],
+["S","Harvard University is in which Massachusetts city?","Cambridge","Springfield","Amherst","Salem"],
+["S","The New England Patriots play in which Massachusetts town?","Foxborough","Quincy","Lexington","Dedham"],
+["S","The famous witch trials of 1692 took place in which Massachusetts town?","Salem","Plymouth","Lowell","Northampton"],
+// ---------- GENERAL KNOWLEDGE ----------
+["G","Which planet is the largest in our solar system?","Jupiter","Saturn","Neptune","Earth"],
+["G","What is gold’s atomic number?","79","47","29","82"],
+["G","The chemical symbol for gold, Au, comes from which Latin word?","Aurum","Aureus","Argentum","Gaudium"],
+["G","What is the capital of Japan?","Tokyo","Kyoto","Osaka","Seoul"],
+["G","How many continents are there?","Seven","Five","Six","Eight"],
+["G","What is the largest ocean on Earth?","The Pacific Ocean","The Atlantic Ocean","The Indian Ocean","The Arctic Ocean"],
+["G","Who painted the Mona Lisa?","Leonardo da Vinci","Michelangelo","Raphael","Vincent van Gogh"],
+["G","Which planet is known as the Red Planet?","Mars","Venus","Mercury","Jupiter"],
+["G","What is the smallest prime number?","2","1","3","0"],
+["G","What is the fastest land animal?","Cheetah","Lion","Horse","Greyhound"],
+["G","What does the Spanish word “huevo” mean?","Egg","Goose","Gold","Hen"],
+["G","Which ancient storyteller is credited with the fable of the goose that laid the golden eggs?","Aesop","Homer","Hans Christian Andersen","The Brothers Grimm"],
+["G","What is the tallest mountain above sea level?","Mount Everest","K2","Kilimanjaro","Denali"],
+["G","What is the largest hot desert in the world?","The Sahara","The Gobi","The Mojave","The Kalahari"],
+["G","Which country gave the Statue of Liberty to the United States?","France","England","Spain","Italy"],
+["G","Who was the first President of the United States?","George Washington","Abraham Lincoln","Thomas Jefferson","John Adams"],
+["G","In what year did humans first land on the Moon?","1969","1959","1975","1981"],
+["G","How many bones are in the adult human body?","206","150","312","88"],
+["G","Which gas do plants take in from the air for photosynthesis?","Carbon dioxide","Oxygen","Nitrogen","Helium"],
+["G","How many legs does a spider have?","Eight","Six","Ten","Four"],
+["G","Which playwright wrote “Romeo and Juliet”?","William Shakespeare","Charles Dickens","Mark Twain","Jane Austen"],
+["G","What is the largest mammal on Earth?","The blue whale","The elephant","The giraffe","The hippopotamus"],
+["G","Which language has the most native speakers worldwide?","Mandarin Chinese","English","Spanish","Hindi"],
+["G","Which Roman numeral stands for 50?","L","V","X","C"],
+["G","How many players from one team are on the court at once in basketball?","Five","Six","Seven","Four"],
+["G","Which country won the 2022 FIFA World Cup?","Argentina","France","Brazil","Germany"],
+["G","Which city hosted the 2024 Summer Olympics?","Paris","Tokyo","Los Angeles","London"],
+["G","What is a group of geese on the ground called?","A gaggle","A herd","A pack","A school"],
+["G","Which bird lays the largest egg?","The ostrich","The eagle","The swan","The emu"],
+["G","What does “24-karat” gold mean?","It is pure gold","It is half gold","It is gold-plated","It is white gold"],
+["G","Which metal is liquid at room temperature?","Mercury","Iron","Copper","Zinc"],
+["G","Which planet has the most famous system of rings?","Saturn","Mars","Mercury","Earth"]
+];
+
+(function(){
+'use strict';
+var CATS={M:'Music',F:'Movies & TV',P:'Puerto Rico',S:'Springfield & New England',G:'General Knowledge'};
+var CAT_KEYS=['M','F','P','S','G'];
+var TIME=15, N=10, KEY='ggTrivia.v1';
+function $(id){return document.getElementById(id)}
+function show(id){var s=document.querySelectorAll('.screen');for(var i=0;i<s.length;i++)s[i].classList.remove('active');$(id).classList.add('active');window.scrollTo(0,0);try{var iv=$('introVid');if(iv&&iv.src){if(id==='home'){iv.loop=true;iv.muted=true;iv.play().catch(function(){})}else iv.pause()}}catch(e){}}
+function goBack(e){ if(history.length>1 && document.referrer){ history.back(); return false;} return true; }
+window.goBack=goBack;
+
+/* ---------- storage (safe) ---------- */
+var mem={};
+function load(){try{var r=localStorage.getItem(KEY);return r?JSON.parse(r):{}}catch(e){return mem}}
+function save(d){mem=d;try{localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}}
+var data=load(); if(!data||typeof data!=='object')data={};
+
+/* ---------- date + seeded rng ---------- */
+function pad(n){return (n<10?'0':'')+n}
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function yesterdayKey(){var d=new Date();d.setDate(d.getDate()-1);return dkey(d)}
+function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rnd){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function buildQuestion(row,rnd){
+  var opts=shuffle([row[2],row[3],row[4],row[5]],rnd);
+  return {cat:row[0],q:row[1],opts:opts,ans:opts.indexOf(row[2]),right:row[2]};
+}
+function pickSet(rnd,daily){
+  var byCat={};CAT_KEYS.forEach(function(k){byCat[k]=[]});
+  BANK.forEach(function(r,i){byCat[r[0]].push(i)});
+  var picks=[];
+  CAT_KEYS.forEach(function(k){var s=shuffle(byCat[k],rnd);picks.push(s[0],s[1])});
+  picks=shuffle(picks,rnd);
+  return picks.map(function(i){return buildQuestion(BANK[i],rnd)});
+}
+function dailySet(key){return pickSet(mulberry(hash('golden-goose-413|'+key)),true)}
+function practiceSet(){
+  var seed=(Math.random()*4294967296)>>>0;var rnd=mulberry(seed);
+  var idx=shuffle(BANK.map(function(_,i){return i}),rnd).slice(0,N);
+  return idx.map(function(i){return buildQuestion(BANK[i],rnd)});
+}
+
+/* ---------- audio (tiny, optional, starts after tap) ---------- */
+var actx=null;
+function beep(f,d,t,v){try{
+  if(!actx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;actx=new AC()}
+  if(actx.state==='suspended')actx.resume();
+  var o=actx.createOscillator(),g=actx.createGain();o.type=t||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(v||.12,actx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+d);
+  o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+d)}catch(e){}}
+function sOk(){beep(660,.12,'triangle');setTimeout(function(){beep(990,.18,'triangle')},100)}
+function sBad(){beep(180,.28,'sawtooth',.08)}
+
+/* ---------- state ---------- */
+var S={set:[],i:0,score:0,results:[],mode:'daily',key:'',t0:0,left:TIME,locked:true,raf:0,last:0,nextTimer:0,wait:false};
+
+function refreshHome(){
+  var streak=data.streak||0;
+  if(data.lastPlayed&&data.lastPlayed!==dkey()&&data.lastPlayed!==yesterdayKey())streak=0;
+  $('sStreak').textContent=streak;
+  $('sBest').textContent=data.best||0;
+  var played=data.today&&data.today.key===dkey();
+  $('sToday').textContent=played?data.today.score:'—';
+  $('btnDaily').textContent=played?'See today’s result':'Play today’s trivia';
+  $('homeNote').textContent=played?'You’ve played today’s set. Come back tomorrow for ten new questions — or play a practice round now.':'Everyone gets the same ten questions each day. Practice rounds are random and don’t count toward your streak.';
+}
+
+function startRound(mode){
+  try{resultVid.pause()}catch(e){}
+  S.mode=mode;S.key=dkey();
+  S.set=mode==='daily'?dailySet(S.key):practiceSet();
+  S.i=0;S.score=0;S.results=[];
+  $('mode').textContent=mode==='daily'?'Daily':'Practice';
+  show('quiz');showQ();
+}
+function showQ(){
+  var q=S.set[S.i];
+  $('qnum').textContent='Question '+(S.i+1)+' / '+N;
+  $('score').textContent=S.score;
+  $('cat').textContent=CATS[q.cat];
+  $('q').textContent=q.q;
+  $('fb').className='fb';$('fb').textContent='';
+  $('btnNext').style.display='none';
+  var box=$('opts');box.innerHTML='';
+  q.opts.forEach(function(o,i){
+    var b=document.createElement('button');b.className='opt';b.type='button';
+    b.innerHTML='<span class="k">'+'ABCD'[i]+'</span><span class="t"></span>';
+    b.lastChild.textContent=o;
+    b.addEventListener('click',function(){answer(i)});
+    box.appendChild(b);
+  });
+  S.left=TIME;S.locked=false;S.last=performance.now();
+  updateBar();
+  cancelAnimationFrame(S.raf);S.raf=requestAnimationFrame(tick);
+}
+function updateBar(){
+  var f=Math.max(0,S.left/TIME);
+  $('barfill').style.transform='scaleX('+f+')';
+  $('bar').classList.toggle('low',S.left<=5);
+  $('bar').setAttribute('aria-valuenow',Math.ceil(S.left));
+}
+function tick(now){
+  if(S.locked)return;
+  var dt=Math.min(.1,(now-S.last)/1000);S.last=now;
+  if(!document.hidden)S.left-=dt;
+  if(S.left<=0){S.left=0;updateBar();answer(-1);return}
+  updateBar();S.raf=requestAnimationFrame(tick);
+}
+function answer(i){
+  if(S.locked)return;S.locked=true;cancelAnimationFrame(S.raf);
+  var q=S.set[S.i],ok=i===q.ans,pts=0,btns=$('opts').children;
+  if(ok){pts=100+Math.round(100*(S.left/TIME));S.score+=pts;sOk()}else sBad();
+  for(var k=0;k<btns.length;k++){
+    btns[k].disabled=true;
+    if(k===q.ans)btns[k].classList.add('right');
+    else if(k===i)btns[k].classList.add('wrong');
+    else btns[k].classList.add('dim');
+  }
+  S.results.push(ok);
+  var fb=$('fb');
+  if(ok){fb.className='fb good';fb.innerHTML='Correct! +'+pts+'<small>Speed bonus included</small>'}
+  else if(i<0){fb.className='fb bad';fb.innerHTML='Time’s up!<small>Answer: '+esc(q.right)+'</small>'}
+  else{fb.className='fb bad';fb.innerHTML='Not quite.<small>Answer: '+esc(q.right)+'</small>'}
+  $('score').textContent=S.score;
+  var last=S.i>=N-1;
+  var nb=$('btnNext');nb.textContent=last?'See results →':'Next →';nb.style.display='block';
+  clearTimeout(S.nextTimer);
+  S.nextTimer=setTimeout(next,ok?1300:2400);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function next(){
+  if(!S.locked||!$('quiz').classList.contains('active'))return;
+  clearTimeout(S.nextTimer);
+  if(S.i>=N-1)return finish();
+  S.i++;showQ();
+}
+
+/* ---------- finish ---------- */
+function ranks(c){return c===10?'Golden Goose Royalty 👑':c>=8?'Gilded Genius':c>=6?'Shiny Challenger':c>=4?'Rising Gosling':'Fresh Egg — try again tomorrow!'}
+function finish(){
+  var correct=S.results.filter(Boolean).length;
+  var isDaily=S.mode==='daily';
+  var already=data.today&&data.today.key===S.key;
+  var counted=isDaily&&!already;
+  if(counted){
+    var prev=data.lastPlayed,streak=data.streak||0;
+    if(prev===yesterdayKey())streak++;else streak=1;
+    data.streak=streak;data.lastPlayed=S.key;
+    data.today={key:S.key,score:S.score,correct:correct,results:S.results.slice()};
+    data.played=(data.played||0)+1;
+  }
+  var newBest=false;
+  if(counted&&S.score>(data.best||0)){data.best=S.score;newBest=true}
+  if(S.mode==='practice'&&S.score>(data.practiceBest||0))data.practiceBest=S.score;
+  save(data);
+  renderEnd(S.score,correct,S.results,isDaily,newBest);
+  if(correct>=8)confetti();
+  showResultClip(correct);
+}
+function renderEnd(score,correct,results,isDaily,newBest){
+  show('end');
+  $('endTitle').textContent=isDaily?'Daily Complete!':'Practice Complete!';
+  $('endScore').textContent=score;
+  $('endRank').textContent=ranks(correct);
+  $('eCorrect').textContent=correct+'/'+N;
+  var streak=data.streak||0;
+  if(data.lastPlayed&&data.lastPlayed!==dkey()&&data.lastPlayed!==yesterdayKey())streak=0;
+  $('eStreak').textContent=streak;
+  $('eBest').textContent=data.best||0;
+  $('endDots').textContent=results.map(function(r){return r?'🟨':'⬛'}).join('');
+  $('endNote').textContent=isDaily?(newBest?'New personal best! ★':'Come back tomorrow for a fresh set.'):'Practice rounds don’t change your streak or best score.';
+  $('copybox').style.display='none';
+  shareCtx={daily:isDaily,score:score,correct:correct,results:results,streak:streak};
+}
+var shareCtx=null;
+function shareText(c){
+  var t='🪿 Golden Goose Daily Trivia'+(c.daily?' '+dkey():' (practice)')+'\n'+
+        c.results.map(function(r){return r?'🟨':'⬛'}).join('')+'\n'+
+        c.correct+'/'+N+' correct · '+c.score+' pts'+(c.daily&&c.streak>1?' · 🔥 '+c.streak+'-day streak':'')+'\n'+
+        'Can you beat me? The Golden Goose of Springfield';
+  return t;
+}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(function(){t.classList.remove('show')},2200)}
+function doShare(){
+  if(!shareCtx)return;var text=shareText(shareCtx);
+  var payload={title:'Golden Goose Daily Trivia',text:text};
+  if(/^https?:/.test(location.protocol))payload.url=location.href;
+  if(navigator.share){
+    navigator.share(payload).catch(function(e){if(e&&e.name==='AbortError')return;copyFallback(text)});
+  }else copyFallback(text);
+}
+function copyFallback(text){
+  function manual(){var b=$('copybox');b.style.display='block';b.value=text;b.focus();b.select();toast('Select and copy your score')}
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('Score copied!')},manual);return}
+  }catch(e){}
+  var b=$('copybox');b.style.display='block';b.value=text;b.focus();b.select();
+  try{if(document.execCommand('copy')){toast('Score copied!');return}}catch(e){}
+  toast('Select and copy your score');
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var em=['✨','⭐','🥚','🪙'];
+  for(var i=0;i<22;i++){(function(i){setTimeout(function(){
+    var s=document.createElement('div');s.className='sparkle';s.textContent=em[i%em.length];
+    s.style.left=(Math.random()*96)+'vw';s.style.animationDuration=(1.4+Math.random()*1.2)+'s';
+    document.body.appendChild(s);setTimeout(function(){s.remove()},3000)},i*70)})(i)}
+}
+
+
+/* ---------- media: Daniel's songs + cheer clips, hosted on the hub (absolute URLs; nothing is copied here) ---------- */
+var HUB='https://goldengoose413.com/games/goose/media/';
+var MUSIC=[HUB+'music/gameplay.mp3',HUB+'music/entrance.mp3',HUB+'music/goose-anthem.mp3',HUB+'music/goose.mp3'];
+var CLIP={
+  intro:HUB+'videos/tetris-2.mp4',          // "Unleash the power of the Golden Goose"
+  hi:HUB+'videos/golden-goose-homerun.mp4', // 9-10 correct
+  good:HUB+'videos/tetris-1.mp4',           // 7-8 correct
+  ok:HUB+'videos/tetris-2.mp4',             // 5-6 correct
+  low:HUB+'videos/tetris-fifth.mp4'         // 0-4 correct, "keep trying"
+};
+var MKEY='ggTrivia.music';
+var M={on:true,started:false,i:0,fails:0,gone:false,el:new Audio(),duck:0};
+try{var mp=localStorage.getItem(MKEY);if(mp==='off')M.on=false}catch(e){}
+M.el.preload='none';M.el.volume=.35;
+function musicLabel(){
+  var b=$('btnMusic');
+  b.textContent=M.gone?'♫ Music unavailable':(M.on?'♫ Music on':'♫ Music off');
+  b.setAttribute('aria-pressed',String(M.on&&!M.gone));
+  b.setAttribute('aria-label',M.on?'Turn music off':'Turn music on');
+}
+function musicPlay(){
+  if(!M.started||!M.on||M.gone||document.hidden)return;
+  if(!M.el.src||M.el.src!==MUSIC[M.i]){M.el.src=MUSIC[M.i]}
+  var p=M.el.play();if(p&&p.catch)p.catch(function(){});
+}
+function musicNext(){M.i=(M.i+1)%MUSIC.length;M.el.src=MUSIC[M.i];musicPlay()}
+M.el.addEventListener('ended',function(){M.fails=0;musicNext()});
+M.el.addEventListener('playing',function(){M.fails=0});
+M.el.addEventListener('error',function(){
+  M.fails++;
+  if(M.fails>=MUSIC.length){M.gone=true;musicLabel();return}
+  musicNext();
+});
+function setMusic(on){
+  M.on=on;try{localStorage.setItem(MKEY,on?'on':'off')}catch(e){}
+  if(on){M.started=true;musicPlay()}else{M.el.pause()}
+  musicLabel();
+  // clips follow the same switch
+  resultVid.muted=!on;if(introHeard&&!introVid.loop)introVid.muted=!on;
+}
+function firstTap(){
+  document.removeEventListener('pointerdown',firstTap,true);document.removeEventListener('keydown',firstTap,true);
+  if(M.started)return;M.started=true;musicPlay();
+}
+document.addEventListener('pointerdown',firstTap,true);
+document.addEventListener('keydown',firstTap,true);
+document.addEventListener('visibilitychange',function(){if(document.hidden)M.el.pause();else musicPlay()});
+function duck(on){M.el.volume=on?.08:.35}
+
+/* a small, skippable clip card; never modal, never blocks the quiz */
+var introVid=$('introVid'),resultVid=$('resultVid'),introHeard=false;
+function wireClip(v,card,btn){
+  v.addEventListener('error',function(){card.hidden=true;duck(false)});
+  v.addEventListener('ended',function(){duck(false);if(btn&&v===resultVid)btn.textContent='Watch again ▶'});
+  v.addEventListener('pause',function(){duck(false)});
+  v.addEventListener('playing',function(){card.hidden=false});
+}
+wireClip(introVid,$('introClip'),null);
+wireClip(resultVid,$('resultClip'),$('resultBtn'));
+function playClipEl(v,withSound){
+  v.currentTime=0;v.muted=!(withSound&&M.on);
+  if(!v.muted)duck(true);
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){
+    v.muted=true;duck(false);
+    var q=v.play();if(q&&q.catch)q.catch(function(){$('resultBtn').textContent='Watch ▶'});
+  });
+}
+function loadIntro(){
+  // muted autoplay is always allowed; if it fails the card simply stays hidden
+  introVid.src=CLIP.intro;introVid.muted=true;introVid.loop=true;
+  var p=introVid.play();if(p&&p.catch)p.catch(function(){});
+}
+$('introBtn').addEventListener('click',function(){
+  introHeard=true;introVid.loop=false;playClipEl(introVid,true);
+  introVid.addEventListener('ended',function again(){introVid.removeEventListener('ended',again);introVid.loop=true;introVid.muted=true;introVid.play().catch(function(){})});
+});
+function tierClip(c){return c>=9?CLIP.hi:c>=7?CLIP.good:c>=5?CLIP.ok:CLIP.low}
+function showResultClip(correct){
+  var card=$('resultClip'),btn=$('resultBtn');
+  card.hidden=true;resultVid.pause();
+  resultVid.src=tierClip(correct);
+  $('resultCap').textContent=correct>=9?'Golden Goose approves!':correct>=7?'That’s how it’s done':correct>=5?'Unleash the power':'Keep trying!';
+  btn.textContent='Skip ✕';
+  playClipEl(resultVid,true);
+}
+$('resultBtn').addEventListener('click',function(){
+  var v=resultVid;
+  if(!v.paused&&!v.ended){v.pause();$('resultBtn').textContent='Watch again ▶'}
+  else{$('resultBtn').textContent='Skip ✕';playClipEl(v,true)}
+});
+$('btnMusic').addEventListener('click',function(){if(M.gone){M.gone=false;M.fails=0}setMusic(!M.on)});
+musicLabel();
+
+/* ---------- wiring ---------- */
+$('btnDaily').addEventListener('click',function(){
+  if(data.today&&data.today.key===dkey()){
+    var t=data.today;renderEnd(t.score,t.correct,t.results,true,false);showResultClip(t.correct);
+  }else startRound('daily');
+});
+$('btnPractice').addEventListener('click',function(){startRound('practice')});
+$('btnPractice2').addEventListener('click',function(){startRound('practice')});
+$('btnHome').addEventListener('click',function(){try{resultVid.pause()}catch(e){}refreshHome();show('home')});
+$('btnNext').addEventListener('click',next);
+$('btnShare').addEventListener('click',doShare);
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if($('quiz').classList.contains('active')){
+    var k=e.key.toLowerCase(),idx='abcd'.indexOf(k);if(idx<0&&/^[1-4]$/.test(k))idx=+k-1;
+    if(idx>=0&&k.length===1&&!S.locked){e.preventDefault();answer(idx);return}
+    if((e.key==='Enter'||e.key===' ')&&S.locked&&document.activeElement===document.body){e.preventDefault();next()}
+  }
+});
+refreshHome();
+loadIntro();
+/* test hook (read-only helpers for self-checks) */
+window.__trivia={music:M,clips:CLIP,musicList:MUSIC,bank:BANK,dailySet:dailySet,dkey:dkey};
+})();
+</script>
+</body>
+</html>
