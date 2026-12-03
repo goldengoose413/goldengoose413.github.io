@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1a1206">
+<title>Golden Goose Puzzle 🪿 — Daily Logic Game | Golden Goose of Springfield</title>
+<meta name="description" content="Place one golden goose in every color. No two in the same row or column, and no two touching. A new daily puzzle, 60 levels, hints that explain the logic.">
+<style>
+:root{--bg:#160f05;--bg2:#24190a;--gold:#f2c94c;--gold2:#c9962b;--ink:#fff6dc;--mute:#cdbb8f;--card:#2c1f0c;--line:#3a2a0a;--bad:#e5484d;--ok:#5fd38d;
+  --r0:#77AADD;--r1:#44BB99;--r2:#99DDFF;--r3:#BBCC33;--r4:#AAAA00;--r5:#EEDD88;--r6:#EE8866;--r7:#FFAABB;--r8:#DDDDDD}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:radial-gradient(120% 80% at 50% 0%,#3a2708 0%,var(--bg) 60%);color:var(--ink);font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;max-width:620px;margin:0 auto;padding:env(safe-area-inset-top) 10px env(safe-area-inset-bottom)}
+header.top{display:flex;align-items:center;gap:6px;height:52px;flex:none}
+header.top h1{flex:1;margin:0;font-size:17px;letter-spacing:.3px;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:44px;height:44px;border-radius:12px;border:1px solid #5a4316;background:#2a1d08;display:inline-flex;align-items:center;justify-content:center;font-size:19px;padding:0 10px}
+.ib:focus-visible,.btn:focus-visible,.cell:focus-visible,.lv:focus-visible,.sw:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ib[aria-pressed="true"]{background:#5a4210;border-color:var(--gold)}
+.screen{display:none;flex:1;min-height:0;flex-direction:column}
+.screen.active{display:flex}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;border:0;background:linear-gradient(180deg,#ffe48a,#e0a92c);color:#2a1a02;font-weight:800;font-size:18px;margin:6px 0;box-shadow:0 3px 0 #8a5d12}
+.btn.ghost{background:#2c1f0c;color:var(--ink);border:1px solid #6b5120;box-shadow:none;font-weight:700}
+.btn:disabled{opacity:.45}
+.btn small{display:block;font-weight:600;font-size:12.5px;opacity:.8}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+/* home */
+#home{align-items:stretch;justify-content:flex-start;gap:4px;overflow:auto}
+.hero{display:flex;align-items:center;gap:12px;margin:4px 0}
+.hero svg{width:84px;height:78px;flex:none;filter:drop-shadow(0 4px 10px rgba(242,201,76,.35))}
+.hero h2{margin:0;font-size:27px;line-height:1.05;color:var(--gold);font-weight:900}
+.hero p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.clip{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid #6b5120;margin:4px 0}
+.clip video{display:block;width:100%;height:150px;object-fit:cover;background:#000}
+.clip .cap{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:8px;font-size:12.5px;color:var(--gold);font-weight:700}
+.clip .cbar{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}
+.clip .cb{min-height:40px;min-width:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);font-size:14px;font-weight:700;padding:0 10px}
+.stats{display:flex;gap:6px;margin:4px 0}
+.stat{flex:1;background:var(--card);border:1px solid #4a3612;border-radius:12px;padding:6px 4px;text-align:center}
+.stat b{display:block;font-size:19px;color:var(--gold)}.stat span{font-size:11.5px;color:var(--mute)}
+.note{color:var(--mute);font-size:12px;text-align:center;margin:4px 0}
+/* tier picker */
+.tiers{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tiers .btn{margin:0;min-height:48px;font-size:15px}
+/* game */
+#game{gap:4px}
+.info{display:flex;align-items:center;gap:8px;min-height:40px}
+.info .lbl{flex:1;font-weight:800;color:var(--gold);font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info .lbl small{display:block;color:var(--mute);font-weight:600;font-size:11.5px}
+.hearts{font-size:18px;letter-spacing:1px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;min-width:52px;text-align:right}
+.boardwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.board{display:grid;border:4px solid #2a1c05;border-radius:10px;overflow:hidden;background:#2a1c05;box-shadow:0 0 0 2px var(--gold2),0 10px 30px rgba(0,0,0,.5);touch-action:none;user-select:none;-webkit-user-select:none;position:relative}
+.cell{position:relative;border:0;padding:0;margin:0;background:var(--c);border-right:1px solid rgba(40,25,5,.25);border-bottom:1px solid rgba(40,25,5,.25);display:flex;align-items:center;justify-content:center;outline:none}
+.cell.bt{border-top:3px solid #2a1c05}.cell.bb{border-bottom:3px solid #2a1c05}.cell.bl{border-left:3px solid #2a1c05}.cell.br{border-right:3px solid #2a1c05}
+.pat .cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background-image:var(--p)}
+.cell svg{width:78%;height:78%;pointer-events:none}
+.cell .xm{width:36%;height:36%;opacity:.8}
+.cell.ax .xm{opacity:.38}
+.cell.cur{box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #2a1c05}
+.cell.bad{background:repeating-linear-gradient(45deg,#f7b2b4 0 6px,#e5484d 6px 12px)}
+.cell.bad svg.goose{animation:wob .5s infinite alternate}
+.cell.hf::after{content:"";position:absolute;inset:2px;border-radius:6px;box-shadow:0 0 0 3px #fff,0 0 12px 4px rgba(255,255,255,.9);pointer-events:none;animation:glow 1s infinite alternate}
+.cell.he::after{content:"✕";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b3001b;font-weight:900;font-size:100%;text-shadow:0 0 6px #fff;pointer-events:none}
+.cell.hp::after{content:"";position:absolute;inset:14%;border-radius:50% 50% 46% 46%/58% 58% 42% 42%;border:3px dashed #fff;box-shadow:0 0 14px #fff;pointer-events:none;animation:glow .8s infinite alternate}
+.cell.wrong{animation:shake .35s}
+.cell.win svg.goose{animation:hop .6s calc(var(--d)*60ms) 2 ease-in-out}
+@keyframes glow{to{opacity:.45}}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@keyframes hop{50%{transform:translateY(-22%) scale(1.12)}}@keyframes wob{to{transform:rotate(8deg)}}
+.msg{min-height:62px;max-height:90px;background:var(--card);border:1px solid #4a3612;border-radius:12px;padding:7px 10px;font-size:14px;display:flex;align-items:center;gap:8px;overflow:auto}
+.msg p{margin:0;flex:1}
+.msg .mini{min-height:38px;border-radius:10px;border:0;background:var(--gold);color:#2a1a02;font-weight:800;padding:0 10px;flex:none}
+.tools{display:flex;gap:6px;padding:4px 0 6px}
+.tool{flex:1;min-height:56px;border-radius:14px;border:1px solid #5a4316;background:#2a1d08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:20px;line-height:1;gap:3px;position:relative}
+.tool span{font-size:11px;color:var(--mute);font-weight:700}
+.tool[aria-pressed="true"]{background:#5a4210;border-color:var(--gold)}
+.tool:disabled{opacity:.4}
+.tool .badge{position:absolute;top:4px;right:8px;background:var(--gold);color:#2a1a02;border-radius:9px;font-size:11px;font-weight:900;padding:1px 5px}
+.pausecover{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(22,15,5,.96);border-radius:12px;z-index:3}
+.paused .pausecover{display:flex}
+/* levels */
+#levels{overflow:auto}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mute);margin:4px 0 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.path{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding-bottom:12px}
+.lv{min-height:56px;border-radius:14px;border:2px solid var(--t);background:#2a1d08;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:17px;padding:2px}
+.lv small{font-size:11px;letter-spacing:1px;color:var(--gold);font-weight:700;min-height:13px}
+.lv.locked{opacity:.38}
+.lv.next{background:#5a4210;box-shadow:0 0 0 2px var(--gold)}
+/* modals */
+.modal{position:fixed;inset:0;background:rgba(10,6,1,.72);display:none;align-items:center;justify-content:center;z-index:20;padding:12px}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:460px;max-height:100%;overflow:auto;background:linear-gradient(180deg,#3a2808,#211606);border:1px solid var(--gold2);border-radius:20px;padding:14px 14px 10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.sheet h2{margin:0 0 6px;color:var(--gold);font-size:24px;text-align:center}
+.sheet p{margin:6px 0}
+.stars{color:var(--gold);font-size:34px;text-align:center;letter-spacing:4px;margin:2px 0}
+.facts{display:flex;gap:6px;margin:6px 0}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:54px;background:#2a1d08;border:1px solid #4a3612;border-radius:12px;padding:6px 12px;margin:5px 0;text-align:left}
+.sw b{display:block;font-size:15px}.sw small{color:var(--mute);font-size:12px}
+.sw .tg{flex:none;width:48px;height:28px;border-radius:14px;background:#5b4a2a;position:relative}
+.sw .tg::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked="true"] .tg{background:#d9a421}.sw[aria-checked="true"] .tg::after{left:23px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:#fff3c4;color:#2a1a02;padding:10px 16px;border-radius:12px;font-weight:800;z-index:40;display:none}
+.toast.on{display:block}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:30}
+.rules{margin:4px 0 8px;padding-left:20px}.rules li{margin:4px 0}
+.loading{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-weight:800;color:var(--gold);z-index:4}
+.loading.on{display:flex}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.rm *{animation:none!important;transition:none!important}
+@media (min-height:760px){.clip video{height:190px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gg" x1="60" y1="55" x2="180" y2="195" gradientUnits="userSpaceOnUse"><stop stop-color="#fff4bb"/><stop offset=".35" stop-color="#edcc72"/><stop offset=".64" stop-color="#bf882b"/><stop offset=".84" stop-color="#f8dc87"/><stop offset="1" stop-color="#93601b"/></linearGradient>
+    <symbol id="goose" viewBox="14 0 216 214">
+      <ellipse cx="117" cy="205" rx="72" ry="7" fill="#2a1c05" opacity=".35"/>
+      <path d="M103 174l-4 22-17 5h30l-4-6 5-21M139 174l5 22-12 5h29l-11-7-1-24" fill="#e08a1e" stroke="#4a2c06" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M46 123l-22-18 8 31c4 29 35 48 76 48 33 0 55-11 62-35 7-23-8-41-7-61 0-10 5-16 14-16 15 0 24-7 24-18 0-13-10-21-24-21-20 0-32 16-32 38 0 21 9 38 6 48-3 9-12 11-24 8-29-9-58-8-81-4Z" fill="url(#gg)" stroke="#4a2c06" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M74 132c16-6 38-6 54 2" fill="none" stroke="#9a6a1c" stroke-width="5" stroke-linecap="round"/>
+      <path d="M197 51l23 9-24 7c4-5 4-10 1-16Z" fill="#e0801f" stroke="#4a2c06" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="187" cy="42" r="5" fill="#1b1203"/>
+      <path d="M170 24l5-14 8 9 8-11 6 14z" fill="#fff0a8" stroke="#7a560a" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="xm" viewBox="0 0 20 20"><path d="M4 4l12 12M16 4L4 16" stroke="#1d1404" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="app" id="app">
+  <header class="top">
+    <button class="ib" id="btnBack" aria-label="Back to menu" hidden>‹</button>
+    <h1 id="title">Golden Goose Puzzle</h1>
+    <button class="ib" id="btnMute" aria-label="Mute sound" aria-pressed="false">🔊</button>
+    <button class="ib" id="btnSettings" aria-label="Settings">⚙︎</button>
+  </header>
+
+  <section class="screen active" id="home" aria-label="Home">
+    <div class="hero">
+      <svg viewBox="14 0 216 214" aria-hidden="true"><use href="#goose"/></svg>
+      <div><h2>Golden Goose<br>Puzzle</h2><p>One goose in every color. No shared rows or columns. No touching.</p></div>
+    </div>
+    <div class="clip" id="hiClip" hidden>
+      <video id="hiVid" muted playsinline loop preload="none" aria-label="Daniel the Golden Goose says hi"></video>
+      <span class="cap">Daniel says hi</span>
+      <div class="cbar"><button class="cb" id="hiSound" type="button">🔊 Hear it</button><button class="cb" id="hiSkip" type="button" aria-label="Skip clip">Skip ✕</button></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sStreak">0</b><span>Day streak 🔥</span></div>
+      <div class="stat"><b id="sBestDaily">—</b><span>Best daily time</span></div>
+      <div class="stat"><b id="sStars">0</b><span>Stars ⭐ of 180</span></div>
+    </div>
+    <button class="btn" id="btnDaily">Today’s Golden Egg<small id="dailySub">Same puzzle for everyone today</small></button>
+    <div class="row2"><button class="btn ghost" id="btnLevels">Level path<small id="lvlSub">60 levels</small></button><button class="btn ghost" id="btnQuick">Quick play<small>Pick a difficulty</small></button></div>
+    <button class="btn ghost" id="btnHow">How to play</button>
+    <p class="note">No sign-up. Progress stays on this device. Every puzzle has exactly one answer you can reach by logic alone.</p>
+  </section>
+
+  <section class="screen" id="levels" aria-label="Level path">
+    <div class="legend"><span><i style="background:#7fd38d"></i>Easy 5×5</span><span><i style="background:#77AADD"></i>Medium 6–7</span><span><i style="background:#EE8866"></i>Hard 8×8</span><span><i style="background:#c98cf0"></i>Expert 9×9</span></div>
+    <div class="path" id="path"></div>
+  </section>
+
+  <section class="screen" id="quick" aria-label="Quick play">
+    <p style="color:var(--mute);margin:6px 0 10px">A brand-new puzzle every time. Each one is checked by the solver: one answer, no guessing.</p>
+    <div class="tiers">
+      <button class="btn" data-n="5">Easy<small>5×5</small></button>
+      <button class="btn" data-n="6">Medium<small>6×6</small></button>
+      <button class="btn" data-n="7">Medium+<small>7×7</small></button>
+      <button class="btn" data-n="8">Hard<small>8×8</small></button>
+      <button class="btn" data-n="9" style="grid-column:span 2">Expert<small>9×9</small></button>
+    </div>
+  </section>
+
+  <section class="screen" id="game" aria-label="Puzzle">
+    <div class="info">
+      <div class="lbl" id="gLabel">Puzzle<small id="gSub"></small></div>
+      <div class="hearts" id="hearts" aria-label="3 hearts left">❤️❤️❤️</div>
+      <div class="timer" id="timer" aria-label="Time">0:00</div>
+      <button class="ib" id="btnPause" aria-label="Pause">⏸</button>
+    </div>
+    <div class="boardwrap" id="boardwrap">
+      <div class="board" id="board" role="grid" aria-label="Puzzle board"></div>
+      <div class="pausecover" id="pausecover"><p style="font-size:22px;font-weight:900;color:var(--gold);margin:0 0 10px">Paused</p><button class="btn" id="btnResume" style="width:200px">Resume</button></div>
+      <div class="loading" id="loading">Laying the golden eggs…</div>
+    </div>
+    <div class="msg" id="msg" aria-live="polite"><p id="msgText">Tap a square: once for ✕, twice for a goose.</p><button class="mini" id="msgBtn" hidden>Do it</button></div>
+    <div class="tools">
+      <button class="tool" id="btnUndo" aria-label="Undo">↶<span>Undo</span></button>
+      <button class="tool" id="btnRedo" aria-label="Redo">↷<span>Redo</span></button>
+      <button class="tool" id="btnHint" aria-label="Hint">💡<span>Hint</span><b class="badge" id="hintBadge">3</b></button>
+      <button class="tool" id="btnAuto" aria-label="Auto mark" aria-pressed="true">✕<span>Auto ✕</span></button>
+      <button class="tool" id="btnRestart" aria-label="Restart puzzle">⟲<span>Restart</span></button>
+    </div>
+  </section>
+</div>
+
+<div class="modal" id="mSettings" role="dialog" aria-modal="true" aria-labelledby="setH"><div class="sheet">
+  <h2 id="setH">Settings</h2>
+  <button class="sw" role="switch" data-k="oneTap"><span><b>One-tap goose</b><small>Tap places a goose. Long-press or drag to mark ✕.</small></span><i class="tg"></i></button>
+  <button class="sw" role="switch" data-k="autoX"><span><b>Auto ✕</b><small>Cross out squares a goose rules out.</small></span><i class="tg"></i></button>
+  <button class="sw" role="switch" data-k="check"><span><b>Hearts (mistake check)</b><small>Off = relaxed mode: clashes glow red, no hearts.</small></span><i class="tg"></i></button>
+  <button class="sw" role="switch" data-k="patterns"><span><b>Color patterns</b><small>Adds a texture to each color area.</small></span><i class="tg"></i></button>
+  <button class="sw" role="switch" data-k="calm"><span><b>Calm motion</b><small>Turns off confetti and animations.</small></span><i class="tg"></i></button>
+  <p class="note">Keyboard: arrows move · Space cycles · G goose · X mark · Delete clears · U/Ctrl+Z undo · Y redo · H hint · P pause</p>
+  <button class="btn" id="setClose">Done</button>
+</div></div>
+
+<div class="modal" id="mHow" role="dialog" aria-modal="true" aria-labelledby="howH"><div class="sheet">
+  <h2 id="howH">How to play</h2>
+  <ol class="rules">
+    <li>Put exactly <b>one goose in every color area</b>.</li>
+    <li>Only one goose per <b>row</b> and per <b>column</b>.</li>
+    <li>Geese <b>can’t touch</b>, not even corner to corner.</li>
+  </ol>
+  <p style="color:var(--mute);font-size:14px">Tap once for ✕ (“no goose here”), twice for a goose, again to clear. Every puzzle can be solved by logic, never by guessing. Stuck? The 💡 hint tells you the next step and why.</p>
+  <button class="btn" id="howTry">Try a tiny 4×4 puzzle</button>
+  <button class="btn ghost" id="howClose">Close</button>
+</div></div>
+
+<div class="modal" id="mEnd" role="dialog" aria-modal="true" aria-labelledby="endH"><div class="sheet">
+  <h2 id="endH">Golden!</h2>
+  <div class="stars" id="endStars" aria-label=""></div>
+  <div class="clip" id="endClip" hidden>
+    <video id="endVid" playsinline preload="none" aria-label="Celebration clip"></video>
+    <span class="cap" id="endCap">Golden Goose approves!</span>
+    <div class="cbar"><button class="cb" id="endSound" type="button">🔊</button><button class="cb" id="endSkip" type="button" aria-label="Skip clip">Skip ✕</button></div>
+  </div>
+  <div class="facts">
+    <div class="stat"><b id="eTime">0:00</b><span>Time</span></div>
+    <div class="stat"><b id="eMist">0</b><span>Mistakes</span></div>
+    <div class="stat"><b id="eHints">0</b><span>Hints</span></div>
+  </div>
+  <p class="note" id="eNote"></p>
+  <button class="btn" id="eNext">Next level</button>
+  <div class="row2"><button class="btn ghost" id="eShare">Share result</button><button class="btn ghost" id="eHome">Menu</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="sr" id="sr" aria-live="assertive"></div>
+
+<script>
+/* Golden Goose Puzzle engine: seeded generator, uniqueness counter, step-by-step logic solver.
+   Pure JS, no DOM. Works in the browser (window.GGEngine) and in Node (module.exports). */
+(function(root){
+'use strict';
+var REGION_NAMES=['Sky','Mint','Sea','Pear','Olive','Butter','Peach','Rose','Pebble'];
+
+function xmur3(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return function(){h=Math.imul(h^(h>>>16),2246822507);h=Math.imul(h^(h>>>13),3266489909);return (h^=h>>>16)>>>0}}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^(a>>>15),1|a);t=t+Math.imul(t^(t>>>7),61|t)^t;return((t^(t>>>14))>>>0)/4294967296}}
+function makeRng(seed){var s=xmur3(String(seed));return mulberry32(s())}
+function shuffle(a,R){for(var i=a.length-1;i>0;i--){var j=Math.floor(R()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(n){var a=[];for(var i=0;i<n;i++)a.push(i);return a}
+
+/* ---------- solution counting (exact backtracking) ---------- */
+function countSolutions(n,reg,limit){
+  limit=limit||2;var count=0,usedC=0,usedR=0,first=null,cols=new Array(n);
+  // order: process rows top-down; prune with region + column + adjacency to previous row
+  (function rec(r,prev){
+    if(count>=limit)return;
+    if(r===n){count++;if(!first)first=cols.slice();return}
+    for(var c=0;c<n;c++){
+      if(usedC&(1<<c))continue;
+      if(prev>=0&&Math.abs(c-prev)<2)continue;
+      var g=reg[r*n+c];if(usedR&(1<<g))continue;
+      usedC|=1<<c;usedR|=1<<g;cols[r]=c;
+      rec(r+1,c);
+      usedC&=~(1<<c);usedR&=~(1<<g);
+      if(count>=limit)return;
+    }
+  })(0,-1);
+  return {count:count,first:first};
+}
+
+/* ---------- logic solver ---------- */
+// state: Array of 0 = open, 1 = ruled out (X), 2 = goose
+function peers(n,i){ // cells a goose at i rules out (row, column, neighbors) - region added by caller
+  var r=(i/n)|0,c=i%n,out=[];
+  for(var k=0;k<n;k++){if(k!==c)out.push(r*n+k);if(k!==r)out.push(k*n+c)}
+  for(var dr=-1;dr<=1;dr++)for(var dc=-1;dc<=1;dc++){if(!dr&&!dc)continue;var rr=r+dr,cc=c+dc;
+    if(rr>=0&&cc>=0&&rr<n&&cc<n&&rr!==r&&cc!==c)out.push(rr*n+cc)}
+  return out;
+}
+function blockedBy(n,reg,i){ // full set ruled out by a goose at i
+  var s=peers(n,i),g=reg[i];
+  for(var k=0;k<n*n;k++)if(reg[k]===g&&k!==i&&s.indexOf(k)<0)s.push(k);
+  return s;
+}
+function units(n,reg){ // list of {kind,id,cells}
+  var U=[],k,r,c;
+  for(k=0;k<n;k++)U.push({kind:'region',id:k,cells:[]});
+  for(r=0;r<n;r++){var row=[],col=[];for(c=0;c<n;c++){row.push(r*n+c);col.push(c*n+r)}U.push({kind:'row',id:r,cells:row});U.push({kind:'col',id:r,cells:col})}
+  for(var i=0;i<n*n;i++)U[reg[i]].cells.push(i);
+  return U;
+}
+function rc(n,i){return 'row '+(((i/n)|0)+1)+', column '+(i%n+1)}
+function unitName(u){return u.kind==='region'?('the '+REGION_NAMES[u.id]+' area'):u.kind==='row'?('row '+(u.id+1)):('column '+(u.id+1))}
+function listJoin(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+
+// find the next deduction. maxLevel limits which techniques are allowed.
+function nextStep(n,reg,state,opts){
+  opts=opts||{};var maxLevel=opts.maxLevel==null?9:opts.maxLevel;
+  var U=units(n,reg),i,j,u;
+  function open(cells){var o=[];for(var q=0;q<cells.length;q++)if(state[cells[q]]===0)o.push(cells[q]);return o}
+  function hasGoose(cells){for(var q=0;q<cells.length;q++)if(state[cells[q]]===2)return true;return false}
+  // level 0: geese already placed rule out their row/column/area/neighbors
+  for(i=0;i<n*n;i++)if(state[i]===2){
+    var b=blockedBy(n,reg,i).filter(function(x){return state[x]===0});
+    if(b.length)return {level:0,tech:'goose-clears',place:[],elim:b,focus:[i],
+      text:'The goose at '+rc(n,i)+' rules out the rest of its row, its column, the '+REGION_NAMES[reg[i]]+' area, and every square touching it.'};
+  }
+  // level 1: a row, column or area with a single open square
+  for(j=0;j<U.length;j++){u=U[j];if(hasGoose(u.cells))continue;var o=open(u.cells);
+    if(o.length===0)return {level:-1,tech:'contradiction',place:[],elim:[],focus:u.cells,text:unitName(u)+' has no room left for a goose. Something earlier is off.'};
+    if(o.length===1)return {level:1,tech:'last-square',place:[o[0]],elim:[],focus:u.cells,
+      text:(unitName(u).charAt(0).toUpperCase()+unitName(u).slice(1))+' has only one open square left, so its goose goes at '+rc(n,o[0])+'.'};
+  }
+  if(maxLevel<2)return null;
+  // level 2: an area squeezed into one row/column, or a row/column squeezed into one area
+  for(j=0;j<U.length;j++){u=U[j];if(hasGoose(u.cells))continue;var o2=open(u.cells);if(o2.length<2)continue;
+    if(u.kind==='region'){
+      var rows={},cols={};o2.forEach(function(x){rows[(x/n)|0]=1;cols[x%n]=1});
+      var rk=Object.keys(rows),ck=Object.keys(cols);
+      if(rk.length===1){var R0=+rk[0],el=[];for(var c=0;c<n;c++){var x=R0*n+c;if(state[x]===0&&reg[x]!==u.id)el.push(x)}
+        if(el.length)return {level:2,tech:'area-in-line',place:[],elim:el,focus:o2,text:'Every open square of '+unitName(u)+' sits in row '+(R0+1)+'. Its goose must land there, so nothing else in row '+(R0+1)+' can hold a goose.'}}
+      if(ck.length===1){var C0=+ck[0],el2=[];for(var r=0;r<n;r++){var x2=r*n+C0;if(state[x2]===0&&reg[x2]!==u.id)el2.push(x2)}
+        if(el2.length)return {level:2,tech:'area-in-line',place:[],elim:el2,focus:o2,text:'Every open square of '+unitName(u)+' sits in column '+(C0+1)+'. Its goose must land there, so nothing else in column '+(C0+1)+' can hold a goose.'}}
+    }else{
+      var gs={};o2.forEach(function(x){gs[reg[x]]=1});var gk=Object.keys(gs);
+      if(gk.length===1){var G0=+gk[0],el3=[];for(var k=0;k<n*n;k++)if(reg[k]===G0&&state[k]===0&&u.cells.indexOf(k)<0)el3.push(k);
+        if(el3.length)return {level:2,tech:'line-in-area',place:[],elim:el3,focus:o2,text:'Every open square of '+unitName(u)+' belongs to the '+REGION_NAMES[G0]+' area. That goose has to be in '+unitName(u)+', so the rest of the '+REGION_NAMES[G0]+' area is empty.'}}
+    }
+  }
+  if(maxLevel<3)return null;
+  // level 3: a square that would leave some row/column/area with nowhere to go
+  for(i=0;i<n*n;i++){if(state[i]!==0)continue;var bl=blockedBy(n,reg,i);
+    for(j=0;j<U.length;j++){u=U[j];if(u.cells.indexOf(i)>=0||hasGoose(u.cells))continue;var o3=open(u.cells);
+      if(o3.length&&o3.every(function(x){return bl.indexOf(x)>=0}))
+        return {level:3,tech:'would-block',place:[],elim:[i],focus:[i].concat(o3),text:'A goose at '+rc(n,i)+' would block every open square of '+unitName(u)+'. So that square must stay empty.'};
+    }
+  }
+  // level 3-4: k areas confined to k rows/columns (and k lines confined to k areas)
+  var free=[];for(j=0;j<n;j++)if(!hasGoose(U[j].cells)&&open(U[j].cells).length)free.push(j);
+  function lineOf(kind,x){return kind==='row'?((x/n)|0):x%n}
+  function combos(arr,k,f){var pick=[];(function go(s){if(pick.length===k){return f(pick.slice())}for(var q=s;q<arr.length;q++){pick.push(arr[q]);if(go(q+1))return true;pick.pop()}})(0)}
+  for(var k2=2;k2<=Math.min(maxLevel>=4?n-2:2,free.length-1);k2++){
+    var res=null;
+    ['row','col'].some(function(kind){
+      // areas -> lines
+      combos(free,k2,function(set){
+        var lines={},cells=[];set.forEach(function(g){open(U[g].cells).forEach(function(x){lines[lineOf(kind,x)]=1;cells.push(x)})});
+        var L=Object.keys(lines).map(Number);if(L.length!==k2)return false;
+        var el=[];for(var x=0;x<n*n;x++)if(state[x]===0&&L.indexOf(lineOf(kind,x))>=0&&set.indexOf(reg[x])<0)el.push(x);
+        if(!el.length)return false;
+        res={level:k2===2?3:4,tech:'areas-fill-lines',place:[],elim:el,focus:cells,text:'The '+listJoin(set.map(function(g){return REGION_NAMES[g]}))+' areas all fit only in '+kind.replace('col','column')+'s '+listJoin(L.sort(function(a,b){return a-b}).map(function(v){return v+1}))+'. Those '+k2+' '+kind.replace('col','column')+'s are taken by them, so no other color can use them.'};
+        return true;
+      });
+      if(res)return true;
+      // lines -> areas
+      var freeLines=[];for(var l=0;l<n;l++){var lc=[];for(var m=0;m<n;m++)lc.push(kind==='row'?l*n+m:m*n+l);if(!hasGoose(lc)&&open(lc).length)freeLines.push(l)}
+      combos(freeLines,k2,function(set){
+        var gs={},cells=[];set.forEach(function(l){for(var m=0;m<n;m++){var x=kind==='row'?l*n+m:m*n+l;if(state[x]===0){gs[reg[x]]=1;cells.push(x)}}});
+        var G=Object.keys(gs).map(Number);if(G.length!==k2)return false;
+        var el=[];for(var x=0;x<n*n;x++)if(state[x]===0&&G.indexOf(reg[x])>=0&&set.indexOf(lineOf(kind,x))<0)el.push(x);
+        if(!el.length)return false;
+        var nm=kind.replace('col','column');
+        res={level:k2===2?3:4,tech:'lines-fill-areas',place:[],elim:el,focus:cells,text:nm.charAt(0).toUpperCase()+nm.slice(1)+'s '+listJoin(set.map(function(v){return v+1}))+' can only use the '+listJoin(G.map(function(g){return REGION_NAMES[g]}))+' areas. Those geese are spoken for, so the rest of those areas is empty.'};
+        return true;
+      });
+      return !!res;
+    });
+    if(res)return res;
+  }
+  return null;
+}
+function applyStep(state,st){st.elim.forEach(function(x){if(state[x]===0)state[x]=1});st.place.forEach(function(x){state[x]=2})}
+function logicSolve(n,reg,opts){
+  var state=new Array(n*n).fill(0),steps=[],maxL=0,score=0,guard=0;
+  while(guard++<500){
+    var placed=state.filter(function(v){return v===2}).length;if(placed===n)break;
+    var st=nextStep(n,reg,state,opts);if(!st||st.level<0)break;
+    steps.push(st);if(st.level>maxL)maxL=st.level;score+=[0,1,2,4,7][st.level];applyStep(state,st);
+  }
+  var solved=state.filter(function(v){return v===2}).length===n;
+  var sol=null;if(solved){sol=[];for(var r=0;r<n;r++)for(var c=0;c<n;c++)if(state[r*n+c]===2)sol[r]=c}
+  return {solved:solved,maxLevel:maxL,score:score,steps:steps.length,solution:sol,open:state.filter(function(v){return v===0}).length};
+}
+
+/* ---------- generator ---------- */
+function genPerm(n,R){
+  var cols=new Array(n),used=0;
+  return (function rec(r,prev){
+    if(r===n)return true;
+    var order=shuffle(range(n),R);
+    for(var q=0;q<n;q++){var c=order[q];if(used&(1<<c))continue;if(prev>=0&&Math.abs(c-prev)<2)continue;
+      used|=1<<c;cols[r]=c;if(rec(r+1,c))return true;used&=~(1<<c)}
+    return false;
+  })(0,-1)?cols:null;
+}
+var D4=[[1,0],[-1,0],[0,1],[0,-1]];
+function growRegions(n,sol,R){
+  var reg=new Array(n*n).fill(-1),r,c,left=n*n-n;
+  var weight=[];for(r=0;r<n;r++){reg[r*n+sol[r]]=r;weight.push(0.3+R()*1.7)}
+  while(left>0){
+    // pick a region by weight, then grow it into a random open neighbor
+    var tot=0;for(r=0;r<n;r++)tot+=weight[r];var p=R()*tot,g=0;for(r=0;r<n;r++){p-=weight[r];if(p<=0){g=r;break}}
+    var cand=[];for(var i=0;i<n*n;i++)if(reg[i]===g){var y=(i/n)|0,x=i%n;D4.forEach(function(d){var yy=y+d[0],xx=x+d[1];if(yy>=0&&xx>=0&&yy<n&&xx<n&&reg[yy*n+xx]<0)cand.push(yy*n+xx)})}
+    if(!cand.length){weight[g]*=0.5;var any=false;for(var k=0;k<n*n;k++)if(reg[k]<0){any=true;break}if(!any)break;
+      // ensure progress: give a random region adjacent to some open cell a boost
+      for(var k2=0;k2<n*n;k2++)if(reg[k2]<0){var y2=(k2/n)|0,x2=k2%n;D4.forEach(function(d){var yy=y2+d[0],xx=x2+d[1];if(yy>=0&&xx>=0&&yy<n&&xx<n&&reg[yy*n+xx]>=0)weight[reg[yy*n+xx]]+=0.5})}
+      continue}
+    reg[cand[Math.floor(R()*cand.length)]]=g;left--;
+  }
+  return reg;
+}
+function connectedWithout(n,reg,g,skip){
+  var cells=[];for(var i=0;i<n*n;i++)if(reg[i]===g&&i!==skip)cells.push(i);
+  if(!cells.length)return false;
+  var seen={},st=[cells[0]];seen[cells[0]]=1;var cnt=1;
+  while(st.length){var i2=st.pop(),y=(i2/n)|0,x=i2%n;D4.forEach(function(d){var yy=y+d[0],xx=x+d[1],j=yy*n+xx;
+    if(yy>=0&&xx>=0&&yy<n&&xx<n&&j!==skip&&reg[j]===g&&!seen[j]){seen[j]=1;cnt++;st.push(j)}})}
+  return cnt===cells.length;
+}
+function quality(n,reg,opts){
+  var cs=countSolutions(n,reg,20);if(cs.count!==1)return {ok:false,cost:1000+cs.count*10};
+  var ls=logicSolve(n,reg,{maxLevel:opts.maxLevel});
+  if(!ls.solved)return {ok:false,cost:ls.open,ls:ls};
+  return {ok:true,cost:0,ls:ls};
+}
+// Every tier must be fully solvable by the logic solver (no guessing). Harder tiers also require the harder techniques.
+var TIERS={easy:{sizes:[5],maxLevel:2,minLevel:0,label:'Easy'},medium:{sizes:[6,7],maxLevel:3,minLevel:0,label:'Medium'},hard:{sizes:[8],maxLevel:4,minLevel:3,label:'Hard'},expert:{sizes:[9],maxLevel:4,minLevel:3,minScore:28,label:'Expert'}};
+function tierForSize(n){return n<=5?'easy':n<=7?'medium':n===8?'hard':'expert'}
+function generate(n,seed,opts){
+  opts=opts||{};var tier=TIERS[tierForSize(n)];var maxLevel=opts.maxLevel||tier.maxLevel,minLevel=tier.minLevel||0,minScore=tier.minScore||0;
+  var R=makeRng('ggq|'+n+'|'+seed),attempts=0;
+  for(var restart=0;restart<200;restart++){
+    var sol=genPerm(n,R);var reg=growRegions(n,sol,R);var q=quality(n,reg,{maxLevel:maxLevel});
+    for(var it=0;it<n*n*12&&!q.ok;it++){
+      attempts++;
+      // mutate: move a border square (never a solution goose) into a neighboring area
+      var i=Math.floor(R()*n*n),y=(i/n)|0,x=i%n;if(sol[y]===x)continue;
+      var d=D4[Math.floor(R()*4)],yy=y+d[0],xx=x+d[1];if(yy<0||xx<0||yy>=n||xx>=n)continue;
+      var g2=reg[yy*n+xx],g1=reg[i];if(g2===g1)continue;if(!connectedWithout(n,reg,g1,i))continue;
+      reg[i]=g2;var q2=quality(n,reg,{maxLevel:maxLevel});
+      if(q2.cost<=q.cost||R()<0.08)q=q2;else reg[i]=g1;
+    }
+    if(q.ok){
+      // shuffle area numbering (so colors vary), then rate the final board exactly as players and tests will see it
+      var map={},next=0,perm=shuffle(range(n),R),out=reg.map(function(g){if(map[g]==null)map[g]=perm[next++];return map[g]});
+      var ls=logicSolve(n,out,{maxLevel:maxLevel});
+      if(!ls.solved||ls.maxLevel<minLevel||ls.score<minScore)continue;
+      return {n:n,regions:out,solution:sol.slice(),rating:{maxLevel:ls.maxLevel,score:ls.score,steps:ls.steps},tier:tierForSize(n),seed:String(seed),restarts:restart,attempts:attempts};
+    }
+  }
+  throw new Error('generation failed');
+}
+function isValidPlacement(n,reg,geese){ // geese: array of cell indices
+  if(geese.length!==n)return false;var rows={},cols={},gs={};
+  for(var a=0;a<geese.length;a++){var i=geese[a],r=(i/n)|0,c=i%n;if(rows[r]||cols[c]||gs[reg[i]])return false;rows[r]=cols[c]=gs[reg[i]]=1;
+    for(var b=a+1;b<geese.length;b++){var j=geese[b];if(Math.abs(((j/n)|0)-r)<=1&&Math.abs(j%n-c)<=1)return false}}
+  return true;
+}
+function conflicts(n,reg,geese){ // indices of geese that break a rule with another goose
+  var bad={};for(var a=0;a<geese.length;a++)for(var b=a+1;b<geese.length;b++){var i=geese[a],j=geese[b];
+    var ri=(i/n)|0,ci=i%n,rj=(j/n)|0,cj=j%n;
+    if(ri===rj||ci===cj||reg[i]===reg[j]||(Math.abs(ri-rj)<=1&&Math.abs(ci-cj)<=1)){bad[i]=1;bad[j]=1}}
+  return Object.keys(bad).map(Number);
+}
+var API={REGION_NAMES:REGION_NAMES,makeRng:makeRng,countSolutions:countSolutions,nextStep:nextStep,applyStep:applyStep,logicSolve:logicSolve,
+  generate:generate,blockedBy:blockedBy,tierForSize:tierForSize,TIERS:TIERS,isValidPlacement:isValidPlacement,conflicts:conflicts,units:units};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else root.GGEngine=API;
+})(this);
+
+</script>
+<script>
+(function(){
+'use strict';
+var E=window.GGEngine;
+var LEVELS=[{"n":5,"r":"4440024000221102211022230","s":"14203","sc":5,"ml":1},{"n":5,"r":"4433344332043223332233122","s":"13042","sc":5,"ml":1},{"n":5,"r":"1442244422444223340200000","s":"02413","sc":5,"ml":1},{"n":5,"r":"0222200233022330044301444","s":"24031","sc":5,"ml":1},{"n":5,"r":"0003300000111421144411144","s":"31420","sc":5,"ml":1},{"n":5,"r":"2224422210220103200032000","s":"41302","sc":7,"ml":2},{"n":5,"r":"1112211122014224442244333","s":"13024","sc":7,"ml":2},{"n":5,"r":"3344013220132221122211222","s":"24130","sc":9,"ml":2},{"n":5,"r":"2222222224110221103333333","s":"14203","sc":9,"ml":2},{"n":5,"r":"1334411444004440022400224","s":"20413","sc":13,"ml":2},{"n":6,"r":"111114111144101144002533002333002333","s":"041352","sc":6,"ml":1},{"n":6,"r":"000233043333044443044413051111011111","s":"302514","sc":6,"ml":1},{"n":6,"r":"550411255441255444222244223333223333","s":"251403","sc":6,"ml":1},{"n":6,"r":"222222222333522333333341300331330311","s":"130425","sc":6,"ml":1},{"n":6,"r":"222333112333522233552033555543555543","s":"205314","sc":8,"ml":2},{"n":6,"r":"432222430002440002441122551122555122","s":"140352","sc":10,"ml":2},{"n":6,"r":"344555444225444415444115441115111100","s":"031524","sc":12,"ml":2},{"n":6,"r":"335442355422333322333222032222032212","s":"315204","sc":18,"ml":3},{"n":6,"r":"111222311122331112435512455552555502","s":"251304","sc":20,"ml":3},{"n":6,"r":"000555003555003555033445231145333115","s":"152403","sc":22,"ml":3},{"n":6,"r":"055555033555033255033211433311443311","s":"420351","sc":22,"ml":3},{"n":6,"r":"122244125504111504135544133333333333","s":"514203","sc":26,"ml":3},{"n":6,"r":"443330543000542000522110552200555000","s":"351420","sc":34,"ml":3},{"n":6,"r":"331111331211222222054442055422055422","s":"415302","sc":36,"ml":3},{"n":6,"r":"311111111114222144221115200115000055","s":"024153","sc":40,"ml":3},{"n":7,"r":"2230611223666123336662336666353366633336443333334","s":"3604152","sc":7,"ml":1},{"n":7,"r":"2255566222256622222262222444233314433334443304444","s":"3516402","sc":7,"ml":1},{"n":7,"r":"6222333622333366233353033335333315534411151111555","s":"3051426","sc":7,"ml":1},{"n":7,"r":"5543344554444455511442511144221066422111642211166","s":"4160352","sc":7,"ml":1},{"n":7,"r":"1265555116553411665346166534616633461666046666604","s":"1306425","sc":9,"ml":2},{"n":7,"r":"1444440144553315555536553333665533356653335555233","s":"6205314","sc":11,"ml":2},{"n":7,"r":"3333333322333144555310455535045553500056550005555","s":"5263140","sc":11,"ml":2},{"n":7,"r":"5211111520031122233112223331226633122466332226633","s":"0361524","sc":13,"ml":3},{"n":7,"r":"2441111244111644401134440013500000350005335555533","s":"0641352","sc":15,"ml":3},{"n":7,"r":"6666633666662266666240065424000544400044440100444","s":"6253041","sc":19,"ml":3},{"n":7,"r":"5555555060025500022250004425003222203322220322112","s":"6153024","sc":21,"ml":3},{"n":7,"r":"5555552665055266604523611422361122211112221122222","s":"5314026","sc":31,"ml":3},{"n":7,"r":"4443333266333026633006663111656331165551115555111","s":"2051463","sc":67,"ml":3},{"n":8,"r":"3333337733337777335555502515554025554544254444442444444426644444","s":"63725041","sc":16,"ml":3},{"n":8,"r":"2225555121111111233300012330006133000411330304113333011133337771","s":"37062514","sc":16,"ml":3},{"n":8,"r":"4444422244444227155444221550000035550000350000003333000633330666","s":"57302416","sc":22,"ml":3},{"n":8,"r":"6661111566111005644110004444000733342207332222773222222733322222","s":"72053641","sc":22,"ml":3},{"n":8,"r":"2222077642222776477777664441176633331666333311663333666633336556","s":"41307526","sc":22,"ml":3},{"n":8,"r":"6333322255333244553322445003444450000044550044447700444177701111","s":"05364172","sc":24,"ml":3},{"n":8,"r":"0000077760040577622407772244477722347717233473112333333123333331","s":"25061374","sc":28,"ml":3},{"n":8,"r":"0444113300466633000666630066666620006666200667662226775626666556","s":"42731506","sc":36,"ml":3},{"n":8,"r":"0033344200033342000633330006663600665666707655557077115577711155","s":"57162403","sc":38,"ml":3},{"n":8,"r":"4444444344447777444477774422057522220555121100051110005511116655","s":"71426035","sc":41,"ml":4},{"n":8,"r":"0733333300033333033344440003444600034466000442220111422511111155","s":"13047526","sc":44,"ml":3},{"n":8,"r":"1111444511666455111644550000442507744425000404220000002300000222","s":"13642075","sc":54,"ml":3},{"n":9,"r":"411113333444133333225557333225557773855577733855555703856550703886550003886600003","s":"420685713","sc":29,"ml":3},{"n":9,"r":"336688888366688888333688666333666644537666644777611004777211044777111011777111111","s":"146807352","sc":29,"ml":3},{"n":9,"r":"558888822650088883655588883668888843668844844661144444644447444664747444664777444","s":"731862405","sc":35,"ml":3},{"n":9,"r":"446655555422255555425555555455535555770033355770000388777011181771111111777111111","s":"318064752","sc":37,"ml":3},{"n":9,"r":"776666555773366655773665555770065551770665666700666666770744662777742262874442222","s":"135827460","sc":37,"ml":3},{"n":9,"r":"444444421455541111055511111555511511585115555885555557885333333885336633866666333","s":"740528613","sc":47,"ml":3},{"n":9,"r":"117772555144472555103432555103333588100333888100003388100003388000003868000008888","s":"253648071","sc":53,"ml":3},{"n":9,"r":"666600888666600877666600847660000844666201144666200024666222224563222222533333322","s":"684751302","sc":57,"ml":3},{"n":9,"r":"111107777410007555411003555466033555660033558630335588633338888622232282622222222","s":"250316847","sc":66,"ml":4},{"n":9,"r":"444472000444477770447777700444477300544453300554551110554511111855516616855111666","s":"582631407","sc":91,"ml":3}];
+var $=function(id){return document.getElementById(id)};
+var NAMES=E.REGION_NAMES;
+var EMOJI=['🟦','🟩','⬜','🟪','🟫','🟨','🟧','🟥','⬛'];
+var PATTERNS=['radial-gradient(#000 1.2px,transparent 1.6px) 0 0/8px 8px','repeating-linear-gradient(45deg,#000 0 1.5px,transparent 1.5px 8px)','repeating-linear-gradient(0deg,#000 0 1.5px,transparent 1.5px 8px)','repeating-linear-gradient(-45deg,#000 0 1.5px,transparent 1.5px 8px)','repeating-linear-gradient(90deg,#000 0 1.5px,transparent 1.5px 8px)','radial-gradient(circle,transparent 3px,#000 3.5px,transparent 4.5px) 0 0/12px 12px','repeating-linear-gradient(45deg,#000 0 1px,transparent 1px 7px),repeating-linear-gradient(-45deg,#000 0 1px,transparent 1px 7px)','linear-gradient(90deg,#000 1px,transparent 1px) 0 0/9px 9px,linear-gradient(#000 1px,transparent 1px) 0 0/9px 9px','radial-gradient(#000 2.4px,transparent 2.8px) 0 0/14px 14px'];
+var PAR={4:30,5:75,6:120,7:180,8:300,9:420};
+var TUT={n:4,regions:[1,0,0,2, 1,0,2,2, 0,0,2,2, 3,3,2,2],solution:[2,0,3,1]};
+
+/* ---------- storage ---------- */
+var SKEY='ggPuzzle.v1';
+var store={settings:{mute:false,oneTap:false,autoX:true,check:true,patterns:false,calm:false},levels:{},daily:{last:'',streak:0,best:0,days:{}},tut:false,save:null};
+try{var raw=localStorage.getItem(SKEY);if(raw){var o=JSON.parse(raw);for(var k in o)store[k]=o[k];store.settings=Object.assign({mute:false,oneTap:false,autoX:true,check:true,patterns:false,calm:false},o.settings||{})}}catch(e){}
+function persist(){try{localStorage.setItem(SKEY,JSON.stringify(store))}catch(e){}}
+var S=store.settings;
+var reduced=function(){return S.calm||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)};
+
+/* ---------- dates ---------- */
+function dkey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function yesterday(){var d=new Date();d.setDate(d.getDate()-1);return dkey(d)}
+var DAILY_SIZE=[8,6,6,7,7,8,9]; // Sun..Sat
+function dailySize(key){var p=key.split('-');return DAILY_SIZE[new Date(+p[0],+p[1]-1,+p[2]).getDay()]}
+function dailyPuzzle(key){return E.generate(dailySize(key),'daily-'+key)}
+function fmt(ms){var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+
+/* ---------- audio: Daniel's songs from the hub (absolute URLs) + tiny synth effects ---------- */
+var HUB='https://goldengoose413.com/games/goose/media/';
+var MUSIC=['gameplay','entrance','goose-anthem','goose','endurance'].map(function(n){return HUB+'music/'+n+'.mp3'});
+var CLIP={hi:HUB+'videos/tetris-2.mp4',win:HUB+'videos/golden-goose-homerun.mp4',perfect:HUB+'videos/tetris-1.mp4',lose:HUB+'videos/tetris-fifth.mp4'};
+var M={started:false,i:0,fails:0,gone:false,el:new Audio(),duck:false};
+M.el.preload='none';M.el.volume=.32;
+function musicPlay(){if(!M.started||S.mute||M.gone||document.hidden)return;if(M.el.src!==MUSIC[M.i])M.el.src=MUSIC[M.i];var p=M.el.play();if(p&&p.catch)p.catch(function(){})}
+function musicNext(){M.i=(M.i+1)%MUSIC.length;M.el.src=MUSIC[M.i];musicPlay()}
+M.el.addEventListener('ended',function(){M.fails=0;musicNext()});
+M.el.addEventListener('playing',function(){M.fails=0});
+M.el.addEventListener('error',function(){if(!M.el.getAttribute('src'))return;M.fails++;if(M.fails>=MUSIC.length){M.gone=true;return}musicNext()});
+function duck(on){M.duck=on;M.el.volume=on?.06:.32}
+var AC=null;
+function firstGesture(){
+  document.removeEventListener('pointerdown',firstGesture,true);document.removeEventListener('keydown',firstGesture,true);
+  M.started=true;musicPlay();
+  try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+}
+document.addEventListener('pointerdown',firstGesture,true);document.addEventListener('keydown',firstGesture,true);
+function sfx(kind){
+  if(S.mute||!AC)return;try{
+  var t=AC.currentTime,notes={place:[[660,.07],[990,.1]],mark:[[420,.04]],wrong:[[180,.18],[140,.2]],win:[[523,.12],[659,.12],[784,.12],[1046,.3]],hint:[[880,.08],[1175,.12]]}[kind]||[];
+  notes.forEach(function(nn){var o=AC.createOscillator(),g=AC.createGain();o.type=kind==='wrong'?'square':'triangle';o.frequency.value=nn[0];
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(kind==='wrong'?.05:.12,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+nn[1]);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+nn[1]+.02);t+=nn[1]*.8});
+  }catch(e){}
+}
+function setMute(m,init){S.mute=m;persist();$('btnMute').textContent=m?'🔇':'🔊';$('btnMute').setAttribute('aria-pressed',String(m));$('btnMute').setAttribute('aria-label',m?'Unmute sound':'Mute sound');
+  if(m){M.el.pause()}else if(!init){M.started=true;if(M.gone){M.gone=false;M.fails=0}musicPlay()}
+  [$('hiVid'),$('endVid')].forEach(function(v){if(m)v.muted=true});
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden){M.el.pause();if(G&&G.running&&!G.done)pauseGame(true)}else musicPlay()});
+
+/* ---------- clips: always skippable, hidden if they fail ---------- */
+function wireClip(v,card,soundBtn,skipBtn){
+  v.addEventListener('error',function(){card.hidden=true;duck(false)});
+  v.addEventListener('playing',function(){card.hidden=false});
+  v.addEventListener('ended',function(){if(!v.loop){duck(false);soundBtn.textContent='▶ Again'}});
+  skipBtn.addEventListener('click',function(){v.pause();v.removeAttribute('src');v.load();card.hidden=true;duck(false)});
+  soundBtn.addEventListener('click',function(){
+    v.loop=false;v.currentTime=0;v.muted=S.mute;if(!v.muted)duck(true);soundBtn.textContent='🔊';
+    var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play().catch(function(){card.hidden=true})});
+  });
+}
+wireClip($('hiVid'),$('hiClip'),$('hiSound'),$('hiSkip'));
+wireClip($('endVid'),$('endClip'),$('endSound'),$('endSkip'));
+var hiSkipped=false;$('hiSkip').addEventListener('click',function(){hiSkipped=true});
+function startHi(){if(hiSkipped)return;var v=$('hiVid');if(!v.getAttribute('src')){v.src=CLIP.hi}v.muted=true;v.loop=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function playEnd(src,cap){
+  var v=$('endVid'),card=$('endClip');card.hidden=true;$('endCap').textContent=cap;$('endSound').textContent='🔊';
+  v.loop=false;v.src=src;v.muted=S.mute;if(!v.muted)duck(true);
+  var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;duck(false);v.play().catch(function(){})});
+}
+function stopEnd(){var v=$('endVid');try{v.pause()}catch(e){}duck(false)}
+
+/* ---------- screens ---------- */
+var current='home';
+function show(id){
+  ['home','levels','quick','game'].forEach(function(s){$(s).classList.toggle('active',s===id)});current=id;
+  $('btnBack').hidden=id==='home';
+  $('title').textContent={home:'Golden Goose Puzzle',levels:'Level path',quick:'Quick play',game:'Golden Goose Puzzle'}[id];
+  if(id==='home'){refreshHome();startHi()}else{try{$('hiVid').pause()}catch(e){}}
+  if(id==='levels')renderPath();
+}
+$('btnBack').addEventListener('click',function(){
+  if(current==='game'){stopTimer();saveGame();show(G&&G.mode==='level'?'levels':G&&G.mode==='quick'?'quick':'home')}else show('home')});
+
+/* ---------- game state ---------- */
+var G=null;
+function newGame(p,mode,meta){
+  meta=meta||{};
+  G={mode:mode,key:meta.key,label:meta.label,sub:meta.sub,level:meta.level,n:p.n,reg:p.regions.slice(),sol:p.solution.slice(),
+     board:new Array(p.n*p.n).fill(0),hearts:3,mistakes:0,hints:mode==='tutorial'?99:3,hintsUsed:0,time:0,t0:0,running:false,done:false,lost:false,
+     hist:[],redo:[],cur:0,hl:null,rating:p.rating||null,check:mode==='tutorial'?true:S.check};
+  G.solSet={};for(var r=0;r<G.n;r++)G.solSet[r*G.n+G.sol[r]]=1;
+  var sv=store.save;
+  if(sv&&sv.key===G.key&&mode!=='tutorial'&&mode!=='quick'){G.board=sv.board.slice();G.time=sv.time;G.hearts=sv.hearts;G.mistakes=sv.mistakes;G.hints=sv.hints;G.hintsUsed=sv.hintsUsed;G.check=sv.check}
+  buildBoard();show('game');$('gLabel').firstChild.nodeValue=G.label;$('gSub').textContent=G.sub||'';
+  setMsg(mode==='tutorial'?'':(S.oneTap?'Tap to place a goose. Long-press or drag to mark ✕.':'Tap once for ✕, twice for a goose. Drag to mark many ✕.'));
+  $('app').classList.remove('paused');render();startTimer();
+  if(mode==='tutorial')tutNext();
+}
+function saveGame(){if(!G||G.done||G.mode==='tutorial'||G.mode==='quick')return;store.save={key:G.key,board:G.board,time:G.time+(G.running?Date.now()-G.t0:0),hearts:G.hearts,mistakes:G.mistakes,hints:G.hints,hintsUsed:G.hintsUsed,check:G.check};persist()}
+function clearSave(){if(store.save&&G&&store.save.key===G.key){store.save=null;persist()}}
+
+/* ---------- timer ---------- */
+var tick=null;
+function elapsed(){return G.time+(G.running?Date.now()-G.t0:0)}
+function startTimer(){if(G.done)return;G.running=true;G.t0=Date.now();clearInterval(tick);tick=setInterval(drawTime,250);drawTime()}
+function stopTimer(){if(G&&G.running){G.time+=Date.now()-G.t0;G.running=false}clearInterval(tick);if(G)drawTime()}
+function drawTime(){$('timer').textContent=fmt(elapsed())}
+function pauseGame(on){if(!G||G.done)return;if(on){stopTimer();$('app').classList.add('paused');$('btnPause').textContent='▶';$('btnPause').setAttribute('aria-label','Resume');saveGame()}else{$('app').classList.remove('paused');$('btnPause').textContent='⏸';$('btnPause').setAttribute('aria-label','Pause');startTimer()}}
+$('btnPause').addEventListener('click',function(){pauseGame(G.running)});
+$('btnResume').addEventListener('click',function(){pauseGame(false)});
+
+/* ---------- board ---------- */
+var cells=[];
+function buildBoard(){
+  var b=$('board'),n=G.n;b.innerHTML='';cells=[];
+  b.style.gridTemplateColumns='repeat('+n+',1fr)';b.style.gridTemplateRows='repeat('+n+',1fr)';
+  for(var r=0;r<n;r++){var rowEl=document.createElement('div');rowEl.setAttribute('role','row');rowEl.style.display='contents';b.appendChild(rowEl);
+    for(var c=0;c<n;c++){var i=r*n+c,g=G.reg[i],el=document.createElement('button');
+    el.className='cell';el.type='button';el.setAttribute('role','gridcell');el.dataset.i=i;el.tabIndex=-1;
+    el.style.setProperty('--c','var(--r'+g+')');el.style.setProperty('--p',PATTERNS[g]);el.style.setProperty('--d',r+c);
+    if(r===0||G.reg[i-n]!==g)el.classList.add('bt');if(r===n-1||G.reg[i+n]!==g)el.classList.add('bb');
+    if(c===0||G.reg[i-1]!==g)el.classList.add('bl');if(c===n-1||G.reg[i+1]!==g)el.classList.add('br');
+    rowEl.appendChild(el);cells.push(el)}}
+  cells[G.cur].tabIndex=0;sizeBoard();
+}
+function sizeBoard(){if(!G)return;var w=$('boardwrap'),s=Math.floor(Math.min(w.clientWidth-4,w.clientHeight-4,560));if(s<120)s=Math.min(window.innerWidth-24,360);$('board').style.width=$('board').style.height=s+'px';$('board').style.fontSize=Math.round(s/G.n*0.42)+'px'}
+window.addEventListener('resize',sizeBoard);
+function blockedSet(){var bs={};if(!S.autoX||!G)return bs;for(var i=0;i<G.board.length;i++)if(G.board[i]===2)E.blockedBy(G.n,G.reg,i).forEach(function(x){bs[x]=1});return bs}
+function geese(){var a=[];G.board.forEach(function(v,i){if(v===2)a.push(i)});return a}
+var GOOSE='<svg class="goose" viewBox="14 0 216 214" aria-hidden="true"><use href="#goose"/></svg>',XM='<svg class="xm" viewBox="0 0 20 20" aria-hidden="true"><use href="#xm"/></svg>';
+function render(){
+  var bs=blockedSet(),bad={};if(!G.check)E.conflicts(G.n,G.reg,geese()).forEach(function(i){bad[i]=1});
+  var hl=G.hl||{focus:[],elim:[],place:[]};
+  document.body.classList.toggle('pat',!!S.patterns);
+  for(var i=0;i<cells.length;i++){var el=cells[i],v=G.board[i],auto=v===0&&bs[i];
+    var want=v===2?'g':v===1?'x':auto?'a':'';
+    if(el.dataset.s!==want){el.innerHTML=v===2?GOOSE:(v===1||auto)?XM:'';el.dataset.s=want}
+    el.classList.toggle('ax',!!auto);el.classList.toggle('bad',!!bad[i]);
+    el.classList.toggle('hf',hl.focus.indexOf(i)>=0&&hl.place.indexOf(i)<0);el.classList.toggle('he',hl.elim.indexOf(i)>=0);el.classList.toggle('hp',hl.place.indexOf(i)>=0);
+    el.classList.toggle('cur',i===G.cur&&kbUsed);
+    var r=Math.floor(i/G.n),c=i%G.n;
+    el.setAttribute('aria-label','Row '+(r+1)+', column '+(c+1)+', '+NAMES[G.reg[i]]+' area, '+(v===2?'goose':v===1?'marked empty':auto?'ruled out':'open')+(bad[i]?', clashes':''));
+  }
+  var h='';for(var k=0;k<3;k++)h+=k<G.hearts?'❤️':'🤍';$('hearts').textContent=G.check?h:'🌿 relaxed';
+  $('hearts').setAttribute('aria-label',G.check?(G.hearts+' hearts left'):'Relaxed mode, no hearts');
+  $('btnUndo').disabled=!G.hist.length;$('btnRedo').disabled=!G.redo.length;
+  $('hintBadge').textContent=G.mode==='tutorial'?'∞':G.hints;$('btnHint').disabled=G.mode!=='tutorial'&&G.hints<=0;
+  $('btnAuto').setAttribute('aria-pressed',String(S.autoX));
+}
+function setMsg(t,btn){$('msgText').textContent=t;var b=$('msgBtn');if(btn){b.hidden=false;b.textContent=btn.label;b.onclick=btn.fn}else{b.hidden=true;b.onclick=null}}
+function snapshot(){G.hist.push(G.board.slice());if(G.hist.length>300)G.hist.shift();G.redo=[]}
+
+/* ---------- moves ---------- */
+function setCell(i,val,opts){ // returns false if rejected
+  opts=opts||{};if(G.done||!G.running&&!opts.force)return false;
+  var prev=G.board[i];if(prev===val)return true;
+  if(val===2&&G.check&&!G.solSet[i]){ // wrong goose: costs a heart, square becomes ✕
+    G.mistakes++;G.hearts--;sfx('wrong');flash(i);
+    if(!opts.noHist)snapshot();G.board[i]=1;G.hl=null;render();saveGame();
+    say('Not there. That goose would break a rule further on.'+(G.hearts>0?' '+G.hearts+' heart'+(G.hearts>1?'s':'')+' left.':''));
+    if(G.hearts<=0)lose();
+    return false;
+  }
+  if(!opts.noHist)snapshot();G.board[i]=val;G.hl=null;
+  if(val===2)sfx('place');else if(val===1)sfx('mark');
+  render();saveGame();checkWin();return true;
+}
+function say(t){setMsg(t);$('sr').textContent=t}
+function flash(i){var el=cells[i];el.classList.remove('wrong');void el.offsetWidth;el.classList.add('wrong');el.innerHTML=GOOSE;el.dataset.s='flash';setTimeout(function(){el.classList.remove('wrong');render()},450)}
+function tapAction(i){
+  if(G.mode==='tutorial')return tutTap(i);
+  var v=G.board[i];
+  if(S.oneTap)setCell(i,v===0?2:0);
+  else setCell(i,v===0?1:v===1?2:0);
+}
+function checkWin(){
+  var gs=geese();if(gs.length!==G.n||!E.isValidPlacement(G.n,G.reg,gs))return;
+  win();
+}
+function undo(){if(!G.hist.length||G.done)return;G.redo.push(G.board.slice());G.board=G.hist.pop();G.hl=null;render();saveGame()}
+function redo(){if(!G.redo.length||G.done)return;G.hist.push(G.board.slice());G.board=G.redo.pop();G.hl=null;render();saveGame();checkWin()}
+$('btnUndo').addEventListener('click',undo);$('btnRedo').addEventListener('click',redo);
+$('btnAuto').addEventListener('click',function(){S.autoX=!S.autoX;persist();render();syncSwitches()});
+$('btnRestart').addEventListener('click',function(){if(G.done)return;snapshot();G.board=new Array(G.n*G.n).fill(0);G.hl=null;render();saveGame();say('Board cleared. Your time keeps running.')});
+
+/* ---------- pointer: tap, long-press, drag-to-mark ---------- */
+var ptr=null;
+function cellFromPoint(x,y){var el=document.elementFromPoint(x,y);while(el&&el!==document.body){if(el.classList&&el.classList.contains('cell'))return +el.dataset.i;el=el.parentNode}return -1}
+$('board').addEventListener('pointerdown',function(e){
+  if(!G||G.done)return;var i=cellFromPoint(e.clientX,e.clientY);if(i<0)return;e.preventDefault();
+  kbUsed=false;G.cur=i;
+  ptr={id:e.pointerId,start:i,last:i,drag:false,long:false,x:e.clientX,y:e.clientY,val:null,snap:false};
+  ptr.timer=setTimeout(function(){if(!ptr||ptr.drag)return;ptr.long=true;if(G.mode==='tutorial')return;var v=G.board[i];if(v!==2){setCell(i,v===1?0:1);if(navigator.vibrate)try{navigator.vibrate(15)}catch(_){}}},380);
+});
+window.addEventListener('pointermove',function(e){
+  if(!ptr||e.pointerId!==ptr.id||G.mode==='tutorial')return;
+  var i=cellFromPoint(e.clientX,e.clientY);if(i<0||i===ptr.last)return;
+  if(!ptr.drag){ptr.drag=true;clearTimeout(ptr.timer);ptr.val=G.board[ptr.start]===1&&!ptr.long?0:1;snapshot();
+    if(G.board[ptr.start]!==2&&!ptr.long)setCell(ptr.start,ptr.val,{noHist:true})}
+  ptr.last=i;if(G.board[i]!==2)setCell(i,ptr.val,{noHist:true});
+});
+function endPtr(e){
+  if(!ptr||e.pointerId!==ptr.id)return;clearTimeout(ptr.timer);
+  var p=ptr;ptr=null;if(e.type==='pointercancel')return;
+  if(!p.drag&&!p.long)tapAction(p.start);
+}
+window.addEventListener('pointerup',endPtr);window.addEventListener('pointercancel',endPtr);
+$('board').addEventListener('contextmenu',function(e){e.preventDefault()});
+// keyboard / screen reader click (no pointer): Enter or Space on a focused cell
+$('board').addEventListener('click',function(e){if(e.detail!==0||!G)return;var el=e.target.closest('.cell');if(el){kbUsed=true;G.cur=+el.dataset.i;tapAction(G.cur);focusCur()}});
+
+/* ---------- keyboard ---------- */
+var kbUsed=false;
+function focusCur(){cells.forEach(function(c,i){c.tabIndex=i===G.cur?0:-1});cells[G.cur].focus({preventScroll:true});render()}
+document.addEventListener('keydown',function(e){
+  var open=document.querySelector('.modal.open');
+  if(e.key==='Escape'&&open){closeModal(open.id);return}
+  if(open||current!=='game'||!G)return;
+  if(e.ctrlKey||e.metaKey){var k0=e.key.toLowerCase();if(k0==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k0==='y'){e.preventDefault();redo()}return}
+  if(e.altKey)return;
+  var n=G.n,r=Math.floor(G.cur/n),c=G.cur%n,k=e.key;
+  var mv={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]}[k];
+  if(mv){e.preventDefault();kbUsed=true;r=Math.max(0,Math.min(n-1,r+mv[0]));c=Math.max(0,Math.min(n-1,c+mv[1]));G.cur=r*n+c;focusCur();return}
+  var kl=k.toLowerCase();
+  if(kl==='p'){pauseGame(G.running);return}
+  if(!G.running||G.done)return;
+  if(kl==='g'||kl==='q'){kbUsed=true;if(G.mode==='tutorial')tutTap(G.cur);else setCell(G.cur,G.board[G.cur]===2?0:2);focusCur()}
+  else if(kl==='x'||kl==='m'){kbUsed=true;if(G.mode!=='tutorial'&&G.board[G.cur]!==2)setCell(G.cur,G.board[G.cur]===1?0:1);focusCur()}
+  else if(k==='Backspace'||k==='Delete'){kbUsed=true;if(G.mode!=='tutorial')setCell(G.cur,0);focusCur()}
+  else if(kl==='u'){undo()}else if(kl==='y'){redo()}else if(kl==='h'){hint()}
+});
+
+/* ---------- hints: explain the next deduction ---------- */
+function logicState(){ // board -> solver state, with what auto ✕ already shows
+  var st=G.board.map(function(v){return v===2?2:v===1?1:0});
+  if(S.autoX)for(var i=0;i<st.length;i++)if(st[i]===2)E.blockedBy(G.n,G.reg,i).forEach(function(x){if(st[x]===0)st[x]=1});
+  return st;
+}
+function findHint(){
+  var gs=geese(),i;
+  for(i=0;i<gs.length;i++)if(!G.solSet[gs[i]])return {fix:true,text:'This goose can’t be part of the answer'+(E.conflicts(G.n,G.reg,gs).indexOf(gs[i])>=0?' (it clashes with another goose)':'')+'. Take it off first.',focus:[gs[i]],place:[],elim:[],apply:function(){setCell(gs[i],0)},label:'Remove it'};
+  for(i=0;i<G.board.length;i++)if(G.board[i]===1&&G.solSet[i]){var j=i;return {fix:true,text:'This ✕ is covering a square that needs a goose. Clear it.',focus:[j],place:[],elim:[],apply:function(){setCell(j,0)},label:'Clear it'}}
+  var st=E.nextStep(G.n,G.reg,logicState());
+  if(!st)return null;
+  return {text:st.text,focus:st.focus,place:st.place,elim:st.elim,tech:st.tech,step:st,label:st.place.length?'Place it':'Mark them',
+    apply:function(){snapshot();st.elim.forEach(function(x){if(G.board[x]===0)G.board[x]=1});st.place.forEach(function(x){G.board[x]=2});G.hl=null;sfx(st.place.length?'place':'mark');render();saveGame();checkWin()}};
+}
+function hint(){
+  if(!G||G.done||!G.running)return;
+  if(G.mode!=='tutorial'&&G.hints<=0){say('No hints left for this puzzle. You’ve got this!');return}
+  var h=findHint();if(!h){say('Everything left follows from what’s on the board. Keep going!');return}
+  if(G.mode!=='tutorial'){G.hints--;G.hintsUsed++}
+  G.hl={focus:h.focus,place:h.place,elim:h.elim};sfx('hint');render();saveGame();
+  setMsg('💡 '+h.text,{label:h.label,fn:function(){h.apply();setMsg('Nice. Keep going, or ask for another hint.')}});
+  $('sr').textContent=h.text;
+  return h;
+}
+$('btnHint').addEventListener('click',hint);
+
+/* ---------- tutorial: a guided 4×4 ---------- */
+var tutStep=null;
+function tutNext(){
+  if(G.done)return;
+  var st=E.nextStep(G.n,G.reg,logicState());
+  if(!st){return}
+  tutStep=st;G.hl={focus:st.focus,place:st.place,elim:st.elim};render();
+  if(st.place.length)setMsg('👉 '+st.text+' Tap the glowing square.');
+  else setMsg('👉 '+st.text,{label:'Mark them',fn:function(){snapshot();st.elim.forEach(function(x){if(G.board[x]===0)G.board[x]=1});G.hl=null;sfx('mark');render();tutNext()}});
+}
+function tutTap(i){
+  if(!tutStep)return;
+  if(tutStep.place.indexOf(i)>=0){snapshot();G.board[i]=2;G.hl=null;sfx('place');render();if(geese().length===G.n&&E.isValidPlacement(G.n,G.reg,geese()))return win();tutNext()}
+  else{sfx('wrong');say(tutStep.place.length?'Tap the glowing square.':'Press “Mark them” to cross those out.')}
+}
+function startTutorial(){S.autoX=true;persist();syncSwitches();newGame({n:4,regions:TUT.regions,solution:TUT.solution},'tutorial',{key:'tutorial',label:'How to play',sub:'Guided 4×4'})}
+
+/* ---------- win / lose ---------- */
+function stars(){var t=elapsed()/1000,par=PAR[G.n]||300;if(G.mistakes===0&&G.hintsUsed===0&&t<=par)return 3;if(G.mistakes<=1&&G.hintsUsed<=1&&t<=par*2)return 2;return 1}
+function win(){
+  if(G.done)return;stopTimer();G.done=true;clearSave();
+  var t=G.time,st=stars();sfx('win');
+  cells.forEach(function(c){c.classList.add('win')});G.hl=null;render();celebrate();
+  var note='';
+  if(G.mode==='level'){var L=store.levels[G.level]||{};L.stars=Math.max(L.stars||0,st);L.best=L.best?Math.min(L.best,t):t;store.levels[G.level]=L;note=L.best===t?'New best time for this level!':'Best: '+fmt(L.best)}
+  if(G.mode==='daily'){var D=store.daily,k=G.key.slice(6);
+    if(!D.days[k]){if(D.last===k){}else if(D.last===prevDay(k))D.streak=(D.streak||0)+1;else D.streak=1;D.last=k;D.days[k]={t:t,m:G.mistakes,h:G.hintsUsed,n:G.n}}
+    else if(t<D.days[k].t)D.days[k].t=t;
+    D.best=D.best?Math.min(D.best,t):t;note='Streak: '+D.streak+' day'+(D.streak===1?'':'s')+' 🔥 · Come back tomorrow for a new egg.'}
+  if(G.mode==='tutorial'){store.tut=true;note='You know the rules. Level 1 is waiting!'}
+  persist();
+  setTimeout(function(){
+    $('endH').textContent=G.mode==='tutorial'?'You did it!':st===3?'Golden!':st===2?'Great job!':'Solved!';
+    $('endStars').textContent=G.mode==='tutorial'?'🪿🪿🪿🪿':'★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st);$('endStars').setAttribute('aria-label',st+' of 3 stars');
+    $('eTime').textContent=fmt(t);$('eMist').textContent=G.mistakes;$('eHints').textContent=G.hintsUsed;$('eNote').textContent=note;
+    var nx=$('eNext');nx.hidden=false;
+    if(G.mode==='level'&&G.level<LEVELS.length-1){nx.textContent='Next level ('+(G.level+2)+')';nx.onclick=function(){closeModal('mEnd');startLevel(G.level+1)}}
+    else if(G.mode==='tutorial'){nx.textContent='Play level 1';nx.onclick=function(){closeModal('mEnd');startLevel(0)}}
+    else if(G.mode==='quick'){nx.textContent='Another one';nx.onclick=function(){closeModal('mEnd');startQuick(G.n)}}
+    else {nx.textContent='Level path';nx.onclick=function(){closeModal('mEnd');show('levels')}}
+    $('eShare').hidden=G.mode==='tutorial';
+    openModal('mEnd');
+    if(G.mode!=='tutorial')playEnd(st===3?CLIP.perfect:CLIP.win,st===3?'Flawless. Golden Goose!':'Golden Goose approves!');
+  },reduced()?100:900);
+}
+function prevDay(k){var p=k.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);d.setDate(d.getDate()-1);return dkey(d)}
+function lose(){
+  stopTimer();G.done=true;G.lost=true;clearSave();
+  // show where the geese were
+  setTimeout(function(){
+    $('endH').textContent='Out of hearts';$('endStars').textContent='🥚';$('endStars').setAttribute('aria-label','No stars');
+    $('eTime').textContent=fmt(G.time);$('eMist').textContent=G.mistakes;$('eHints').textContent=G.hintsUsed;
+    $('eNote').textContent='Tip: a 💡 hint shows the next safe move and explains why.';
+    var nx=$('eNext');nx.textContent='Try again';nx.onclick=function(){closeModal('mEnd');retry()};$('eShare').hidden=true;
+    openModal('mEnd');playEnd(CLIP.lose,'Keep trying!');
+  },500);
+}
+function retry(){var m=G.mode,meta={key:G.key,label:G.label,sub:G.sub,level:G.level};store.save=null;newGame({n:G.n,regions:G.reg,solution:G.sol,rating:G.rating},m,meta)}
+function shareText(){
+  var lines=['🪿 Golden Goose Puzzle'+(G.mode==='daily'?' · Daily '+G.key.slice(6):G.mode==='level'?' · Level '+(G.level+1):' · '+G.n+'×'+G.n),
+    G.n+'×'+G.n+' · ⏱ '+fmt(G.time)+' · '+[0,1,2].map(function(k){return k<G.hearts?'❤️':'🤍'}).join('')+' · 💡'+G.hintsUsed+(G.mode==='daily'?' · 🔥'+store.daily.streak:'')];
+  for(var r=0;r<G.n;r++){var s='';for(var c=0;c<G.n;c++)s+=EMOJI[G.reg[r*G.n+c]];lines.push(s)}
+  lines.push('goldengoose413.com');return lines.join('\n');
+}
+function copyText(t){
+  function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();toast(ok?'Result copied! Paste it anywhere.':'Copy blocked. Long-press to copy.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Result copied! Paste it anywhere.')},fallback);else fallback();
+  window.__lastShare=t;
+}
+$('eShare').addEventListener('click',function(){copyText(shareText())});
+$('eHome').addEventListener('click',function(){closeModal('mEnd');show('home')});
+function toast(t){var el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+
+/* confetti of golden eggs */
+function celebrate(){
+  if(reduced())return;var cv=$('confetti'),cx=cv.getContext('2d'),W=cv.width=innerWidth,H=cv.height=innerHeight,P=[];
+  for(var i=0;i<70;i++)P.push({x:Math.random()*W,y:-20-Math.random()*H*.5,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:Math.random()*6,s:5+Math.random()*6,vr:(Math.random()-.5)*.2});
+  var t0=performance.now();(function fr(t){cx.clearRect(0,0,W,H);P.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.r+=p.vr;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);var g=cx.createLinearGradient(-p.s,-p.s,p.s,p.s);g.addColorStop(0,'#fff4bb');g.addColorStop(.5,'#edcc72');g.addColorStop(1,'#a8721f');cx.fillStyle=g;cx.beginPath();cx.ellipse(0,0,p.s*.75,p.s,0,0,Math.PI*2);cx.fill();cx.restore()});
+    if(t-t0<2600)requestAnimationFrame(fr);else cx.clearRect(0,0,W,H)})(t0);
+}
+
+/* ---------- modals & settings ---------- */
+var lastFocus=null;
+function openModal(id){lastFocus=document.activeElement;$(id).classList.add('open');var f=$(id).querySelector('button:not([hidden])');if(f)f.focus({preventScroll:true})}
+function closeModal(id){$(id).classList.remove('open');if(id==='mEnd')stopEnd();if(id==='mSettings'&&G&&current==='game'&&!G.done&&!$('app').classList.contains('paused'))startTimer();if(lastFocus&&lastFocus.focus)try{lastFocus.focus({preventScroll:true})}catch(e){}}
+function syncSwitches(){document.querySelectorAll('.sw').forEach(function(b){b.setAttribute('aria-checked',String(!!S[b.dataset.k]))});document.body.classList.toggle('rm',!!S.calm);document.body.classList.toggle('pat',!!S.patterns)}
+document.querySelectorAll('.sw').forEach(function(b){b.addEventListener('click',function(){var k=b.dataset.k;S[k]=!S[k];persist();syncSwitches();
+  if(k==='check'&&G&&!G.done&&G.mode!=='tutorial'){G.check=S.check;}
+  if(G&&current==='game')render()})});
+$('btnSettings').addEventListener('click',function(){if(G&&current==='game'&&G.running)stopTimer();syncSwitches();openModal('mSettings')});
+$('setClose').addEventListener('click',function(){closeModal('mSettings')});
+$('btnMute').addEventListener('click',function(){setMute(!S.mute)});
+$('btnHow').addEventListener('click',function(){openModal('mHow')});
+$('howClose').addEventListener('click',function(){closeModal('mHow')});
+$('howTry').addEventListener('click',function(){closeModal('mHow');startTutorial()});
+
+/* ---------- starting puzzles ---------- */
+function withLoading(fn){$('loading').classList.add('on');show('game');$('board').innerHTML='';setTimeout(function(){try{fn()}finally{$('loading').classList.remove('on')}},30)}
+function levelPuzzle(i){var L=LEVELS[i];return {n:L.n,regions:L.r.split('').map(Number),solution:L.s.split('').map(Number),rating:{score:L.sc,maxLevel:L.ml}}}
+function tierName(n){return {easy:'Easy',medium:'Medium',hard:'Hard',expert:'Expert'}[E.tierForSize(n)]}
+function startLevel(i){var p=levelPuzzle(i);newGame(p,'level',{key:'level-'+i,label:'Level '+(i+1),sub:tierName(p.n)+' · '+p.n+'×'+p.n,level:i})}
+function startDaily(){var k=dkey();withLoading(function(){var p=dailyPuzzle(k);newGame(p,'daily',{key:'daily-'+k,label:'Today’s Golden Egg',sub:new Date().toLocaleDateString(undefined,{month:'short',day:'numeric'})+' · '+p.n+'×'+p.n+' '+tierName(p.n)})})}
+function startQuick(n){withLoading(function(){var p=E.generate(n,'quick-'+Date.now()+'-'+Math.random());newGame(p,'quick',{key:'quick',label:'Quick play',sub:tierName(n)+' · '+n+'×'+n})})}
+$('btnDaily').addEventListener('click',startDaily);
+$('btnLevels').addEventListener('click',function(){show('levels')});
+$('btnQuick').addEventListener('click',function(){show('quick')});
+document.querySelectorAll('#quick [data-n]').forEach(function(b){b.addEventListener('click',function(){startQuick(+b.dataset.n)})});
+function unlockedUpTo(){var u=0;for(var i=0;i<LEVELS.length;i++)if(store.levels[i]&&store.levels[i].stars)u=i+1;return Math.min(u,LEVELS.length-1)}
+var TIERC={5:'#7fd38d',6:'#77AADD',7:'#77AADD',8:'#EE8866',9:'#c98cf0'};
+function renderPath(){
+  var p=$('path'),u=unlockedUpTo();p.innerHTML='';
+  LEVELS.forEach(function(L,i){var b=document.createElement('button');b.className='lv';b.type='button';b.style.setProperty('--t',TIERC[L.n]);
+    var st=(store.levels[i]||{}).stars||0;
+    b.innerHTML=(i+1)+'<small>'+(st?'★★★'.slice(0,st)+'☆☆☆'.slice(0,3-st):i<=u?L.n+'×'+L.n:'🔒')+'</small>';
+    b.setAttribute('aria-label','Level '+(i+1)+', '+L.n+' by '+L.n+(i>u?', locked':st?', '+st+' stars':''));
+    if(i>u){b.classList.add('locked');b.disabled=true}else if(i===u&&!st)b.classList.add('next');
+    b.addEventListener('click',function(){startLevel(i)});p.appendChild(b)});
+  var nx=p.querySelector('.next');if(nx)nx.scrollIntoView({block:'center'});
+}
+function refreshHome(){
+  var D=store.daily,k=dkey(),streak=(D.last===k||D.last===yesterday())?D.streak:0;
+  $('sStreak').textContent=streak;$('sBestDaily').textContent=D.best?fmt(D.best):'—';
+  var tot=0;for(var i in store.levels)tot+=store.levels[i].stars||0;$('sStars').textContent=tot;
+  var done=D.days[k];$('dailySub').textContent=done?('Solved in '+fmt(done.t)+' ✓ · tap to replay'):(dailySize(k)+'×'+dailySize(k)+' · same puzzle for everyone today');
+  $('lvlSub').textContent=Math.min(unlockedUpTo()+1,60)+' of 60 open';
+}
+
+/* ---------- boot ---------- */
+setMute(!!S.mute,true);syncSwitches();
+if(!store.tut){$('btnHow').textContent='How to play (start here)'}
+show('home');
+window.__gq={get G(){return G},S:S,store:store,E:E,LEVELS:LEVELS,newGame:newGame,startLevel:startLevel,startDaily:startDaily,startQuick:startQuick,startTutorial:startTutorial,
+  dailyPuzzle:dailyPuzzle,dkey:dkey,hint:hint,findHint:findHint,setCell:setCell,shareText:shareText,music:M,clips:CLIP,musicList:MUSIC,cells:function(){return cells},render:render};
+})();
+</script>
+</body>
+</html>
