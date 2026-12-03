@@ -34,6 +34,7 @@ header.top h1{flex:1;margin:0;font-size:17px;letter-spacing:.3px;color:var(--gol
 .hero p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
 .clip{position:relative;border-radius:14px;overflow:hidden;background:#000;border:1px solid #6b5120;margin:4px 0}
 .clip video{display:block;width:100%;height:150px;object-fit:cover;background:#000}
+.clip video.portrait{height:320px;object-fit:contain}
 .clip .cap{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);padding:2px 8px;border-radius:8px;font-size:12.5px;color:var(--gold);font-weight:700}
 .clip .cbar{position:absolute;right:6px;bottom:6px;display:flex;gap:6px}
 .clip .cb{min-height:40px;min-width:44px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.65);font-size:14px;font-weight:700;padding:0 10px}
@@ -554,6 +555,7 @@ var hiSkipped=false;$('hiSkip').addEventListener('click',function(){hiSkipped=tr
 function startHi(){if(hiSkipped)return;var v=$('hiVid');if(!v.getAttribute('src')){v.src=CLIP.hi}v.muted=true;v.loop=true;var p=v.play();if(p&&p.catch)p.catch(function(){})}
 function playEnd(src,cap){
   var v=$('endVid'),card=$('endClip');card.hidden=true;$('endCap').textContent=cap;$('endSound').textContent='🔊';
+  v.classList.toggle('portrait',src===CLIP.win);
   v.loop=false;v.src=src;v.muted=S.mute;if(!v.muted)duck(true);
   var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;duck(false);v.play().catch(function(){})});
 }
