@@ -151,9 +151,9 @@ function setMute(m){
 /* ---------- media: Daniel's songs + cheer clips, loaded from the hub by absolute URL (nothing copied here) ---------- */
 var HUBROOT='https://goldengoose413.com/';
 var HUBMEDIA=HUBROOT+'games/goose/media/videos/';
-var SONGS=['money-dont-spend-it-all','money-sharing-circle','money-patience-pays','money-little-investor','money-smart-choices','money-waiting-game','money-needs-vs-wants','money-try-again-tomorrow'].map(function(n){return HUBROOT+n+'.mp3'});
+var SONGS=['money-dont-spend-it-all','money-sharing-circle','money-money-train','money-patience-pays','money-needs-vs-wants','money-little-investor','money-smart-choices','money-waiting-game','money-try-again-tomorrow','money-goodnight-money','money-ringmasters-final-lesson','money-build-it-again'].map(function(n){return HUBROOT+n+'.mp3'});
 var music=new Audio();music.preload='auto';music.volume=.35;
-var song=Math.floor(Math.random()*SONGS.length),songFails=0,musicWanted=false,musicGone=false,clipSound=false;
+var song=0,songFails=0,musicWanted=false,musicGone=false,clipSound=false;
 function musicPlay(){
   if(!musicWanted||muted||musicGone||document.hidden)return;
   if(music.src!==SONGS[song])music.src=SONGS[song];
