@@ -294,12 +294,32 @@ var BANK = [
 ["G","Which bird lays the largest egg?","The ostrich","The eagle","The swan","The emu"],
 ["G","What does “24-karat” gold mean?","It is pure gold","It is half gold","It is gold-plated","It is white gold"],
 ["G","Which metal is liquid at room temperature?","Mercury","Iron","Copper","Zinc"],
-["G","Which planet has the most famous system of rings?","Saturn","Mars","Mercury","Earth"]
+["G","Which planet has the most famous system of rings?","Saturn","Mars","Mercury","Earth"],
+// ---------- KNOW THE FAMILY ----------
+["H","How did Daniel meet Carmen?","She was the girl next door","On a dating app","At a Bad Bunny concert","Through a coworker"],
+["H","What year did Daniel and Carmen meet?","2021","2019","2020","2022"],
+["H","What year did Daniel and Carmen get married?","2023","2021","2022","2024"],
+["H","Who is the youngest child in the Hernandez family?","Noah","Dariel","Dylan","Nomar"],
+["H","What year was Noah born?","2023","2020","2021","2022"],
+["H","What is Noah's nickname in the family stories?","The Baby King","The Challenger","The Mop","The Banshee"],
+["H","What is Nomar's nickname in the family stories?","The Mop","The Baby King","The Challenger","The Banshee"],
+["H","Why is Nomar called The Mop?","His wild, curly hair","He loves to clean","He carries a mop everywhere","He picked it himself"],
+["H","What is Dylan's nickname in the family stories?","The Challenger","The Mop","The Baby King","The Banshee"],
+["H","What is Dariel's nickname in the family stories?","The Banshee","The Challenger","The Mop","The Baby King"],
+["H","What is Carmen's nickname in the family stories?","The Dark Queen","The Ringmaster","The Golden Girl","The Boss Lady"],
+["H","What is the family dog's name?","Ginger","Goldie","Bella","Coco"],
+["H","What does Ginger the dog look like?","Small, fluffy and white","A big brown Labrador","A tiny black poodle","A tall greyhound"],
+["H","Where does the Hernandez family call home?","Springfield, Massachusetts","Hartford, Connecticut","Boston, Massachusetts","San Juan, Puerto Rico"],
+["H","How many kids are in the family at home?","Four","Two","Three","Five"],
+["H","Who is the oldest of the kids?","Nomar","Dylan","Dariel","Noah"],
+["H","In what month is Daniel's birthday?","January","March","July","October"],
+["H","What does Daniel wear when he performs as the Golden Goose?","A gold suit","A red cape","A cowboy outfit","A black tuxedo"],
+["H","What is the name of Daniel's music world of songs about the family?","Daniel's Circus of Horrors","The Golden Parade","Springfield Nights","The Goose Show"]
 ];
 
 (function(){
 'use strict';
-var CATS={M:'Music',F:'Movies & TV',P:'Puerto Rico',S:'Springfield & New England',G:'General Knowledge'};
+var CATS={M:'Music',F:'Movies & TV',P:'Puerto Rico',S:'Springfield & New England',G:'General Knowledge',H:'Know the Family'};
 var CAT_KEYS=['M','F','P','S','G'];
 var TIME=15, N=10, KEY='ggTrivia.v1';
 function $(id){return document.getElementById(id)}
@@ -326,10 +346,13 @@ function buildQuestion(row,rnd){
   return {cat:row[0],q:row[1],opts:opts,ans:opts.indexOf(row[2]),right:row[2]};
 }
 function pickSet(rnd,daily){
-  var byCat={};CAT_KEYS.forEach(function(k){byCat[k]=[]});
+  var keys=CAT_KEYS.concat(['H']);
+  var byCat={};keys.forEach(function(k){byCat[k]=[]});
   BANK.forEach(function(r,i){byCat[r[0]].push(i)});
+  var others=shuffle(CAT_KEYS.slice(),rnd).slice(0,4);
+  var use=['H'].concat(others);
   var picks=[];
-  CAT_KEYS.forEach(function(k){var s=shuffle(byCat[k],rnd);picks.push(s[0],s[1])});
+  use.forEach(function(k){var s=shuffle(byCat[k],rnd);picks.push(s[0],s[1])});
   picks=shuffle(picks,rnd);
   return picks.map(function(i){return buildQuestion(BANK[i],rnd)});
 }

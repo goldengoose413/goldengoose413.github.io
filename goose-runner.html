@@ -51,13 +51,12 @@ body.playing #btnPause,body.playing #btnMute,body.paused #btnPause,body.paused #
 <button class="hbtn" id="btnMute" aria-label="Mute sound" aria-pressed="false"><svg id="icoSound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg></button>
 <button class="hbtn" id="btnPause" aria-label="Pause game"><svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
 
-<div id="clipBox" hidden><video id="clipVid" playsinline preload="none" aria-label="Daniel the Golden Goose cheers you on"></video><button id="clipSkip" type="button" aria-label="Skip video">✕</button></div>
 
 <div class="overlay on" id="ovMenu">
   <div class="panel">
     <h1>Goose Runner</h1>
     <p class="big">Help the Golden Goose run!</p>
-    <p>Tap the screen (or press Space) to jump. Collect golden eggs and hop over the friendly bushes, snails and mushrooms.</p>
+    <p>Tap the screen (or press Space) to jump. Collect golden eggs, STOMP the snails, and bonk the golden ? blocks from below for bonus eggs!</p>
     <div class="stats"><div><b id="mBest">0</b><span>Best</span></div><div><b id="mEggs">0</b><span>Total eggs</span></div></div>
     <div class="row"><button class="btn" id="btnPlay">Play!</button></div>
     <div class="row"><button class="btn ghost" id="btnMute2" style="min-height:52px;font-size:18px">Music &amp; sound: on</button></div>
@@ -79,7 +78,6 @@ body.playing #btnPause,body.playing #btnMute,body.paused #btnPause,body.paused #
     <h1 id="overTitle">Oops! Bump!</h1>
     <p class="big" id="overMsg">Nice run!</p>
     <div class="stats"><div><b id="oScore">0</b><span>Score</span></div><div><b id="oEggs">0</b><span>Eggs</span></div><div><b id="oBest">0</b><span>Best</span></div></div>
-    <div class="clip" id="overClip" hidden><video id="overVid" playsinline preload="none" aria-label="Daniel the Golden Goose reacts"></video><button id="overBtn" type="button">Skip ✕</button></div>
     <div class="row"><button class="btn" id="btnAgain">Run again!</button></div>
     <div class="row"><button class="btn ghost" id="btnMenu" style="min-height:52px;font-size:18px">Menu</button></div>
   </div>
@@ -135,11 +133,14 @@ var sfx={
   egg:function(){tone(880,.1,'sine',.1);tone(1320,.14,'sine',.09,.07)},
   party:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.2,'triangle',.11,i*.09)})},
   bump:function(){tone(300,.3,'sine',.12,0,120)},
+  stomp:function(){tone(520,.16,'square',.12,0,140);tone(180,.12,'triangle',.1,.05)},
+  bonk:function(){tone(210,.1,'square',.12,0,90);tone(988,.12,'sine',.1,.08);tone(1319,.16,'sine',.09,.15)},
+  fanfare:function(){[523,659,784,1047,784,1047,1319].forEach(function(f,i){tone(f,.22,'triangle',.11,i*.1)})},
   click:function(){tone(600,.07,'square',.05)}
 };
 function setMute(m){
   muted=m;store.muted=m;persist();
-  if(m){music.pause();cvid.muted=true;ovid.muted=true;duck(false)}else{cvid.muted=false;if(!ovid.paused)ovid.muted=false;musicPlay()}
+  if(m){music.pause()}else{musicPlay()}
   $('btnMute').setAttribute('aria-pressed',String(m));
   $('btnMute').setAttribute('aria-label',m?'Unmute sound':'Mute sound');
   $('btnMute2').textContent='Music & sound: '+(m?'off':'on');
@@ -151,9 +152,7 @@ function setMute(m){
 var HUBROOT='https://goldengoose413.com/';
 var HUBMEDIA=HUBROOT+'games/goose/media/videos/';
 var SONGS=['money-dont-spend-it-all','money-sharing-circle','money-patience-pays','money-little-investor','money-smart-choices','money-waiting-game','money-needs-vs-wants','money-try-again-tomorrow'].map(function(n){return HUBROOT+n+'.mp3'});
-var CELEB=['golden-goose-homerun','tetris-1','tetris-2'].map(function(n){return HUBMEDIA+n+'.mp4'});
-var CLIP_BEST=HUBMEDIA+'golden-goose-homerun.mp4',CLIP_TRY=HUBROOT+'daniel-noah-keep-trying.mp4';
-var music=new Audio();music.preload='none';music.volume=.35;
+var music=new Audio();music.preload='auto';music.volume=.35;
 var song=Math.floor(Math.random()*SONGS.length),songFails=0,musicWanted=false,musicGone=false,clipSound=false;
 function musicPlay(){
   if(!musicWanted||muted||musicGone||document.hidden)return;
@@ -164,42 +163,10 @@ function musicNext(){song=(song+1)%SONGS.length;music.src=SONGS[song];musicPlay(
 music.addEventListener('ended',function(){songFails=0;musicNext()});
 music.addEventListener('playing',function(){songFails=0});
 music.addEventListener('error',function(){songFails++;if(songFails>=SONGS.length){musicGone=true;return}musicNext()});
-function duck(on){music.volume=on?.08:.35}
 document.addEventListener('visibilitychange',function(){if(document.hidden)music.pause();else if(state==='play'||state==='menu'||state==='over')musicPlay()});
 
-var cvid=$('clipVid'),cbox=$('clipBox'),ovid=$('overVid'),ocard=$('overClip');
-function hideCeleb(){try{cvid.pause()}catch(e){}cbox.hidden=true;duck(false)}
-cvid.addEventListener('playing',function(){cbox.hidden=false});
-cvid.addEventListener('ended',hideCeleb);
-cvid.addEventListener('error',hideCeleb);
-$('clipSkip').addEventListener('click',function(e){e.stopPropagation();hideCeleb()});
-var clipN=0,clipReady=false;
-function prepCeleb(){ // warm the next clip so it starts right away
-  if(clipReady)return;clipReady=true;cvid.preload='auto';cvid.src=CELEB[clipN%CELEB.length];try{cvid.load()}catch(e){}
-}
-function playCeleb(){
-  if(!clipReady)cvid.src=CELEB[clipN%CELEB.length];
-  clipN++;clipReady=false;
-  cvid.muted=muted;if(!muted)duck(true);
-  try{cvid.currentTime=0}catch(e){}
-  var p=cvid.play();
-  if(p&&p.catch)p.catch(function(){cvid.muted=true;duck(false);var q=cvid.play();if(q&&q.catch)q.catch(hideCeleb)});
-}
-function stopOver(){try{ovid.pause()}catch(e){}ocard.hidden=true;duck(false)}
-ovid.addEventListener('playing',function(){ocard.hidden=false});
-ovid.addEventListener('ended',function(){duck(false);$('overBtn').textContent='Watch again ▶'});
-ovid.addEventListener('pause',function(){duck(false)});
-ovid.addEventListener('error',function(){ocard.hidden=true;duck(false)});
-$('overBtn').addEventListener('click',function(){
-  if(!ovid.paused&&!ovid.ended){ovid.pause();$('overBtn').textContent='Watch again ▶'}
-  else{$('overBtn').textContent='Skip ✕';playOver()}
-});
-function playOver(){
-  ovid.muted=muted;if(!muted)duck(true);
-  try{ovid.currentTime=0}catch(e){}
-  var p=ovid.play();
-  if(p&&p.catch)p.catch(function(){ovid.muted=true;duck(false);var q=ovid.play();if(q&&q.catch)q.catch(function(){ocard.hidden=true})});
-}
+function hideCeleb(){}
+function stopOver(){}
 
 /* ---------- game state ---------- */
 var state='menu'; // menu | play | paused | over
@@ -208,7 +175,7 @@ var best=store.best||0,totalEggs=store.totalEggs||0;
 function reset(){
   G={t:0,speed:260,dist:0,eggs:0,score:0,
      gy:0,vy:0,onGround:true,jumpBuf:0,coyote:0,
-     obs:[],eggsA:[],parts:[],clouds:G.clouds||[],stars:G.stars||[],
+     obs:[],eggsA:[],blocks:[],floats:[],parts:[],clouds:G.clouds||[],stars:G.stars||[],
      sinceSpawn:0,gap:500,celeb:0,celebText:'',nextCeleb:10,
      bgx:0,hillx:0,runPhase:0,flap:0,hurt:0,shake:0,bonus:0};
   if(!G.clouds.length){for(var i=0;i<6;i++)G.clouds.push({x:Math.random()*900,y:20+Math.random()*120,s:.6+Math.random()*.8})}
@@ -241,6 +208,7 @@ function spawn(){
     var n=5,span=ty.w+110;
     for(var i=0;i<n;i++){var f=i/(n-1);G.eggsA.push({x:x-55+f*span,hy:48+Math.sin(f*Math.PI)*(78+ty.h*.35),ph:Math.random()*6})}
   }
+  if(Math.random()<.5){G.blocks.push({x:x+40,hy:150,used:false,ph:Math.random()*6})}
   var minGap=G.speed*.78+170;
   G.gap=rnd(minGap,minGap+260);
   G.sinceSpawn=0;
@@ -250,6 +218,7 @@ function spawn(){
   }
 }
 
+function floater(x,y,text){G.floats.push({x:x,y:y,text:text,life:1.1,max:1.1})}
 /* ---------- particles ---------- */
 function puff(x,y,n,col){
   if(reduce)n=Math.ceil(n/3);
@@ -288,19 +257,36 @@ function update(dt){
   for(i=G.eggsA.length-1;i>=0;i--){var e=G.eggsA[i];e.x-=dx;if(e.x<-40)G.eggsA.splice(i,1)}
   // collisions (forgiving boxes)
   var gx0=GOOSE_X+14,gx1=GOOSE_X+GW-12,gyBot=GY-G.gy-4,gyTop=GY-G.gy-GW+14;
-  for(i=0;i<G.obs.length;i++){
+  for(i=G.obs.length-1;i>=0;i--){
     o=G.obs[i];
     var ox0=o.x+7,ox1=o.x+o.w-7,oyTop=GY-o.h+8;
-    if(gx1>ox0&&gx0<ox1&&gyBot>oyTop){return gameOver()}
+    if(gx1>ox0&&gx0<ox1&&gyBot>oyTop){
+      if(o.k==='snail'&&G.vy>40&&gyBot<oyTop+30){
+        G.obs.splice(i,1);G.vy=-JUMP_V*.72;G.onGround=false;G.bonus+=25;sfx.stomp();
+        puff(o.x+o.w/2,GY-14,10,'#ffe9a8');floater(o.x+o.w/2,GY-64,'STOMP! +25');continue;
+      }
+      return gameOver();
+    }
   }
+  // bonus blocks: bonk from below
+  for(i=G.blocks.length-1;i>=0;i--){var b=G.blocks[i];b.x-=dx;if(b.x<-80){G.blocks.splice(i,1);continue}
+    if(!b.used){
+      var bx0=b.x,bx1=b.x+36,bb=GY-b.hy,headTop=GY-G.gy-GW;
+      if(GOOSE_X+GW/2>bx0-8&&GOOSE_X+GW/2<bx1+8&&G.vy<0&&headTop<=bb+10&&headTop>=bb-30){
+        b.used=true;G.bonus+=30;sfx.bonk();puff(GOOSE_X+GW/2,bb-6,10,'#fff2b3');floater(GOOSE_X+GW/2,bb-44,'+30');
+        for(var q=0;q<3;q++)G.eggsA.push({x:b.x-20+q*38,hy:b.hy+52,ph:Math.random()*6});
+      }
+    }
+  }
+  for(i=G.floats.length-1;i>=0;i--){var fl=G.floats[i];fl.x-=dx;fl.y-=42*dt;fl.life-=dt;if(fl.life<=0)G.floats.splice(i,1)}
   // eggs
   var cx=GOOSE_X+GW/2,cy=GY-G.gy-GW/2;
   for(i=G.eggsA.length-1;i>=0;i--){
     var ee=G.eggsA[i],ex=ee.x,ey=GY-ee.hy-12;
     var ddx=ex-cx,ddy=ey-cy;
     if(ddx*ddx+ddy*ddy<34*34){
-      G.eggsA.splice(i,1);G.eggs++;totalEggs++;sfx.egg();if(G.eggs%10===4&&!muted)prepCeleb();puff(ex,ey,5,'#fff2b3');
-      if(G.eggs>=G.nextCeleb){G.nextCeleb+=10;G.celeb=1.8;G.celebText=(G.eggs)+' golden eggs!';G.bonus+=50;sfx.party();confetti();playCeleb()}
+      G.eggsA.splice(i,1);G.eggs++;totalEggs++;sfx.egg();puff(ex,ey,5,'#fff2b3');
+      if(G.eggs>=G.nextCeleb){G.nextCeleb+=10;G.celeb=1.8;G.celebText=(G.eggs)+' golden eggs!';G.bonus+=50;sfx.party();confetti()}
     }
   }
   G.score=Math.floor(G.dist/50)+G.eggs*10+G.bonus;
@@ -449,6 +435,21 @@ function drawHud(){
   ctx.restore();
 }
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function drawBlock(b,t){
+  var x=b.x,y=GY-b.hy-36;
+  ctx.save();
+  if(b.used){ctx.globalAlpha=.45}
+  var g=ctx.createLinearGradient(x,y,x,y+36);g.addColorStop(0,'#ffe27a');g.addColorStop(1,'#c58d22');
+  ctx.fillStyle=g;ctx.strokeStyle='#7a5410';ctx.lineWidth=2.5;
+  rr(x,y,36,36,7);ctx.fill();ctx.stroke();
+  ctx.fillStyle=b.used?'#8a6410':'#7a5410';ctx.font='900 24px "Trebuchet MS",system-ui,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(b.used?'★':'?',x+18,y+20);
+  ctx.restore();
+}
+function drawFloats(){
+  for(var i=0;i<G.floats.length;i++){var f=G.floats[i];ctx.save();ctx.globalAlpha=Math.max(0,f.life/f.max);
+    ctx.font='900 19px "Trebuchet MS",system-ui,sans-serif';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#1b1203';ctx.strokeText(f.text,f.x,f.y);ctx.fillStyle='#ffe27a';ctx.fillText(f.text,f.x,f.y);ctx.restore()}
+}
 function drawParts(){
   for(var i=0;i<G.parts.length;i++){
     var p=G.parts[i];ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.c;
@@ -480,11 +481,12 @@ function render(t){
   ctx.clearRect(0,0,W,H);
   drawBg(t);
   var i;
+  for(i=0;i<G.blocks.length;i++)drawBlock(G.blocks[i],t);
   for(i=0;i<G.obs.length;i++)drawObs(G.obs[i],t);
   for(i=0;i<G.eggsA.length;i++){var e=G.eggsA[i];drawEgg(e.x,GY-e.hy-12,t,e.ph)}
   var mode=state==='over'?'hurt':'run';
   drawGoose(GOOSE_X,G.gy,t,mode);
-  drawParts();
+  drawParts();drawFloats();
   if(state==='play'||state==='paused'||state==='over'){drawHud();drawCeleb()}
 }
 
@@ -534,9 +536,9 @@ function gameOver(){
   $('overMsg').textContent=isBest&&sc>0?'You’re a super runner!':'Keep trying, keep trying!';
   $('oScore').textContent=sc;$('oEggs').textContent=G.eggs;$('oBest').textContent=best;
   hideCeleb();
-  ovid.src=(isBest&&sc>0)?CLIP_BEST:CLIP_TRY;$('overBtn').textContent='Skip ✕';ocard.hidden=true;
+  if(isBest&&sc>0){sfx.fanfare();confetti()}
   overAt=performance.now()+700;
-  setTimeout(function(){if(state==='over'){show('ovOver',true);$('btnAgain').focus();playOver()}},650);
+  setTimeout(function(){if(state==='over'){show('ovOver',true);$('btnAgain').focus()}},650);
 }
 function again(){if(state==='over'&&performance.now()>=overAt){stopOver();startGame()}}
 
@@ -579,7 +581,7 @@ document.addEventListener('gesturestart',function(e){e.preventDefault()});
 G={clouds:[],stars:[]};
 resize();reset();setMute(muted);toMenu();
 requestAnimationFrame(function(t){last=t;raf=requestAnimationFrame(frame)});
-window.__runner={music:music,songs:SONGS,celeb:CELEB,get muted(){return muted},get state(){return state},get G(){return G},start:startGame,pause:pause,resume:resume};
+window.__runner={music:music,songs:SONGS,get muted(){return muted},get state(){return state},get G(){return G},start:startGame,pause:pause,resume:resume};
 })();
 </script>
 </body>
