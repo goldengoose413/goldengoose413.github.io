@@ -1,0 +1,131 @@
+/* Golden Goose hub — offline service worker.
+   Open goldengoose413.com once while online; this worker downloads the
+   games and their music/videos in the background so they keep working
+   with no connection (airplane mode, dead zones). */
+var CACHE = 'gg-offline-v1';
+
+var ASSETS = [
+  '/',
+  '/index.html',
+  '/golden-goose-puzzle.html',
+  '/goose-runner.html',
+  '/golden-goose-daily-trivia.html',
+  '/golden-goose-crush.html',
+  '/golden-goose-walls.html',
+  '/kids-corner-golden-egg-tap.html',
+  '/games/goose/arena/index.html',
+  '/games/goose/blocks.html',
+  '/games/goose/kids.html',
+  '/games/goose/match.html',
+  '/games/goose/showdown/index.html',
+
+  /* game code */
+  '/games/goose/arena/app.js',
+  '/games/goose/arena/ratings.js',
+  '/games/goose/arena/styles.css',
+  '/games/goose/arena/favicon.svg',
+  '/games/goose/arena.js',
+  '/games/goose/arena.css',
+  '/games/goose/blocks.css',
+  '/games/goose/blocks.js',
+  '/games/goose/kids-game.js',
+  '/games/goose/kids-levels.js',
+  '/games/goose/match.css',
+  '/games/goose/match.js',
+  '/games/goose/golden-goose.svg',
+  '/games/goose/showdown/game.js',
+  '/games/goose/showdown/style.css',
+  '/games/goose/showdown/game.js?v=chippy-2026-11-28',
+  '/games/goose/showdown/style.css?v=overhaul-2026-11-19',
+
+  /* Noah's album — the kids-game music (12 tracks) */
+  '/money-build-it-again.mp3',
+  '/money-dont-spend-it-all.mp3',
+  '/money-goodnight-money.mp3',
+  '/money-little-investor.mp3',
+  '/money-money-train.mp3',
+  '/money-needs-vs-wants.mp3',
+  '/money-patience-pays.mp3',
+  '/money-ringmasters-final-lesson.mp3',
+  '/money-sharing-circle.mp3',
+  '/money-smart-choices.mp3',
+  '/money-try-again-tomorrow.mp3',
+  '/money-waiting-game.mp3',
+  '/golden-goose-intro-full.mp3',
+
+  /* celebration + puzzle clips */
+  '/daniel-noah-keep-trying.mp4',
+  '/superstar-celebration.mp4',
+  '/homerun-great-job.mp4',
+  '/games/goose/media/videos/golden-goose-homerun.mp4',
+  '/games/goose/media/videos/tetris-1.mp4',
+  '/games/goose/media/videos/tetris-2.mp4',
+  '/games/goose/media/videos/tetris-fifth.mp4',
+
+  /* Circus Showdown — fight music + fighters */
+  '/games/goose/showdown/music/fight-mix.mp3',
+  '/games/goose/showdown/assets/fighter0.png',
+  '/games/goose/showdown/assets/fighter2.png',
+  '/games/goose/showdown/assets/fighter3.png',
+  '/games/goose/showdown/assets/fighter4.png',
+  '/games/goose/showdown/assets/fighter5.png',
+  '/games/goose/showdown/assets/fighter6.png',
+  '/games/goose/showdown/assets/fighter7.png',
+  '/games/goose/showdown/assets/fighter8.png',
+  '/games/goose/showdown/assets/fighter9.png',
+  '/games/goose/showdown/assets/fighter10.png',
+  '/games/goose/showdown/assets/fighter11.png',
+  '/games/goose/showdown/assets/fighter12.png',
+  '/games/goose/showdown/assets/fighter14.png',
+  '/games/goose/showdown/assets/fighter18.png',
+  '/games/goose/showdown/assets/fighter19.png'
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(CACHE).then(function (cache) {
+      return Promise.allSettled(
+        ASSETS.map(function (url) {
+          return fetch(url).then(function (res) {
+            if (res.ok) return cache.put(url, res);
+          }).catch(function () { /* one bad file never blocks the rest */ });
+        })
+      );
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.map(function (k) {
+        if (k !== CACHE) return caches.delete(k);
+      }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET') return;
+  var url = new URL(req.url);
+  if (url.origin !== self.location.origin) return; /* fonts/analytics: network only */
+
+  event.respondWith(
+    caches.match(req, { ignoreSearch: true }).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res.ok) {
+          var copy = res.clone();
+          caches.open(CACHE).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      }).catch(function () {
+        if (req.mode === 'navigate') {
+          return caches.match('/index.html');
+        }
+        throw new Error('offline and not cached');
+      });
+    })
+  );
+});
