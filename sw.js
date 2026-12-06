@@ -12,6 +12,7 @@ var ASSETS = [
   '/assets/hero-crop.webp',
   '/assets/la-reina-de-la-casa-cover.jpg',
   '/assets/la-reina-teaser-clip.mp3',
+  '/assets/con-sazon-cover.jpg',
   '/golden-goose-puzzle.html',
   '/goose-runner.html',
   '/golden-goose-daily-trivia.html',

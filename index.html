@@ -374,6 +374,12 @@
     .albums a:hover .name { text-decoration: underline; text-underline-offset: 3px; }
     .albums .name { font-weight: 600; font-size: 15px; }
     .albums .action { font-size: 13px; color: var(--quiet); white-space: nowrap; }
+    .albums .pending { align-items: center; }
+    .albums .album-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .albums .album-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; flex: 0 0 auto; }
+    .albums .album-meta { display: flex; flex-direction: column; gap: 2px; }
+    .albums .album-sub { font-size: 13px; color: var(--muted); }
+    .albums .pending .soon { margin-bottom: 0; flex: 0 0 auto; }
 
     /* Footer */
     footer {
@@ -660,6 +666,18 @@
           <div>
             <h3 class="eyebrow" style="margin-bottom:4px">The albums</h3>
             <ul class="albums">
+              <li>
+                <div class="pending">
+                  <span class="album-id">
+                    <img class="album-thumb" src="assets/con-sazon-cover.jpg" width="637" height="604" alt="Con Sazón album cover" />
+                    <span class="album-meta">
+                      <span class="name">CON SAZÓN</span>
+                      <span class="album-sub">A Love Story in Every Track — For My Queen</span>
+                    </span>
+                  </span>
+                  <span class="soon">Coming soon</span>
+                </div>
+              </li>
               <li>
                 <a href="https://distrokid.com/hyperfollow/astoundingchamber/daniels-circus-of-horrors-3" target="_blank" rel="noopener noreferrer">
                   <span class="name">Daniel's Circus of Horrors (Album 1)</span>
