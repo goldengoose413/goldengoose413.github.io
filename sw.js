@@ -2,7 +2,7 @@
    Open goldengoose413.com once while online; this worker downloads the
    games and their music/videos in the background so they keep working
    with no connection (airplane mode, dead zones). */
-var CACHE = 'gg-offline-v3';
+var CACHE = 'gg-offline-v4';
 
 var ASSETS = [
   '/',
@@ -15,6 +15,14 @@ var ASSETS = [
   '/assets/con-sazon-cover.jpg',
   '/live/',
   '/live/index.html',
+  '/live/posters/pr-street-festival.jpg',
+  '/live/posters/goose-live-pr-1.jpg',
+  '/live/posters/goose-live-pr-2.jpg',
+  '/live/posters/goose-live-pr-3.jpg',
+  '/live/posters/goose-live-solo-1.jpg',
+  '/live/posters/goose-live-duet-1.jpg',
+  '/live/posters/married-to-the-goose-web.jpg',
+  '/live/posters/suavemente-street.jpg',
   '/golden-goose-puzzle.html',
   '/goose-runner.html',
   '/golden-goose-daily-trivia.html',

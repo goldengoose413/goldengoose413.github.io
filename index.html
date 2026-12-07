@@ -296,6 +296,39 @@
       border-color: #e4dcd0;
     }
 
+    /* Live strip — poster thumbnails */
+    .live-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .live-thumb {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 1px 2px rgba(28,26,23,.04);
+    }
+    .live-thumb:hover { border-color: var(--gold); }
+    .live-thumb img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+    .live-thumb span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      text-align: center;
+    }
+    @media (max-width: 699px) {
+      .live-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
     /* Music */
     .music-layout {
       display: grid;
@@ -630,6 +663,34 @@
       </div>
     </section>
 
+    <section id="live" aria-labelledby="head-live">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Live</span>
+          <h2 id="head-live">Golden Goose Live</h2>
+          <p>The Goose, live — performances and moments.</p>
+        </div>
+        <div class="live-strip">
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="live/posters/pr-street-festival.jpg" width="720" height="1280" loading="lazy" alt="Golden Goose Live — Old San Juan street festival" />
+            <span>Old San Juan</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="live/posters/goose-live-pr-1.jpg" width="720" height="1280" loading="lazy" alt="Golden Goose live on stage in Puerto Rico, fireworks overhead" />
+            <span>Live in Puerto Rico</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="live/posters/married-to-the-goose-web.jpg" width="720" height="406" loading="lazy" alt="Married to the Goose — official music video" />
+            <span>Married to the Goose</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="live/posters/suavemente-street.jpg" width="720" height="1280" loading="lazy" alt="Suavemente — street performance" />
+            <span>Suavemente</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="music" aria-labelledby="head-music">
       <div class="wrap">
         <div class="section-head">
@@ -728,21 +789,6 @@
       </div>
     </section>
 
-    <section id="live" aria-labelledby="head-live">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Live</span>
-          <h2 id="head-live">Golden Goose Live</h2>
-          <p>The Goose, live — performances and moments.</p>
-        </div>
-        <div class="item-grid">
-          <a class="item" href="https://goldengoose413.com/live/">
-            <span class="title">Golden Goose Live</span>
-            <span class="desc">Stage performances, the music video, and moments from Puerto Rico — press play.</span>
-          </a>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer>
@@ -757,6 +803,6 @@
   <script data-goatcounter="https://goldengoose.goatcounter.com/count"
     async src="//gc.zgo.at/count.js"></script>
   <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}</script>
-  <script>window.addEventListener('load',function(){if(!('serviceWorker' in navigator)||!window.caches)return;var KEYS=['/golden-goose-puzzle.html','/goose-runner.html','/games/goose/showdown/game.js'];function check(){caches.open('gg-offline-v3').then(function(c){return Promise.all(KEYS.map(function(k){return c.match(k,{ignoreSearch:true})}))}).then(function(ms){if(ms.every(Boolean)&&!document.getElementById('gg-offline-pill')){var d=document.createElement('div');d.id='gg-offline-pill';d.textContent='\uD83E\uDEBF Games saved on this device \u2014 they work offline';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;background:#1a7f37;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';document.body.appendChild(d);}}).catch(function(){})}check();navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(check,2000)});setTimeout(check,8000);});</script>
+  <script>window.addEventListener('load',function(){if(!('serviceWorker' in navigator)||!window.caches)return;var KEYS=['/golden-goose-puzzle.html','/goose-runner.html','/games/goose/showdown/game.js'];function check(){caches.open('gg-offline-v4').then(function(c){return Promise.all(KEYS.map(function(k){return c.match(k,{ignoreSearch:true})}))}).then(function(ms){if(ms.every(Boolean)&&!document.getElementById('gg-offline-pill')){var d=document.createElement('div');d.id='gg-offline-pill';d.textContent='\uD83E\uDEBF Games saved on this device \u2014 they work offline';d.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:9999;background:#1a7f37;color:#fff;padding:8px 14px;border-radius:999px;font:600 13px system-ui,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.3)';document.body.appendChild(d);}}).catch(function(){})}check();navigator.serviceWorker.addEventListener('controllerchange',function(){setTimeout(check,2000)});setTimeout(check,8000);});</script>
 </body>
 </html>
