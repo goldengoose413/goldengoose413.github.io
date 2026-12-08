@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="Out & About — the Golden Goose out around Springfield: rooftop reveals, downtown walks, the big top, the ballpark, and rides through the city. Watch the appearances." />
+  <title>Out &amp; About | The Golden Goose of Springfield</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f6f1e8'/%3E%3Cpath%20fill='%231c1a17'%20d='M6.2%2020.4c.3-3.4%203.2-6%207.4-5.8%201.1-3.2%203.6-5.8%208.2-6.5.55-.08.98.5.7%201.05-1.2%202.5-.45%204.4%201.25%205.6h.5c1.7.4%202.8%201.8%202.8%203.5%200%201.4-1%202.6-2.4%203.2.2.45.35%201%20.35%201.55%200%202.6-3.5%204.5-10%204.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1%20.3-1.8%201-1.8%201.9%200%20.4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8%201.15-3.1%203-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1%202.7-4.8%205%203-.2%205%20.3%206.35%201.3-.15-.9-.6-1.8-1.5-2.35z'/%3E%3Cpath%20fill='%238a6414'%20d='M26.3%2013.1l2.5.2c.5.05.7.6.32.92l-2.15%201.25c-.38.22-.82-.05-.76-.5l.09-1.87z'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --surface: #fffefb;
+      --footer-bg: #efe8dc;
+      --line: #e4dcd0;
+      --line-strong: #8a8478;
+      --text: #1c1a17;
+      --muted: #5c574f;
+      --quiet: #615c56;
+      --gold: #8a6414;
+      --radius: 14px;
+      --max: 1120px;
+      --nav-h: 60px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Figtree, system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+    h1, h2, h3, .wordmark {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(var(--max), calc(100% - 32px));
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .wordmark svg { flex: 0 0 auto; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface); }
+
+    /* Page head */
+    .page-head {
+      padding: 44px 0 4px;
+      max-width: 44rem;
+    }
+    .eyebrow {
+      display: block;
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--quiet);
+    }
+    .page-head h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4vw, 44px);
+      font-weight: 600;
+    }
+    .page-head p { margin: 0; color: var(--muted); font-size: 17px; }
+
+    /* Clip grid */
+    .clip-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      padding: 30px 0 8px;
+    }
+    .clip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(28,26,23,.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .clip video {
+      width: 100%;
+      display: block;
+      background: #14120f;
+    }
+    .clip-body { padding: 14px 16px 16px; }
+    .clip-body h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 600;
+    }
+    .clip-body p { margin: 0; font-size: 14px; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      margin-top: 56px;
+      padding: 28px 0 40px;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    footer p { margin: 0; }
+    .footer-line {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .footer-small { margin-top: 6px; font-size: 13px; color: var(--quiet); }
+    .footer-small a { text-decoration: underline; text-underline-offset: 3px; }
+
+    @media (max-width: 699px) {
+      .clip-grid { grid-template-columns: 1fr; }
+      .wordmark { font-size: 15px; gap: 6px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 6px 7px; font-size: 13px; }
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .page-head { padding-top: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="wrap">
+      <a class="wordmark" href="../">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M6.2 20.4c.3-3.4 3.2-6 7.4-5.8 1.1-3.2 3.6-5.8 8.2-6.5.55-.08.98.5.7 1.05-1.2 2.5-.45 4.4 1.25 5.6h.5c1.7.4 2.8 1.8 2.8 3.5 0 1.4-1 2.6-2.4 3.2.2.45.35 1 .35 1.55 0 2.6-3.5 4.5-10 4.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1 .3-1.8 1-1.8 1.9 0 .4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8 1.15-3.1 3-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1 2.7-4.8 5 3-.2 5 .3 6.35 1.3-.15-.9-.6-1.8-1.5-2.35z"/>
+          <path fill="currentColor" d="M26.3 13.1l2.5.2c.5.05.7.6.32.92l-2.15 1.25c-.38.22-.82-.05-.76-.5l.09-1.87z"/>
+        </svg>
+        Golden Goose
+      </a>
+      <div class="nav-links">
+        <a href="../">Home</a>
+        <a href="../music/">Music</a>
+        <a href="../live/">Live</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <div class="wrap">
+      <div class="page-head">
+        <span class="eyebrow">Out &amp; About</span>
+        <h1>Out &amp; About in Springfield</h1>
+        <p>When the Golden Goose is out and about around town — rooftops, downtown walks, the big top, the ballpark, and rides through the city. Press play.</p>
+      </div>
+
+      <div class="clip-grid">
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/rooftop-reveal.jpg" src="rooftop-reveal.mp4"></video>
+          <div class="clip-body">
+            <h2>The Rooftop Reveal</h2>
+            <p>High above downtown Springfield at night, golden feathers in the air — Episode 4 is coming. 🪿</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/hidden-in-plain-sight.jpg" src="hidden-in-plain-sight.mp4"></video>
+          <div class="clip-body">
+            <h2>Hidden in Plain Sight</h2>
+            <p>A morning walk through downtown, heads turning as he passes. Some treasures are hidden in plain sight.</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/new-legend.jpg" src="new-legend.mp4"></video>
+          <div class="clip-body">
+            <h2>A New Legend Has Hatched</h2>
+            <p>Opening night at Daniel's Circus of Horrors — the Ringmaster steps out of the big top, and a new legend hatches. 🎪</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/supra-golden-hour.jpg" src="supra-golden-hour.mp4"></video>
+          <div class="clip-body">
+            <h2>Golden Hour</h2>
+            <p>Daniel and the light-blue Supra on a cobblestone street, golden hour in Springfield.</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/supra-crowd.jpg" src="supra-crowd.mp4"></video>
+          <div class="clip-body">
+            <h2>The Whole Block Came Out</h2>
+            <p>The Supra rolls through the neighborhood — and the neighbors roll out with their phones up. 📱</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/aventador-neon-nights.jpg" src="aventador-neon-nights.mp4"></video>
+          <div class="clip-body">
+            <h2>Neon Nights</h2>
+            <p>Rain, neon, and a light-blue Aventador — Springfield after dark, and the whole street watching.</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/ballpark-goose.jpg" src="ballpark-goose.mp4"></video>
+          <div class="clip-body">
+            <h2>The Goose at the Ballpark</h2>
+            <p>Gold vest, packed house, the whole stadium on its feet chanting his name. ⚾</p>
+          </div>
+        </article>
+
+        <article class="clip">
+          <video controls playsinline preload="none" poster="posters/ride-with-the-goose.jpg" src="ride-with-the-goose.mp4"></video>
+          <div class="clip-body">
+            <h2>Ride with the Golden Goose</h2>
+            <p>Springfield has a new ride — the Golden Goose scooter &amp; e-bike tour. Book your Springfield experience. 🛴</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-line">The Golden Goose Never Flies Alone.</p>
+      <p class="footer-small">More appearances, music, and games at <a href="../">goldengoose413.com</a></p>
+    </div>
+  </footer>
+
+  <script data-goatcounter="https://goldengoose.goatcounter.com/count"
+    async src="//gc.zgo.at/count.js"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}</script>
+</body>
+</html>
