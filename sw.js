@@ -2,7 +2,7 @@
    Open goldengoose413.com once while online; this worker downloads the
    games and their music/videos in the background so they keep working
    with no connection (airplane mode, dead zones). */
-var CACHE = 'gg-offline-v11';
+var CACHE = 'gg-offline-v12';
 
 var ASSETS = [
   '/',
@@ -10,9 +10,25 @@ var ASSETS = [
 
   /* light-look homepage assets (Dec 2026) */
   '/assets/hero-crop.webp',
-  '/assets/la-reina-de-la-casa-cover.jpg',
+  '/assets/la-reina-de-la-casa-cover.webp',
   '/assets/la-reina-teaser-clip.mp3',
   '/assets/con-sazon-cover.jpg',
+  '/assets/con-sazon-cover-thumb.webp',
+  '/assets/fonts/fonts.css',
+  '/assets/thumbs/pr-street-festival.webp',
+  '/assets/thumbs/goose-live-pr-1.webp',
+  '/assets/thumbs/married-to-the-goose-web.webp',
+  '/assets/thumbs/suavemente-street.webp',
+  '/assets/thumbs/rooftop-reveal.webp',
+  '/assets/thumbs/new-legend.webp',
+  '/assets/thumbs/supra-golden-hour.webp',
+  '/assets/thumbs/ride-with-the-goose.webp',
+  '/receptionist/',
+  '/receptionist/index.html',
+  '/podcast/',
+  '/podcast/index.html',
+  '/nursery/',
+  '/nursery/index.html',
   '/live/',
   '/live/index.html',
   '/live/posters/pr-street-festival.jpg',

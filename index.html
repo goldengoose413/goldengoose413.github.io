@@ -5,11 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="light" />
   <meta name="description" content="The Golden Goose of Springfield — original music, free games, and family stories from Springfield, Massachusetts. Follow the family everywhere." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Golden Goose of Springfield">
+  <meta property="og:title" content="The Golden Goose of Springfield">
+  <meta property="og:description" content="Original music, free games, and family stories from Springfield, Massachusetts.">
+  <meta property="og:url" content="https://goldengoose413.com/">
+  <meta property="og:image" content="https://goldengoose413.com/assets/hero-crop.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://goldengoose413.com/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "The Golden Goose of Springfield",
+        "url": "https://goldengoose413.com/",
+        "email": "inboxhandledai@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Springfield", "addressRegion": "MA", "addressCountry": "US" }
+      },
+      {
+        "@type": "Person",
+        "name": "Daniel Hernandez",
+        "jobTitle": "Musician and creator",
+        "url": "https://goldengoose413.com/"
+      }
+    ]
+  }
+  </script>
   <title>The Golden Goose of Springfield</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f6f1e8'/%3E%3Cpath%20fill='%231c1a17'%20d='M6.2%2020.4c.3-3.4%203.2-6%207.4-5.8%201.1-3.2%203.6-5.8%208.2-6.5.55-.08.98.5.7%201.05-1.2%202.5-.45%204.4%201.25%205.6h.5c1.7.4%202.8%201.8%202.8%203.5%200%201.4-1%202.6-2.4%203.2.2.45.35%201%20.35%201.55%200%202.6-3.5%204.5-10%204.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1%20.3-1.8%201-1.8%201.9%200%20.4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8%201.15-3.1%203-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1%202.7-4.8%205%203-.2%205%20.3%206.35%201.3-.15-.9-.6-1.8-1.5-2.35z'/%3E%3Cpath%20fill='%238a6414'%20d='M26.3%2013.1l2.5.2c.5.05.7.6.32.92l-2.15%201.25c-.38.22-.82-.05-.76-.5l.09-1.87z'/%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="preload" href="assets/fonts/figtree-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/fraunces-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <style>
     :root {
       --bg: #f6f1e8;
@@ -452,10 +481,14 @@
       .item-grid { grid-template-columns: 1fr; }
       .wordmark { font-size: 15px; gap: 6px; }
       .nav-links { gap: 0; }
-      .nav-links a { padding: 6px 7px; font-size: 13px; }
+      .nav-links a { padding: 6px 4px; font-size: 12px; letter-spacing: -0.01em; white-space: nowrap; }
       .wrap { width: min(var(--max), calc(100% - 32px)); }
       section { padding-top: 44px; }
       .featured-body p { hyphens: none; }
+    }
+    @media (max-width: 560px) {
+      .wordmark { font-size: 0; gap: 0; }
+      .wordmark svg { width: 24px; height: 24px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -477,6 +510,7 @@
         <a href="#games">Games</a>
         <a href="music/">Music</a>
         <a href="out-and-about/">Out &amp; About</a>
+        <a href="receptionist/">For Business</a>
         <a href="#family">Family</a>
       </div>
     </div>
@@ -489,7 +523,7 @@
       </figure>
       <div class="hero-copy">
         <h1>The Golden Goose of Springfield</h1>
-        <p class="who">Original music, free games, and family stories.</p>
+        <p class="who">Free browser games, original albums, and family stories. New: Always Answered, an AI receptionist for small businesses.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#games">Play the Games</a>
           <a class="btn btn-ghost" href="music/">Listen to the Music</a>
@@ -500,6 +534,186 @@
   </header>
 
   <main>
+    <section id="games" aria-labelledby="head-games">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Games</span>
+          <h2 id="head-games">Play the games</h2>
+          <p>No downloads, no sign-ups. Just play.</p>
+        </div>
+        <div class="item-grid">
+          <a class="item" href="https://golden-goose-great-escape.circusofhorrors.chatgpt.site">
+            <span class="title">The Great Escape</span>
+            <span class="desc">Sliding-block puzzle — free the goose. 24 levels.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/games/goose/arena/index.html">
+            <span class="title">Play the Golden Goose</span>
+            <span class="desc">The arena game — 50 levels. Then survive.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/golden-goose-crush.html">
+            <span class="title">Golden Goose Crush</span>
+            <span class="desc">Match 3 — crush the board, free to play.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/golden-goose-puzzle.html">
+            <span class="title">Golden Goose Puzzle</span>
+            <span class="desc">One golden goose in every color, with no shared rows or columns and no touching. A new daily egg, 60 levels, and hints that explain the logic.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/golden-goose-walls.html">
+            <span class="title">Golden Goose Walls</span>
+            <span class="desc">Castle puzzle — guard the goose, shut out the invaders. 10 levels.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/golden-goose-daily-trivia.html">
+            <span class="title">Golden Goose Daily Trivia</span>
+            <span class="desc">New questions every day — music, movies, Puerto Rico, Springfield, and Know the Family: Daniel, Carmen and the kids. Come back daily to keep your streak.</span>
+          </a>
+          <a class="item" href="https://goldengoose413.com/games/goose/showdown/index.html">
+            <span class="title">Circus Showdown</span>
+            <span class="desc">Fighting game — 18 fighters, three arenas, solo or two-player.</span>
+          </a>
+        </div>
+
+        <div class="kids-head">
+          <span class="eyebrow">For kids</span>
+          <h3>Kids Corner</h3>
+          <p>Simple games for young players — big buttons, no sign-ups, no downloads.</p>
+        </div>
+        <div class="item-grid">
+          <a class="item item-kids" href="https://goldengoose413.com/nursery/">
+            <span class="title">Nursery Rhymes</span>
+            <span class="desc">Golden Goose Nursery Rhymes — Volume 1. Eleven storybook videos for little ones — press play and sing along.</span>
+          </a>
+          <a class="item item-kids" href="https://goldengoose413.com/kids-corner-golden-egg-tap.html">
+            <span class="title">Golden Egg Tap</span>
+            <span class="desc">Tap the golden eggs as they appear — Daniel cheers you on, with a celebration every 10 points.</span>
+          </a>
+          <a class="item item-kids" href="https://goldengoose413.com/games/goose/kids.html">
+            <span class="title">Little Goose Escape</span>
+            <span class="desc">A first step into the escape — a simple sliding puzzle for kids.</span>
+          </a>
+          <a class="item item-kids" href="https://goldengoose413.com/games/goose/blocks.html">
+            <span class="title">Little Goose Blocks</span>
+            <span class="desc">Slow falling pieces, colorful rows, and Golden Goose songs.</span>
+          </a>
+          <a class="item item-kids" href="https://goldengoose413.com/games/goose/match.html">
+            <span class="title">Golden Goose Match</span>
+            <span class="desc">Find the matching pictures. Start with two pairs and work your way up.</span>
+          </a>
+          <a class="item item-kids" href="https://goldengoose413.com/goose-runner.html">
+            <span class="title">Goose Runner</span>
+            <span class="desc">Run with the Goose — tap to jump, duck under trouble, and chase a new high score.</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="music" aria-labelledby="head-music">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Music</span>
+          <h2 id="head-music">Daniel's Circus of Horrors</h2>
+          <p>Original songs and full albums — the family, turned into music.</p>
+        </div>
+        <div class="listen-row">
+          <a href="https://open.spotify.com/artist/1mVDHU1XytNaCYYpl62gku" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
+          <a href="https://suno.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">Listen on Suno</a>
+          <a href="https://www.youtube.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a href="https://www.tiktok.com/@danielscircus" target="_blank" rel="noopener noreferrer">TikTok</a>
+          <a href="https://www.instagram.com/danielscircusofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+        <div class="music-layout">
+          <aside class="featured">
+            <img src="assets/la-reina-de-la-casa-cover.webp" width="756" height="756" alt="La Reina de la Casa album cover" />
+            <div class="featured-body">
+              <span class="soon">Coming soon</span>
+              <h3>La Reina de la Casa</h3>
+              <p>Fourteen tracks for Carmen — tropical merengue-pop. The link will appear here first.</p>
+              <div class="teaser">
+                <span>Teaser</span>
+                <audio controls preload="none" src="assets/la-reina-teaser-clip.mp3">
+                  Your browser cannot play this teaser.
+                </audio>
+              </div>
+            </div>
+          </aside>
+          <div>
+            <h3 class="eyebrow" style="margin-bottom:4px">The albums</h3>
+            <a class="item" href="music/">
+              <span class="title">Browse all the albums →</span>
+              <span class="desc">The whole catalog lives on the Music page — Album 1, Out of the Box, The Encore Vol. 3, Salsa After Dark, Ringmaster En La Casa, Milton Vol. 1, and Noah's two money albums, all ready to stream.</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="business" aria-labelledby="head-business">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">For small businesses</span>
+          <h2 id="head-business">Never miss a customer call again.</h2>
+          <p>Always Answered is an AI receptionist that answers in your business's name, takes the message, and texts you the details. Works on your existing number.</p>
+        </div>
+        <p style="font-size:18px;font-weight:700;margin:0 0 16px">$99/month &middot; First 30 days free</p>
+        <a class="btn btn-primary" href="receptionist/">See how it works &rarr;</a>
+      </div>
+    </section>
+
+    <section id="live" aria-labelledby="head-live">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Live</span>
+          <h2 id="head-live">Golden Goose Live</h2>
+          <p>The Goose, live — performances and moments.</p>
+        </div>
+        <div class="live-strip">
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="assets/thumbs/pr-street-festival.webp" width="510" height="907" loading="lazy" alt="Golden Goose Live — Old San Juan street festival" />
+            <span>Old San Juan</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="assets/thumbs/goose-live-pr-1.webp" width="510" height="907" loading="lazy" alt="Golden Goose live on stage in Puerto Rico, fireworks overhead" />
+            <span>Live in Puerto Rico</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="assets/thumbs/married-to-the-goose-web.webp" width="510" height="288" loading="lazy" alt="Married to the Goose — official music video" />
+            <span>Married to the Goose</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/live/">
+            <img src="assets/thumbs/suavemente-street.webp" width="510" height="907" loading="lazy" alt="Suavemente — street performance" />
+            <span>Suavemente</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="out-and-about" aria-labelledby="head-out">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Out &amp; About</span>
+          <h2 id="head-out">Out &amp; About in Springfield</h2>
+          <p>When the Golden Goose is out and about around town — rooftops, rides, ballparks, and Springfield streets.</p>
+        </div>
+        <div class="live-strip">
+          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
+            <img src="assets/thumbs/rooftop-reveal.webp" width="510" height="287" loading="lazy" alt="The Goose above downtown Springfield at night, golden feathers in the air" />
+            <span>The Rooftop Reveal</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
+            <img src="assets/thumbs/new-legend.webp" width="510" height="287" loading="lazy" alt="The Ringmaster steps out of the big top tent" />
+            <span>A New Legend Has Hatched</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
+            <img src="assets/thumbs/supra-golden-hour.webp" width="510" height="907" loading="lazy" alt="Daniel and the light-blue Supra at golden hour" />
+            <span>Golden Hour</span>
+          </a>
+          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
+            <img src="assets/thumbs/ride-with-the-goose.webp" width="510" height="287" loading="lazy" alt="Ride with the Golden Goose — Springfield has a new ride" />
+            <span>Ride with the Golden Goose</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section id="follow" aria-labelledby="head-follow">
       <div class="wrap">
         <div class="section-head">
@@ -591,181 +805,13 @@
         </div>
       </div>
     </section>
-
-    <section id="games" aria-labelledby="head-games">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Games</span>
-          <h2 id="head-games">Play the games</h2>
-          <p>No downloads, no sign-ups. Just play.</p>
-        </div>
-        <div class="item-grid">
-          <a class="item" href="https://golden-goose-great-escape.circusofhorrors.chatgpt.site">
-            <span class="title">The Great Escape</span>
-            <span class="desc">Sliding-block puzzle — free the goose. 24 levels.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/games/goose/arena/index.html">
-            <span class="title">Play the Golden Goose</span>
-            <span class="desc">The arena game — 50 levels. Then survive.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/golden-goose-crush.html">
-            <span class="title">Golden Goose Crush</span>
-            <span class="desc">Match 3 — crush the board, free to play.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/golden-goose-puzzle.html">
-            <span class="title">Golden Goose Puzzle</span>
-            <span class="desc">One golden goose in every color, with no shared rows or columns and no touching. A new daily egg, 60 levels, and hints that explain the logic.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/golden-goose-walls.html">
-            <span class="title">Golden Goose Walls</span>
-            <span class="desc">Castle puzzle — guard the goose, shut out the invaders. 10 levels.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/golden-goose-daily-trivia.html">
-            <span class="title">Golden Goose Daily Trivia</span>
-            <span class="desc">New questions every day — music, movies, Puerto Rico, Springfield, and Know the Family: Daniel, Carmen and the kids. Come back daily to keep your streak.</span>
-          </a>
-          <a class="item" href="https://goldengoose413.com/games/goose/showdown/index.html">
-            <span class="title">Circus Showdown</span>
-            <span class="desc">Fighting game — 18 fighters, three arenas, solo or two-player.</span>
-          </a>
-        </div>
-
-        <div class="kids-head">
-          <span class="eyebrow">For kids</span>
-          <h3>Kids Corner</h3>
-          <p>Simple games for young players — big buttons, no sign-ups, no downloads.</p>
-        </div>
-        <div class="item-grid">
-          <a class="item item-kids" href="https://goldengoose413.com/nursery/">
-            <span class="title">Nursery Rhymes</span>
-            <span class="desc">Golden Goose Nursery Rhymes — Volume 1. Eleven storybook videos for little ones — press play and sing along.</span>
-          </a>
-          <a class="item item-kids" href="https://goldengoose413.com/kids-corner-golden-egg-tap.html">
-            <span class="title">Golden Egg Tap</span>
-            <span class="desc">Tap the golden eggs as they appear — Daniel cheers you on, with a celebration every 10 points.</span>
-          </a>
-          <a class="item item-kids" href="https://goldengoose413.com/games/goose/kids.html">
-            <span class="title">Little Goose Escape</span>
-            <span class="desc">A first step into the escape — a simple sliding puzzle for kids.</span>
-          </a>
-          <a class="item item-kids" href="https://goldengoose413.com/games/goose/blocks.html">
-            <span class="title">Little Goose Blocks</span>
-            <span class="desc">Slow falling pieces, colorful rows, and Golden Goose songs.</span>
-          </a>
-          <a class="item item-kids" href="https://goldengoose413.com/games/goose/match.html">
-            <span class="title">Golden Goose Match</span>
-            <span class="desc">Find the matching pictures. Start with two pairs and work your way up.</span>
-          </a>
-          <a class="item item-kids" href="https://goldengoose413.com/goose-runner.html">
-            <span class="title">Goose Runner</span>
-            <span class="desc">Run with the Goose — tap to jump, duck under trouble, and chase a new high score.</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="live" aria-labelledby="head-live">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Live</span>
-          <h2 id="head-live">Golden Goose Live</h2>
-          <p>The Goose, live — performances and moments.</p>
-        </div>
-        <div class="live-strip">
-          <a class="live-thumb" href="https://goldengoose413.com/live/">
-            <img src="live/posters/pr-street-festival.jpg" width="720" height="1280" loading="lazy" alt="Golden Goose Live — Old San Juan street festival" />
-            <span>Old San Juan</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/live/">
-            <img src="live/posters/goose-live-pr-1.jpg" width="720" height="1280" loading="lazy" alt="Golden Goose live on stage in Puerto Rico, fireworks overhead" />
-            <span>Live in Puerto Rico</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/live/">
-            <img src="live/posters/married-to-the-goose-web.jpg" width="720" height="406" loading="lazy" alt="Married to the Goose — official music video" />
-            <span>Married to the Goose</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/live/">
-            <img src="live/posters/suavemente-street.jpg" width="720" height="1280" loading="lazy" alt="Suavemente — street performance" />
-            <span>Suavemente</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="out-and-about" aria-labelledby="head-out">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Out &amp; About</span>
-          <h2 id="head-out">Out &amp; About in Springfield</h2>
-          <p>When the Golden Goose is out and about around town — rooftops, rides, ballparks, and Springfield streets.</p>
-        </div>
-        <div class="live-strip">
-          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
-            <img src="out-and-about/posters/rooftop-reveal.jpg" width="1280" height="720" loading="lazy" alt="The Goose above downtown Springfield at night, golden feathers in the air" />
-            <span>The Rooftop Reveal</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
-            <img src="out-and-about/posters/new-legend.jpg" width="1280" height="720" loading="lazy" alt="The Ringmaster steps out of the big top tent" />
-            <span>A New Legend Has Hatched</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
-            <img src="out-and-about/posters/supra-golden-hour.jpg" width="720" height="1280" loading="lazy" alt="Daniel and the light-blue Supra at golden hour" />
-            <span>Golden Hour</span>
-          </a>
-          <a class="live-thumb" href="https://goldengoose413.com/out-and-about/">
-            <img src="out-and-about/posters/ride-with-the-goose.jpg" width="1280" height="720" loading="lazy" alt="Ride with the Golden Goose — Springfield has a new ride" />
-            <span>Ride with the Golden Goose</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section id="music" aria-labelledby="head-music">
-      <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow">Music</span>
-          <h2 id="head-music">Daniel's Circus of Horrors</h2>
-          <p>Original songs and full albums — the family, turned into music.</p>
-        </div>
-        <div class="listen-row">
-          <a href="https://open.spotify.com/artist/1mVDHU1XytNaCYYpl62gku" target="_blank" rel="noopener noreferrer">Listen on Spotify</a>
-          <a href="https://suno.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">Listen on Suno</a>
-          <a href="https://www.youtube.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">YouTube</a>
-          <a href="https://www.tiktok.com/@danielscircus" target="_blank" rel="noopener noreferrer">TikTok</a>
-          <a href="https://www.instagram.com/danielscircusofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>
-        <div class="music-layout">
-          <aside class="featured">
-            <img src="assets/la-reina-de-la-casa-cover.jpg" width="800" height="800" alt="La Reina de la Casa album cover" />
-            <div class="featured-body">
-              <span class="soon">Coming soon</span>
-              <h3>La Reina de la Casa</h3>
-              <p>Fourteen tracks for Carmen — tropical merengue-pop. The link will appear here first.</p>
-              <div class="teaser">
-                <span>Teaser</span>
-                <audio controls preload="none" src="assets/la-reina-teaser-clip.mp3">
-                  Your browser cannot play this teaser.
-                </audio>
-              </div>
-            </div>
-          </aside>
-          <div>
-            <h3 class="eyebrow" style="margin-bottom:4px">The albums</h3>
-            <a class="item" href="music/">
-              <span class="title">Browse all the albums →</span>
-              <span class="desc">The whole catalog lives on the Music page — Album 1, Out of the Box, The Encore Vol. 3, Salsa After Dark, Ringmaster En La Casa, Milton Vol. 1, and Noah's two money albums, all ready to stream.</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <footer>
     <div class="wrap">
       <p class="footer-line">The Golden Goose Never Flies Alone.</p>
       <p class="footer-small">New albums land here first.</p>
+      <p class="footer-small"><a href="receptionist/" style="text-decoration:underline;text-underline-offset:3px">Always Answered: AI receptionist for small businesses &rarr;</a></p>
     </div>
   </footer>
 
