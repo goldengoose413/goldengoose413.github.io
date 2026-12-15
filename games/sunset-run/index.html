@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light" />
+  <title>Sunset Run | The Golden Goose of Springfield</title>
+  <meta name="description" content="Golden Goose • Sunset Run — a free 3D driving game. Cruise Sunset City as the Golden Goose or the Dark Queen. Start Chapter 1, or take the long way home with Golden Goose Radio." />
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Golden Goose of Springfield">
+  <meta property="og:title" content="Golden Goose • Sunset Run">
+  <meta property="og:description" content="A free 3D drive through Sunset City — play as the Golden Goose or the Dark Queen. No downloads, no sign-ups. Just play.">
+  <meta property="og:url" content="https://goldengoose413.com/games/sunset-run/">
+  <meta property="og:image" content="https://goldengoose413.com/assets/hero-crop.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://goldengoose413.com/games/sunset-run/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f6f1e8'/%3E%3Cpath%20fill='%231c1a17'%20d='M6.2%2020.4c.3-3.4%203.2-6%207.4-5.8%201.1-3.2%203.6-5.8%208.2-6.5.55-.08.98.5.7%201.05-1.2%202.5-.45%204.4%201.25%205.6h.5c1.7.4%202.8%201.8%202.8%203.5%200%201.4-1%202.6-2.4%203.2.2.45.35%201%20.35%201.55%200%202.6-3.5%204.5-10%204.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1%20.3-1.8%201-1.8%201.9%200%20.4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8%201.15-3.1%203-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1%202.7-4.8%205%203-.2%205%20.3%206.35%201.3-.15-.9-.6-1.8-1.5-2.35z'/%3E%3Cpath%20fill='%238a6414'%20d='M26.3%2013.1l2.5.2c.5.05.7.6.32.92l-2.15%201.25c-.38.22-.82-.05-.76-.5l.09-1.87z'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css" />
+  <link rel="preload" href="../../assets/fonts/figtree-normal-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../../assets/fonts/fraunces-normal-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <style>
+    :root {
+      --bg: #f6f1e8;
+      --bg-raise: #f3eee5;
+      --surface: #fffefb;
+      --footer-bg: #efe8dc;
+      --line: #e4dcd0;
+      --line-strong: #8a8478;
+      --text: #1c1a17;
+      --muted: #5c574f;
+      --quiet: #615c56;
+      --gold: #8a6414;
+      --gold-ink: #fffdf8;
+      --radius: 14px;
+      --max: 1120px;
+      --nav-h: 60px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Figtree, system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible {
+      outline: 2px solid var(--text);
+      outline-offset: 3px;
+    }
+    h1, h2, .wordmark {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-optical-sizing: auto;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    .wrap {
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(var(--max), calc(100% - 32px));
+    }
+    .wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .wordmark svg { flex: 0 0 auto; }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+    .nav-links a:hover { color: var(--text); background: var(--surface); }
+
+    /* Hero */
+    .hero { padding: 48px 0 8px; text-align: center; }
+    .eyebrow {
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0 0 14px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(38px, 5.4vw, 62px);
+      font-weight: 600;
+    }
+    .hero .pitch {
+      margin: 0 auto 24px;
+      max-width: 640px;
+      font-size: clamp(17px, 1.8vw, 20px);
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-primary { background: var(--gold); color: var(--gold-ink); }
+    .btn-primary:hover { background: #7a5810; }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover { border-color: var(--muted); }
+
+    /* Game frame */
+    .game-section { padding: 16px 0 8px; }
+    .game-frame {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px;
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .game-frame .frame-ratio {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 420px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #171123;
+    }
+    .game-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 22px;
+    }
+    .game-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      margin: 14px auto 0;
+      max-width: 620px;
+    }
+    .back-row { text-align: center; margin-top: 34px; }
+    .back-link {
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 64px;
+      padding: 28px 0 40px;
+      background: var(--footer-bg);
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    footer p { margin: 0; }
+    .footer-line {
+      font-family: Fraunces, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 500;
+    }
+    .footer-small { margin-top: 6px; font-size: 13px; color: var(--quiet); }
+
+    @media (max-width: 699px) {
+      .wordmark { font-size: 15px; gap: 6px; }
+      .nav-links { gap: 0; }
+      .nav-links a { padding: 6px 4px; font-size: 12px; letter-spacing: -0.01em; white-space: nowrap; }
+      .wrap { width: min(var(--max), calc(100% - 32px)); }
+      .hero { padding-top: 32px; }
+      .game-frame { padding: 6px; }
+      .game-frame .frame-ratio { aspect-ratio: auto; height: 70vh; min-height: 380px; }
+    }
+    @media (max-width: 560px) {
+      .wordmark { font-size: 0; gap: 0; }
+      .wordmark svg { width: 24px; height: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Main navigation">
+    <div class="wrap">
+      <a class="wordmark" href="../../">
+        <svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="currentColor" d="M6.2 20.4c.3-3.4 3.2-6 7.4-5.8 1.1-3.2 3.6-5.8 8.2-6.5.55-.08.98.5.7 1.05-1.2 2.5-.45 4.4 1.25 5.6h.5c1.7.4 2.8 1.8 2.8 3.5 0 1.4-1 2.6-2.4 3.2.2.45.35 1 .35 1.55 0 2.6-3.5 4.5-10 4.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1 .3-1.8 1-1.8 1.9 0 .4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8 1.15-3.1 3-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1 2.7-4.8 5 3-.2 5 .3 6.35 1.3-.15-.9-.6-1.8-1.5-2.35z"/>
+          <path fill="currentColor" d="M26.3 13.1l2.5.2c.5.05.7.6.32.92l-2.15 1.25c-.38.22-.82-.05-.76-.5l.09-1.87z"/>
+        </svg>
+        Golden Goose
+      </a>
+      <div class="nav-links">
+        <a href="../../">Home</a>
+        <a href="../../#games">Games</a>
+        <a href="../../music/">Music</a>
+        <a href="../../out-and-about/">Out &amp; About</a>
+        <a href="../../live/">Live</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Games</p>
+        <h1>Sunset Run</h1>
+        <p class="pitch">Golden Goose &bull; Sunset Run — a 3D drive through Sunset City. Play as the Golden Goose or the Dark Queen: start Chapter 1, or take the long way home with Golden Goose Radio on. No downloads, no sign-ups. Just play.</p>
+      </div>
+    </header>
+
+    <section class="game-section" aria-label="Play Sunset Run">
+      <div class="wrap">
+        <div class="game-frame">
+          <div class="frame-ratio">
+            <iframe
+              src="https://palma-drive-413.circusofhorrors.chatgpt.site/"
+              title="Golden Goose • Sunset Run — 3D driving game"
+              loading="lazy"
+              allow="autoplay; fullscreen; gamepad"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+        <div class="game-actions">
+          <a class="btn btn-primary" href="https://palma-drive-413.circusofhorrors.chatgpt.site/" target="_blank" rel="noopener noreferrer">Open Sunset Run full screen &rarr;</a>
+        </div>
+        <p class="game-note">If the game window above stays blank, use the full-screen button — it opens the game on its own page, ready to play.</p>
+        <div class="back-row">
+          <a class="back-link" href="../../#games">&larr; Back to all games</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="footer-line">The Golden Goose Never Flies Alone.</p>
+      <p class="footer-small">New games and albums land here first.</p>
+      <p class="footer-small"><a href="../../#games" style="text-decoration:underline;text-underline-offset:3px">More free games &rarr;</a></p>
+    </div>
+  </footer>
+
+  <script data-goatcounter="https://goldengoose.goatcounter.com/count"
+    async src="//gc.zgo.at/count.js"></script>
+  <script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})});}</script>
+</body>
+</html>
