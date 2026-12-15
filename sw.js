@@ -2,7 +2,7 @@
    Open goldengoose413.com once while online; this worker downloads the
    games and their music/videos in the background so they keep working
    with no connection (airplane mode, dead zones). */
-var CACHE = 'gg-offline-v13';
+var CACHE = 'gg-offline-v14';
 
 var ASSETS = [
   '/',
@@ -59,6 +59,8 @@ var ASSETS = [
   '/golden-goose-crush.html',
   '/golden-goose-walls.html',
   '/kids-corner-golden-egg-tap.html',
+  '/games/sunset-run/',
+  '/games/sunset-run/index.html',
   '/games/goose/arena/index.html',
   '/games/goose/blocks.html',
   '/games/goose/kids.html',
