@@ -2,7 +2,7 @@
    Open goldengoose413.com once while online; this worker downloads the
    games and their music/videos in the background so they keep working
    with no connection (airplane mode, dead zones). */
-var CACHE = 'gg-offline-v14';
+var CACHE = 'gg-offline-v15';
 
 var ASSETS = [
   '/',
@@ -22,11 +22,11 @@ var ASSETS = [
   '/assets/thumbs/rooftop-reveal.webp',
   '/assets/thumbs/new-legend.webp',
   '/assets/thumbs/supra-golden-hour.webp',
-  '/assets/thumbs/ride-with-the-goose.webp',
+  '/assets/thumbs/ride-with-the-goose.webp', '/assets/media-generation-recreate-the-hero-banner-of-th-0-b6123598-242f-4ded-b589-54698f3030ca.webp', '/assets/0AC2DF8D-588D-48CB-8072-607AD4BEEE37-photo-3D95A685-B9DC-4BB3-8C77-6122747C57D3.jpg', '/assets/2D42C61F-5AA5-4943-AF7B-3F5F6130F957-photo-FE07792C-AD6E-4F7E-B805-12AF043EDADD.jpg',
   '/receptionist/',
   '/receptionist/index.html',
   '/tabletracks/',
-  '/tabletracks/index.html',
+  '/tabletracks/index.html', '/rides/', '/rides/index.html', '/shop/', '/shop/index.html', '/burger/', '/burger/index.html',
   '/podcast/',
   '/podcast/index.html',
   '/nursery/',
