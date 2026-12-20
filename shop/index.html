@@ -18,202 +18,371 @@
 <meta name="theme-color" content="#111111">
 <link rel="stylesheet" href="/styles.css">
 <script defer src="/script.js"></script>
+<style>
+/* Shop only: black-and-gold storefront. Scoped to body.shop-page, so the cream homepage, /rides/ and /burger/ are untouched. */
+.shop-page{background:#000;color:#f3e9c8}
+.shop-page main{background:#000}
+.shop-page a{color:#f5c518}
+.shop-page .topbar{background:#000;border-bottom:1px solid #3a2f10;color:#f3e9c8}
+.shop-page .topbar-inner{display:block;padding:.9rem 0 .7rem}
+.shop-top-row{display:flex;align-items:center;gap:1rem}
+.shop-search{flex:1;display:flex}
+.shop-search input{width:min(270px,100%);background:#111;border:1px solid #6b5a1e;border-radius:999px;color:#f3e9c8;padding:.55rem 1rem;font:inherit}
+.shop-search input::placeholder{color:#9c8f62}
+.shop-brand{flex:1;display:flex;align-items:center;justify-content:center;gap:.6rem;text-decoration:none}
+.shop-brand .brand-text strong{display:block;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;letter-spacing:.22em;color:#f5c518}
+.shop-brand .brand-text small{display:block;text-align:center;letter-spacing:.32em;font-size:.62rem;color:#cfc39a;text-transform:uppercase}
+.shop-icons{flex:1;display:flex;justify-content:flex-end;gap:.4rem}
+.shop-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #6b5a1e;border-radius:50%;color:#f5c518;text-decoration:none}
+.shop-icon svg{width:20px;height:20px}
+.shop-icon:hover{background:#1a1503}
+.shop-tagline{text-align:center;letter-spacing:.3em;font-size:.68rem;color:#cfc39a;margin:.7rem 0 .6rem;text-transform:uppercase}
+.shop-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem 1.6rem;border-top:1px solid #241e08;padding-top:.65rem}
+.shop-nav a{color:#e8d27a;text-decoration:none;font-size:.82rem;letter-spacing:.18em;font-weight:700;padding:.25rem 0}
+.shop-nav a:hover,.shop-nav a[aria-current="page"]{color:#f5c518;border-bottom:2px solid #f5c518}
+.shop-page .eyebrow{color:#f5c518;letter-spacing:.3em;font-weight:700;font-size:.75rem;text-transform:uppercase}
+.shop-hero{background:#000;padding:3rem 0 2.5rem}
+.shop-hero-inner{display:grid;grid-template-columns:1fr 1.15fr;gap:2.5rem;align-items:center}
+.shop-hero h1{font-family:Georgia,'Times New Roman',serif;color:#f5c518;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1.02;margin:.4rem 0 .8rem;letter-spacing:.04em}
+.shop-hero-line{color:#f3e9c8;letter-spacing:.14em;font-weight:700;font-size:.85rem}
+.shop-page .sub{color:#e6dcc0}
+.shop-page .hero-image{width:100%;height:auto;border:1px solid #6b5a1e;border-radius:14px;display:block}
+.shop-page .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.shop-page .btn{border-radius:999px}
+.gold-btn{background:linear-gradient(180deg,#f7cd2e,#d4af37);color:#111!important;font-weight:800;letter-spacing:.09em;text-transform:uppercase;padding:.85rem 1.7rem;border:0;text-decoration:none;display:inline-block}
+.gold-btn:hover{filter:brightness(1.08)}
+.shop-page .btn.ghost{background:transparent;border:1px solid #d4af37;color:#f5c518!important;text-transform:uppercase;letter-spacing:.09em;font-weight:700;padding:.85rem 1.7rem}
+.shop-cats{padding:1rem 0 2.2rem;background:#000}
+.shop-cat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.shop-cat{position:relative;border:1px solid #3a2f10;border-radius:14px;overflow:hidden;min-height:300px;background:#111;display:flex;align-items:flex-end}
+.shop-cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop-cat>div{position:relative;padding:1.2rem;background:linear-gradient(0deg,rgba(0,0,0,.92) 30%,rgba(0,0,0,0));width:100%}
+.shop-cat h2{font-family:Georgia,serif;color:#f5c518;font-size:1.25rem;letter-spacing:.06em;margin:0 0 .3rem}
+.shop-cat p{color:#f3e9c8;margin:0 0 .9rem}
+.shop-cat .gold-btn{padding:.6rem 1.2rem;font-size:.8rem}
+.circus-cat h2{color:#ff5a5a}
+.circus-cat .gold-btn{background:linear-gradient(180deg,#ff6b6b,#c81e1e);color:#fff!important}
+.shop-drops{background:#000;padding:1rem 0 2.5rem}
+.shop-drops h2,.shop-circus h2{font-family:Georgia,serif;color:#f5c518;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:.05em;margin:.3rem 0 .8rem}
+.shop-tabs{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;border-bottom:1px solid #3a2f10;margin-bottom:1rem}
+.shop-tab{background:none;border:0;border-bottom:2px solid transparent;color:#cfc39a;font:inherit;font-weight:700;letter-spacing:.05em;padding:.6rem .1rem;cursor:pointer}
+.shop-tab:hover{color:#f5c518}
+.shop-tab.is-active{color:#f5c518;border-bottom-color:#f5c518}
+.shop-page .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.shop-page .card{background:#111;border:1px solid #2a2415;border-radius:14px;color:#f3e9c8;overflow:hidden}
+.shop-card{padding:0 0 1.2rem;text-align:center}
+.shop-card img.shop-card-img{width:100%;height:250px;object-fit:cover;display:block;border-bottom:1px solid #2a2415}
+.shop-card h3{font-family:Georgia,serif;color:#fff;font-size:1.12rem;margin:.9rem .8rem .3rem}
+.shop-card .stars{color:#f5c518;letter-spacing:.25em;margin:.1rem 0 .3rem}
+.shop-page .price{color:#f5c518;font-weight:800;font-size:1.05rem;margin:.2rem 0 .8rem}
+.coming{display:inline-block;background:linear-gradient(180deg,#f7cd2e,#d4af37);color:#111;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.65rem 1.4rem;border-radius:999px;font-size:.82rem}
+.book-card{border:1px solid #d4af37!important;background:#171204!important;text-align:center;padding:1.2rem}
+.book-card .badge{display:inline-block;background:#f5c518;color:#111;font-weight:800;letter-spacing:.12em;font-size:.72rem;padding:.3rem .7rem;border-radius:999px;margin-bottom:.6rem}
+.book-card h3{font-family:Georgia,serif;color:#f5c518}
+.book-card .buy-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.9rem}
+.book-card .buy-row a{padding:.65rem 1.2rem}
+.shop-circus{background:#050505;border-top:1px solid #3a2f10;border-bottom:1px solid #3a2f10;padding:2.5rem 0}
+.shop-circus .eyebrow{color:#ff5a5a}
+.shop-circus p{color:#e6dcc0}
+.shop-circus .card{background:#120a0a;border-color:#4a1717;text-align:center;padding:1.2rem}
+.shop-circus .card h3{color:#fff;font-family:Georgia,serif}
+.shop-tiles{padding:2.5rem 0;background:#000}
+.shop-tile-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.shop-tile{position:relative;display:block;border:1px solid #3a2f10;border-radius:14px;overflow:hidden;min-height:220px;text-decoration:none}
+.shop-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shop-tile span{position:relative;display:block;padding:8.5rem 1rem .3rem;font-family:Georgia,serif;color:#f5c518;font-size:1.2rem;letter-spacing:.06em;background:linear-gradient(0deg,rgba(0,0,0,.92) 40%,rgba(0,0,0,0))}
+.shop-tile small{position:relative;display:block;padding:0 1rem 1rem;color:#f3e9c8}
+.shop-page .more{background:#000;padding:0 0 2.5rem}
+.shop-page .more .card{background:#111;border-color:#2a2415}
+.shop-page .more h3 a{color:#f5c518}
+.shop-page footer{background:#000;border-top:1px solid #3a2f10;color:#cfc39a}
+.shop-perks{border-bottom:1px solid #3a2f10;padding:1.4rem 0}
+.shop-perks-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem 2.2rem;color:#f5c518;font-weight:800;letter-spacing:.16em;font-size:.8rem;text-align:center}
+.shop-circle{text-align:center;color:#f3e9c8;letter-spacing:.2em;font-weight:700;margin:1.2rem 0 0;text-transform:uppercase}
+.shop-circle small{display:block;letter-spacing:.08em;font-weight:400;color:#cfc39a;text-transform:none;margin-top:.4rem}
+.shop-page .footernav a{color:#e8d27a}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shop-grid [hidden]{display:none!important}
+@media (max-width:760px){.shop-hero-inner{grid-template-columns:1fr}.shop-cat-row,.shop-tile-row{grid-template-columns:1fr}.shop-search{display:none}.shop-top-row{flex-wrap:wrap;justify-content:center}}
+</style>
 </head>
-<body>
+<body class="shop-page">
 <header class="topbar">
-  <div class="wrap topbar-inner">
-    <a class="brand" href="/">
-      <img class="brand-mark" src="/apple-touch-icon.png" alt="Golden Goose logo" width="40" height="40">
-      <span class="brand-text"><strong>The Golden Goose</strong><small>of Springfield</small></span>
-    </a>
-    <nav class="mainnav" aria-label="Main">
-      <a href="/#follow">Follow</a>
-      <a href="/#games">Games</a>
-      <a href="/#music">Music</a>
-      <a href="/#out">Out &amp; About</a>
-      <a href="/#business">For Business</a>
-      <a href="/#family">Family</a>
-      <a href="/shop/">Shop</a>
-    </nav>
-  </div>
+<div class="wrap topbar-inner">
+<div class="shop-top-row">
+<div class="shop-search">
+<label class="visually-hidden" for="shop-search">Search the collection</label>
+<input id="shop-search" type="search" placeholder="Search the collection" autocomplete="off">
+</div>
+<a class="brand shop-brand" href="/">
+<img class="brand-mark" src="/apple-touch-icon.png" alt="Golden Goose logo" width="40" height="40">
+<span class="brand-text"><strong>GOLDEN GOOSE</strong><small>Premium Streetwear</small></span>
+</a>
+<div class="shop-icons">
+<a class="shop-icon" href="/#follow" aria-label="Account — follow the Goose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg></a>
+<a class="shop-icon" href="#book" aria-label="Bag — the Winter Tales book is available now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></a>
+</div>
+</div>
+<p class="shop-tagline">Premium Streetwear &middot; Bolder Souls &middot; Brighter Days</p>
+<nav class="shop-nav" aria-label="Shop">
+<a href="/">HOME</a>
+<a href="#collection" aria-current="page">SHOP</a>
+<a href="#collection">MEN</a>
+<a href="#collection">WOMEN</a>
+<a href="#collection">HATS</a>
+<a href="#collection">CUPS</a>
+<a href="#circus">DANIEL CIRCUS OF HORRORS</a>
+</nav>
+</div>
 </header>
 <main>
-  <section class="hero" style="background:#111;color:#fff">
-    <div class="wrap">
-      <p class="eyebrow" style="color:#f5c518">Buy from the Goose</p>
-      <h1 style="color:#f5c518">Something Golden Is Here</h1>
-      <p class="sub" style="color:#f3e9c8">Black-and-gold gear, collectibles, and stories from The Golden Goose of Springfield. Most of the collection is on its way &mdash; the storybook is ready for you today.</p>
-      <img class="hero-image" src="/assets/media-generation-recreate-the-hero-banner-of-th-0-b6123598-242f-4ded-b589-54698f3030ca.webp" alt="Daniel and Carmen in black-and-gold goose bomber jackets at a carnival" loading="lazy">
-      <div class="cta-row">
-        <a class="btn" href="#collection">Shop the collection</a>
-        <a class="btn ghost" href="#book">Get the book &mdash; $9.99</a>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <h2>Shop by category</h2>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="#collection">Apparel</a></h3>
-          <p>Hoodies, tees, tracksuits, and sets &mdash; black and gold, goose approved.</p>
-        </article>
-        <article class="card">
-          <h3><a href="#collection">Hats &amp; Accessories</a></h3>
-          <p>Crown hats, bomber jackets, sneakers, and bags.</p>
-        </article>
-        <article class="card">
-          <h3><a href="#collection">Drinkware</a></h3>
-          <p>Tumblers, cups, and collectibles for golden sips.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section" id="collection">
-    <div class="wrap">
-      <h2>The collection</h2>
-      <p class="section-sub">A first look at the Golden Goose collection. Items marked Coming Soon are showcase pieces &mdash; they are not for sale yet.</p>
-      <div class="grid">
-        <article class="card">
-          <h3>Golden Goose Crest Hoodie</h3>
-          <p><strong>$120.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Tracksuit</h3>
-          <p><strong>$180.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Crown Hat</h3>
-          <p><strong>$45.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Tumbler</h3>
-          <p><strong>$35.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Icon Tee</h3>
-          <p><strong>$60.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Bomber Jacket</h3>
-          <p><strong>$60.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Women&rsquo;s Golden Goose Set</h3>
-          <p><strong>$140.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Circus of Horrors Hoodie</h3>
-          <p><strong>$120.00</strong></p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Golden Goose Sneakers</h3>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <h3>Cups &amp; Collectibles</h3>
-          <p>Cups and collectibles from the Golden Goose.</p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card">
-          <img class="hero-image" src="/assets/0AC2DF8D-588D-48CB-8072-607AD4BEEE37-photo-3D95A685-B9DC-4BB3-8C77-6122747C57D3.jpg" alt="Adopt Rocky — the Rock Performer gift box with certificate of adoption" loading="lazy">
-          <h3>Adopt Rocky &mdash; the Rock Performer</h3>
-          <p>Circus of Horrors gift box with certificate of adoption.</p>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card" id="book" style="border:2px solid var(--gold);background:linear-gradient(180deg,#fff8e1,#fffdf5)">
-          <p class="eyebrow">Available now</p>
-          <h3>Golden Goose Stories &mdash; Winter Tales Vol. 1</h3>
-          <p>Winter Tales, Volume 1 &mdash; a 36-page illustrated storybook with a read-along audiobook (all 10 tales in one file). Gentle bedtime stories about a very kind goose, for ages 3&ndash;8.</p>
-          <p><strong>$9.99, instant download.</strong></p>
-          <div class="cta-row">
-            <a class="btn" href="https://goldengoose413.gumroad.com/l/winter-tales-vol1">Buy on Gumroad</a>
-            <a class="btn ghost" href="https://www.etsy.com/listing/4644456694/golden-goose-stories-winter-tales-vol-1">Buy on Etsy</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section" style="background:#111;color:#f3e9c8">
-    <div class="wrap">
-      <p class="eyebrow" style="color:#f5c518">A darker collection</p>
-      <h2 style="color:#f5c518">Daniel&rsquo;s Circus of Horrors &mdash; Welcome to the Dark Circus</h2>
-      <p>Step right up &mdash; if you dare. The Dark Circus collection is a darker, gothic take on the Golden Goose: hoodies, T-shirts, hats, and bags for the bold.</p>
-      <div class="grid">
-        <article class="card" style="background:#1c1c1c;border-color:#333;color:#f3e9c8">
-          <h3 style="color:#f5c518">Dark Circus Hoodies</h3>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card" style="background:#1c1c1c;border-color:#333;color:#f3e9c8">
-          <h3 style="color:#f5c518">Dark Circus T-Shirts</h3>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card" style="background:#1c1c1c;border-color:#333;color:#f3e9c8">
-          <h3 style="color:#f5c518">Dark Circus Hats</h3>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-        <article class="card" style="background:#1c1c1c;border-color:#333;color:#f3e9c8">
-          <h3 style="color:#f5c518">Dark Circus Bags</h3>
-          <p><span class="pill">Coming Soon</span></p>
-        </article>
-      </div>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <h2>More from the Goose</h2>
-      <div class="grid">
-        <article class="card">
-          <h3><a href="/rides/">Golden Goose Rides</a></h3>
-          <p>A guided 1-hour River &amp; Skyline e-bike ride in Springfield &mdash; $45 per rider, coming soon.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/burger/">Golden Goose Burger</a></h3>
-          <p>Smash burgers, Lucky Goose Fries, and more &mdash; coming soon.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/tabletracks/">TableTracks</a></h3>
-          <p>The free browser game: flip every tile gold before the timer runs out.</p>
-        </article>
-        <article class="card">
-          <h3><a href="/receptionist/">Always Answered</a></h3>
-          <p>The AI receptionist for small businesses &mdash; now live.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+<section class="hero shop-hero">
+<div class="wrap shop-hero-inner">
+<div class="shop-hero-copy">
+<p class="eyebrow">Premium Streetwear</p>
+<h1>GOLDEN GOOSE</h1>
+<p class="shop-hero-line">CONFIDENCE &middot; CREATIVITY &middot; GOOD COMPANY &middot; HIGHER GROUND</p>
+<p class="sub">Something golden is here &mdash; black-and-gold gear, collectibles, and stories from The Golden Goose of Springfield. Most of the collection is on its way &mdash; the storybook is ready for you today.</p>
+<div class="cta-row">
+<a class="btn gold-btn" href="#collection">Shop the Collection &rarr;</a>
+<a class="btn ghost" href="#book">Get the book &mdash; $9.99</a>
+</div>
+</div>
+<img class="hero-image" src="/assets/media-generation-recreate-the-hero-banner-of-th-0-b6123598-242f-4ded-b589-54698f3030ca.webp" alt="Daniel and Carmen in black-and-gold goose bomber jackets at a carnival" loading="lazy">
+</div>
+</section>
+<section class="shop-cats" id="categories" aria-label="Shop by category">
+<div class="wrap">
+<div class="shop-cat-row">
+<article class="shop-cat">
+<img src="/assets/hero-daniel-carmen.webp" alt="Daniel and Carmen in Golden Goose bomber jackets" loading="lazy">
+<div>
+<h2>GOLDEN GOOSE ESSENTIALS</h2>
+<p>Iconic streetwear for higher ground.</p>
+<a class="btn gold-btn" href="#collection">Shop Now</a>
+</div>
+</article>
+<article class="shop-cat">
+<img src="/assets/thumbs/pr-street-festival.webp" alt="Daniel at a street festival in Golden Goose gear" loading="lazy">
+<div>
+<h2>HATS &amp; ACCESSORIES</h2>
+<p>Top it off in gold.</p>
+<a class="btn gold-btn" href="#collection">Shop Hats</a>
+</div>
+</article>
+<article class="shop-cat circus-cat">
+<img src="/assets/thumbs/goose-live-pr-1.webp" alt="Daniel live on stage with the Golden Goose" loading="lazy">
+<div>
+<h2>DANIEL CIRCUS OF HORRORS</h2>
+<p>Wear a darker kind of magic.</p>
+<a class="btn gold-btn" href="#circus">Shop the Collection</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="collection shop-drops" id="collection">
+<div class="wrap">
+<p class="eyebrow">The Collection</p>
+<h2>FEATURED DROPS</h2>
+<div class="shop-tabs" role="tablist" aria-label="Filter featured drops">
+<button type="button" class="shop-tab is-active" data-filter="new" role="tab" aria-selected="true">New Arrivals</button>
+<button type="button" class="shop-tab" data-filter="best" role="tab" aria-selected="false">Best Sellers</button>
+<button type="button" class="shop-tab" data-filter="essentials" role="tab" aria-selected="false">Golden Goose Essentials</button>
+<button type="button" class="shop-tab" data-filter="circus" role="tab" aria-selected="false">Circus of Horrors</button>
+<button type="button" class="shop-tab" data-filter="all" role="tab" aria-selected="false">View All &rarr;</button>
+</div>
+<p>A first look at the Golden Goose collection. Items marked Coming Soon are showcase pieces &mdash; they are not for sale yet. The Winter Tales storybook is available now.</p>
+<div class="grid shop-grid">
+<article class="card shop-card" data-cat="essentials best">
+<img class="shop-card-img" src="/assets/thumbs/suavemente-street.webp" alt="Daniel in Golden Goose streetwear on a city street" loading="lazy">
+<h3>Golden Goose Crest Hoodie</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$120.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials new">
+<img class="shop-card-img" src="/assets/thumbs/supra-golden-hour.webp" alt="Daniel in Golden Goose streetwear at golden hour" loading="lazy">
+<h3>Golden Goose Tracksuit</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$180.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials best">
+<img class="shop-card-img" src="/assets/thumbs/pr-street-festival.webp" alt="Daniel at a street festival in Golden Goose gear" loading="lazy">
+<h3>Golden Goose Crown Hat</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$45.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials">
+<img class="shop-card-img" src="/assets/thumbs/ride-with-the-goose.webp" alt="Daniel riding with the Goose" loading="lazy">
+<h3>Golden Goose Tumbler</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$35.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials new">
+<img class="shop-card-img" src="/assets/thumbs/new-legend.webp" alt="Daniel in Golden Goose streetwear" loading="lazy">
+<h3>Golden Goose Icon Tee</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$60.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="best new">
+<img class="shop-card-img" src="/assets/media-generation-recreate-the-hero-banner-of-th-0-b6123598-242f-4ded-b589-54698f3030ca.webp" alt="Daniel and Carmen in black-and-gold goose bomber jackets at a carnival" loading="lazy">
+<h3>Golden Goose Bomber Jacket</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$60.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials new">
+<img class="shop-card-img" src="/assets/thumbs/married-to-the-goose-web.webp" alt="Daniel and Carmen in Golden Goose style" loading="lazy">
+<h3>Women&rsquo;s Golden Goose Set</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$140.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="circus new">
+<img class="shop-card-img" src="/assets/thumbs/goose-live-pr-1.webp" alt="Daniel live on stage with the Golden Goose" loading="lazy">
+<h3>Circus of Horrors Hoodie</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p class="price">$120.00</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="new">
+<img class="shop-card-img" src="/assets/thumbs/rooftop-reveal.webp" alt="Daniel in Golden Goose streetwear on a rooftop" loading="lazy">
+<h3>Golden Goose Sneakers</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="essentials">
+<img class="shop-card-img" src="/assets/hero-crop.webp" alt="Daniel and Carmen in Golden Goose bomber jackets" loading="lazy">
+<h3>Cups &amp; Collectibles</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p>Cups and collectibles from the Golden Goose.</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card shop-card" data-cat="circus new">
+<img class="shop-card-img" src="/assets/0AC2DF8D-588D-48CB-8072-607AD4BEEE37-photo-3D95A685-B9DC-4BB3-8C77-6122747C57D3.jpg" alt="Adopt Rocky — the Rock Performer gift box with certificate of adoption" loading="lazy">
+<h3>Adopt Rocky &mdash; the Rock Performer</h3>
+<p class="stars" aria-label="Rated 5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+<p>Circus of Horrors gift box with certificate of adoption.</p>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card book-card always-show" id="book" data-cat="all">
+<p class="badge">Available Now</p>
+<h3>Golden Goose Stories &mdash; Winter Tales Vol. 1</h3>
+<p>Winter Tales, Volume 1 &mdash; a 36-page illustrated storybook with a read-along audiobook (all 10 tales included). Instant download.</p>
+<p class="price">$9.99, instant download.</p>
+<div class="buy-row">
+<a class="btn gold-btn" href="https://goldengoose413.gumroad.com/l/winter-tales-vol1" target="_blank" rel="noopener">Buy on Gumroad</a>
+<a class="btn gold-btn" href="https://www.etsy.com/listing/4644456694/golden-goose-stories-winter-tales-vol-1" target="_blank" rel="noopener">Buy on Etsy</a>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="circus shop-circus" id="circus">
+<div class="wrap">
+<p class="eyebrow">A Darker Collection</p>
+<h2>Daniel&rsquo;s Circus of Horrors &mdash; Welcome to the Dark Circus</h2>
+<p>Step right up &mdash; if you dare. The Dark Circus collection is a darker, gothic take on the Golden Goose. The collection is still under the big top &mdash; check back for the drop.</p>
+<div class="grid">
+<article class="card">
+<h3>Dark Circus Hoodies</h3>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card">
+<h3>Dark Circus T-Shirts</h3>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card">
+<h3>Dark Circus Hats</h3>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+<article class="card">
+<h3>Dark Circus Bags</h3>
+<span class="coming" aria-disabled="true">Coming Soon</span>
+</article>
+</div>
+</div>
+</section>
+<section class="shop-tiles" aria-label="More collections">
+<div class="wrap">
+<div class="shop-tile-row">
+<a class="shop-tile" href="#collection">
+<img src="/assets/thumbs/supra-golden-hour.webp" alt="Daniel in Golden Goose streetwear and sneakers at golden hour" loading="lazy">
+<span>NEW ARRIVALS</span>
+<small>Golden Goose sneakers &mdash; fresh drops, coming soon.</small>
+</a>
+<a class="shop-tile" href="#collection">
+<img src="/assets/hero-crop.webp" alt="Daniel and Carmen in Golden Goose bomber jackets" loading="lazy">
+<span>CUPS &amp; COLLECTIBLES</span>
+<small>Golden sips and keepsakes from the Goose.</small>
+</a>
+<a class="shop-tile" href="#circus">
+<img src="/assets/0AC2DF8D-588D-48CB-8072-607AD4BEEE37-photo-3D95A685-B9DC-4BB3-8C77-6122747C57D3.jpg" alt="Adopt Rocky — the Rock Performer gift box with certificate of adoption" loading="lazy">
+<span>DANIEL CIRCUS OF HORRORS COLLECTIBLES</span>
+<small>Wear a darker kind of magic.</small>
+</a>
+</div>
+</div>
+</section>
+<section class="section more">
+<div class="wrap">
+<h2>More from the Goose</h2>
+<div class="grid">
+<article class="card">
+<h3><a href="/rides/">Golden Goose Rides</a></h3>
+<p>A guided 1-hour River &amp; Skyline e-bike ride in Springfield &mdash; $45 per rider, coming soon.</p>
+</article>
+<article class="card">
+<h3><a href="/burger/">Golden Goose Burger</a></h3>
+<p>Smash burgers, Lucky Goose Fries, and more &mdash; coming soon.</p>
+</article>
+<article class="card">
+<h3><a href="/tabletracks/">TableTracks</a></h3>
+<p>The free browser game: flip every tile gold before the timer runs out.</p>
+</article>
+<article class="card">
+<h3><a href="/receptionist/">Always Answered</a></h3>
+<p>The AI receptionist for small businesses &mdash; now live.</p>
+</article>
+</div>
+</div>
+</section>
 </main>
-<footer class="site-footer">
-  <div class="wrap footer-inner">
-    <p><strong>The Golden Goose of Springfield</strong><br><span class="muted">Buy from the Goose &mdash; black and gold, goose approved.</span></p>
-    <nav class="footer-nav" aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/#games">Games</a>
-      <a href="/#music">Music</a>
-      <a href="/tabletracks/">TableTracks</a>
-      <a href="/rides/">Rides</a>
-      <a href="/burger/">Burger</a>
-      <a href="/shop/">Shop</a>
-      <a href="/receptionist/">Always Answered</a>
-      <a href="/#follow">Follow Me</a>
-    </nav>
-    <p class="muted">&copy; 2025 The Golden Goose of Springfield &middot; Springfield, Massachusetts</p>
-  </div>
+<footer>
+<div class="shop-perks">
+<div class="wrap shop-perks-row">
+<span>&#10022; FAST SHIPPING</span>
+<span>&#9733; PREMIUM QUALITY</span>
+<span>&#10022; THE GOLDEN GOOSE</span>
+<span>&#9733; GREAT GIFTS</span>
+<span>&#10022; EXCLUSIVE DESIGNS</span>
+</div>
+<p class="shop-circle">Join the Inner Circle<small>Be first to hear about new drops, dark circus releases, and Golden Goose stories.</small></p>
+</div>
+<div class="wrap">
+<p><strong>The Golden Goose of Springfield</strong></p>
+<p>Buy from the Goose &mdash; black and gold, goose approved.</p>
+<nav class="footernav" aria-label="Footer">
+<a href="/">Home</a>
+<a href="/#games">Games</a>
+<a href="/#music">Music</a>
+<a href="/tabletracks/">TableTracks</a>
+<a href="/rides/">Rides</a>
+<a href="/burger/">Burger</a>
+<a href="/shop/">Shop</a>
+<a href="/receptionist/">Always Answered</a>
+<a href="/#follow">Follow Me</a>
+</nav>
+<p class="fineprint">&copy; 2025 The Golden Goose of Springfield &middot; Springfield, Massachusetts</p>
+</div>
 </footer>
 <script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function () {
-    navigator.serviceWorker.register('/sw.js').catch(function () {});
-  });
-}
+(function(){var tabs=document.querySelectorAll('.shop-tab');var cards=document.querySelectorAll('.shop-grid [data-cat]');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.classList.remove('is-active');x.setAttribute('aria-selected','false')});t.classList.add('is-active');t.setAttribute('aria-selected','true');var f=t.getAttribute('data-filter');cards.forEach(function(c){var show=f==='all'||c.classList.contains('always-show')||(' '+c.getAttribute('data-cat')+' ').indexOf(' '+f+' ')>-1;c.hidden=!show;});});});})();
 </script>
 </body>
 </html>
