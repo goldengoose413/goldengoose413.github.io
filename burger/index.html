@@ -6,6 +6,12 @@
 <title>Golden Goose Burger | Golden Goose</title>
 <meta name="description" content="Smash burgers, Lucky Goose Fries, and goose-sized flavor — coming soon to Springfield. Menu preview.">
 <link rel="stylesheet" href="../hub-style.css">
+<style>
+  /* Burger page: keep the hero photo straight and the headline uncropped at every width */
+  .hero.with-photo>*{min-width:0}
+  .hero h1{overflow-wrap:break-word}
+  .hero img{display:block}
+</style>
 </head>
 <body>
 <header>
@@ -17,13 +23,13 @@
 <main>
   <div class="hero with-photo">
     <div>
-      <span class="status">Next up · Ordering not open</span>
+      <span class="status">Next up · Coming soon</span>
       <div class="eyebrow">Golden Goose Burger</div>
       <h1>Stay golden.<br>Eat bold.</h1>
       <p>Meet the upcoming Golden Goose burger concept — smash burgers, golden fries, and goose-sized flavor, coming soon to Springfield. Explore the preview menu below.</p>
-      <a class="button" href="#menu">Explore the menu</a>
+      <a class="button" href="#menu">Explore the Menu</a>
     </div>
-    <img src="../assets/burger-mockup.jpg" alt="Golden Goose Burger mockup">
+    <img src="../assets/burger-hero.jpg" alt="Golden Goose double smash burger with melted cheese, bacon and crispy onions">
   </div>
 
   <section id="menu">
@@ -32,22 +38,22 @@
     <div class="grid">
       <article class="tile">
         <h3>Golden Goose Smash Burger</h3>
-        <p>The signature smash burger, golden and stacked.</p>
+        <p>Two smashed patties, American cheese, crispy onions, house sauce.</p>
         <span class="menu-price">$10.99+</span>
       </article>
       <article class="tile">
         <h3>Lucky Goose Fries</h3>
-        <p>Golden fries, lucky every time.</p>
+        <p>Crispy fries, cheese sauce, bacon, green onions, our signature goose sauce.</p>
         <span class="menu-price">$6.99</span>
       </article>
       <article class="tile">
         <h3>Goose Deluxe</h3>
-        <p>The deluxe take on the Golden Goose burger.</p>
+        <p>Smash burger, bacon, fried egg, cheddar, lettuce, tomato, house sauce.</p>
         <span class="menu-price">$12.99+</span>
       </article>
       <article class="tile">
         <h3>Crispy Goose Tenders</h3>
-        <p>Crispy tenders, golden through and through.</p>
+        <p>Hand-breaded tenders with your choice of sauce.</p>
         <span class="menu-price">$9.99+</span>
       </article>
     </div>
