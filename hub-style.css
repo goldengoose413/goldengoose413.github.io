@@ -56,3 +56,85 @@ section h2{color:var(--cream);font-size:clamp(28px,4vw,38px)}
 .button.ghost:hover{background:#302716;color:var(--cream)}
 a:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
 @media(max-width:760px){header,main,footer{padding-inline:16px}.hero{margin-bottom:36px}.hero img{aspect-ratio:4/3;max-height:320px}section{margin-block:36px}.tile{min-height:0;padding:20px}.button{margin-right:4px}}
+
+/* ============================================================
+   HOMEPAGE PORT — Dot reference look (Dec 22 overnight build)
+   Every rule is scoped to body.home so the burger/rides pages
+   that share this stylesheet render exactly as before.
+   Reference tokens: near-black #050505, panel #101010,
+   hairline #2a2a2a, bright gold #f5b921, Anton display type,
+   Inter body type, pill buttons, 20px visual cards.
+   ============================================================ */
+body.home{--gold2:#f5b921;--ink:#050505;--panel2:#101010;--line:#2a2a2a;--muted2:#a9a9a9;background:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+body.home header{border-bottom:1px solid var(--line);padding:20px 24px}
+body.home .brand{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;font-size:26px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
+body.home .brand::first-letter{color:var(--gold2)}
+body.home nav a{font-weight:600;font-size:15px;color:#ddd}
+body.home nav a:hover,body.home nav a:focus-visible{color:var(--gold2)}
+body.home .shop-pill{margin-left:auto;background:var(--gold2);color:#0a0a0a;font-weight:800;font-size:15px;padding:10px 26px;border-radius:999px}
+body.home .shop-pill:hover{background:#ffc933;color:#0a0a0a}
+body.home header nav{margin-left:12px}
+
+/* Hero — open black stage, giant two-tone condensed headline, gold moon glow behind the photo */
+body.home .hero{background:radial-gradient(640px 640px at 82% 38%,rgba(245,185,33,.28),rgba(245,185,33,.05) 55%,transparent 72%);border:none;border-radius:0;margin:8px 0 8px;padding:72px 8px 56px;overflow:visible}
+body.home .hero.with-photo{grid-template-columns:1.05fr .95fr;gap:44px}
+body.home .eyebrow{font-family:Inter,sans-serif;font-weight:700;font-size:13px;letter-spacing:.3em;color:var(--gold2);margin-bottom:22px}
+body.home .eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold2);margin-right:10px;vertical-align:2px}
+body.home .hero h1{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(54px,8.4vw,112px);line-height:.98;letter-spacing:.005em;color:#fff;margin-bottom:24px}
+body.home .hero h1 .line-2{color:var(--gold2)}
+body.home .hero p{font-size:19px;line-height:1.55;color:#cfcfcf;max-width:46ch}
+body.home .hero-art{position:relative}
+body.home .hero-art::before{content:"";position:absolute;inset:-9% -6% auto auto;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#f7c948 0%,#d99a16 58%,rgba(217,154,22,0) 72%);opacity:.9;z-index:0}
+body.home .hero-art img{position:relative;z-index:1;width:100%;height:auto;max-height:none;aspect-ratio:1296/928;object-fit:cover;border-radius:22px;border:1px solid #4a3a14;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+body.home .button{background:var(--gold2);color:#0a0a0a;border-radius:999px;padding:15px 30px;font-weight:800;font-size:16px;margin:14px 10px 0 0}
+body.home .button:hover{background:#ffc933}
+body.home .button.ghost{background:rgba(255,255,255,.03);color:#fff;border:1px solid #3d3d3d}
+body.home .button.ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+
+/* Sections — big bold headings with a trailing hairline, reference rhythm */
+body.home section{margin:76px 0}
+body.home h2{font-family:Inter,sans-serif;font-weight:800;font-size:clamp(30px,4vw,40px);letter-spacing:-.01em;color:#fff;display:flex;align-items:center;gap:22px;margin-bottom:10px}
+body.home h2::after{content:"";flex:1;height:1px;background:var(--line)}
+body.home .section-sub{font-size:17px;color:var(--muted2);margin-bottom:30px}
+
+/* Cards — dark panels, hairline borders, icon chips, visual art tops */
+body.home .grid{gap:20px}
+body.home .tile{position:relative;background:linear-gradient(180deg,#151515,#0b0b0b);border:1px solid var(--line);border-radius:20px;padding:28px;min-height:216px}
+body.home a.tile:hover{transform:translateY(-4px);border-color:var(--gold2)}
+body.home .tile h3{font-size:24px;font-weight:800;color:#fff;letter-spacing:-.01em;margin-bottom:10px}
+body.home .tile p{color:var(--muted2);font-size:15.5px;line-height:1.55}
+body.home .tile .price{color:var(--gold2);font-weight:800}
+body.home .tile .go{color:#fff;font-weight:700}
+body.home .tile .go a{color:var(--gold2)}
+body.home .chip{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:13px;background:#1d1d1d;border:1px solid #343434;color:var(--gold2);margin-bottom:18px}
+body.home .chip svg{width:23px;height:23px}
+body.home .badge{position:absolute;top:28px;right:28px;margin:0;background:rgba(10,10,10,.55);border:1px solid #8d763d;color:var(--cream);font-size:11px;padding:3px 11px}
+body.home .badge.live{border-color:var(--gold2);background:rgba(42,33,16,.85);color:var(--gold2)}
+body.home .tile.has-art{padding:0;overflow:hidden}
+body.home .tile-art{height:190px;overflow:hidden;background:#181818}
+body.home .tile-art img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+body.home .tile-art.art-rides{display:flex;align-items:center;justify-content:center;background:radial-gradient(420px 220px at 50% 120%,rgba(245,185,33,.5),rgba(245,185,33,.08) 60%,transparent),linear-gradient(160deg,#241a08,#0d0b06);color:var(--gold2)}
+body.home .tile-art.art-rides svg{width:104px;height:104px;opacity:.95}
+body.home .tile-body{padding:26px 28px 28px;display:flex;flex-direction:column;flex:1}
+body.home .tile-body .badge{top:auto;right:auto;position:static;align-self:flex-start;margin-bottom:14px;background:rgba(42,33,16,.85)}
+body.home footer{border-top:1px solid var(--line);color:#8f8f8f;font-size:14.5px}
+
+@media(max-width:760px){
+  body.home .hero{padding:44px 4px 36px}
+  body.home .hero.with-photo{grid-template-columns:1fr}
+  body.home .hero-art::before{width:64%}
+  body.home section{margin:56px 0}
+  body.home .badge{position:static;align-self:flex-start;margin-bottom:12px}
+  body.home .tile{padding:24px}
+  body.home .tile.has-art{padding:0}
+  body.home header nav{display:none}
+  body.home .shop-pill{margin-left:auto}
+}
+
+/* Homepage port — self-hosted fonts + hero fixes (Dec 22 overnight, round 2) */
+@font-face{font-family:Anton;src:url("assets/fonts/anton-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Inter;src:url("assets/fonts/inter-var.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+body.home .hero.with-photo>*{min-width:0}
+body.home .hero h1{font-size:clamp(52px,7.8vw,108px)}
+body.home .hero-art::before{width:96%;inset:-14% -10% auto auto}
+body.home .tile-art img{object-position:center 8%}
