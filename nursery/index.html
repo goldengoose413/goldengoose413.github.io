@@ -1,122 +1,13 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="description" content="Golden Goose Nursery Rhymes — Volume 1: eleven storybook videos for little ones, from The Golden Goose of Springfield." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A//www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23f6f1e8'/%3E%3Cpath%20fill='%231c1a17'%20d='M6.2%2020.4c.3-3.4%203.2-6%207.4-5.8%201.1-3.2%203.6-5.8%208.2-6.5.55-.08.98.5.7%201.05-1.2%202.5-.45%204.4%201.25%205.6h.5c1.7.4%202.8%201.8%202.8%203.5%200%201.4-1%202.6-2.4%203.2.2.45.35%201%20.35%201.55%200%202.6-3.5%204.5-10%204.5s-9.3-1.9-9.3-4.5c0-.6.15-1.2.4-1.7-1%20.3-1.8%201-1.8%201.9%200%20.4-.35.75-.8.75s-.8-.35-.8-.75c0-1.8%201.15-3.1%203-3.55zm15.2-6.6c-.8-.55-1.35-1.5-1.55-2.6-2.5.9-4.1%202.7-4.8%205%203-.2%205%20.3%206.35%201.3-.15-.9-.6-1.8-1.5-2.35z'/%3E%3Cpath%20fill='%238a6414'%20d='M26.3%2013.1l2.5.2c.5.05.7.6.32.92l-2.15%201.25c-.38.22-.82-.05-.76-.5l.09-1.87z'/%3E%3C/svg%3E" />
-<title>Golden Goose Nursery Rhymes — Volume 1</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Playfair+Display:ital,wght@1,500;1,600&display=swap" rel="stylesheet" />
-<style>
-:root{
-  --bg:#0a0a0a;
-  --bg2:#111009;
-  --surface:#161410;
-  --line:rgba(217,164,33,.45);
-  --line-soft:rgba(245,239,221,.16);
-  --gold:#d9a421;
-  --gold-light:#f2cd6b;
-  --cream:#f5efdd;
-  --muted:#cfc7ae;
-  --muted2:#9a927c;
-  --radius:14px;
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:
-    radial-gradient(900px 480px at 50% -8%, rgba(217,164,33,.12) 0%, transparent 60%),
-    linear-gradient(180deg, var(--bg2) 0%, var(--bg) 480px);
-  color:var(--cream);
-  font-family:ui-sans-system, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
-}
-a{color:inherit;text-decoration:none}
-.nav{
-  position:sticky;top:0;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:14px 18px;
-  background:rgba(10,10,10,.92);
-  border-bottom:1px solid var(--line-soft);
-}
-.nav-brand{
-  display:flex;align-items:center;gap:9px;
-  font-family:Cinzel, serif;font-weight:700;font-size:13px;letter-spacing:.22em;
-  color:var(--gold-light);white-space:nowrap;
-}
-.nav-links a{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.nav-links a:hover{color:var(--gold-light)}
-.mark{flex:0 0 10px;width:10px;height:10px;background:var(--gold);transform:rotate(45deg);margin:0 6px 0 2px}
-.wrap{max-width:640px;margin:0 auto;padding:0 18px 48px}
-.brand-head{text-align:center;margin:36px 0 24px}
-.eyebrow{display:block;font-size:11px;font-weight:800;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.brand-head h1{font-family:Cinzel, serif;font-size:clamp(26px, 6vw, 36px);color:var(--gold-light);margin:0 0 10px}
-.tagline{font-family:"Playfair Display", serif;font-style:italic;font-size:clamp(16px, 3.5vw, 20px);color:var(--cream);margin:0 0 8px}
-.pitch{font-size:14px;line-height:1.55;color:var(--muted);margin:0 auto;max-width:480px}
-.stack{display:flex;flex-direction:column;gap:22px}
-.video-card{
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  padding:18px;
-}
-.video-card h2{font-family:Cinzel, serif;font-size:19px;color:var(--gold-light);margin:0 0 12px}
-.video-card h2 span{color:var(--gold);margin-right:8px}
-.video-card video{display:block;width:100%;height:auto;border-radius:10px;background:#000}
-.back{text-align:center;margin-top:32px}
-.back a{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light);border:1px solid var(--gold);border-radius:999px;padding:12px 22px;display:inline-block}
-.back a:hover{background:rgba(217,164,33,.12)}
-footer{text-align:center;margin-top:48px}
-.footer-line{font-family:Cinzel, serif;font-size:15px;color:var(--gold-light);margin:0 0 8px}
-.footer-small{font-size:12.5px;color:var(--muted2);margin:0}
-</style>
-</head>
-<body>
-  <nav class="nav" aria-label="Main navigation">
-    <a class="nav-brand" href="../"><span class="mark" aria-hidden="true"></span>Golden Goose</a>
-    <div class="nav-links">
-      <a href="../">Home</a>
-    </div>
-  </nav>
-  <main class="wrap">
-    <div class="brand-head">
-      <span class="eyebrow">Nursery Rhymes</span>
-      <h1>Golden Goose Nursery Rhymes &mdash; Volume 1</h1>
-      <p class="tagline">Storybook songs for little ones.</p>
-      <p class="pitch">Eleven gentle storybook videos from The Golden Goose of Springfield &mdash; press play and sing along.</p>
-    </div>
-    <div class="stack">
-      <article class="video-card">
-        <h2><span>1</span>The Queen of the House</h2>
-        <video controls poster="posters/queen-of-the-house-storybook.jpg" preload="none" src="queen-of-the-house-storybook.mp4"></video>
-      </article>
-      <article class="video-card">
-        <h2><span>2</span>The Golden Goose Laid an Egg</h2>
-        <video controls poster="posters/golden-goose-laid-an-egg-storybook.jpg" preload="none" src="golden-goose-laid-an-egg-storybook.mp4"></video>
-      </article>
-      <article class="video-card">
-        <h2><span>3</span>Noah, Noah, Little King</h2>
-        <video controls poster="posters/noah-little-king-storybook.jpg" preload="none" src="noah-little-king-storybook.mp4"></video>
-      </article>
-      <article class="video-card">
-        <h2><span>4</span>Ring Around the Ringmaster</h2>
-        <video controls poster="posters/ring-around-the-ringmaster-storybook.jpg" preload="none" src="ring-around-the-ringmaster-storybook.mp4"></video>
-      </article>
-      <article class="video-card">
-        <h2><span>5</span>Old MacGoose Had a Farm</h2>
-        <video controls poster="posters/old-macgoose-had-a-farm-storybook.jpg" preload="none" src="old-macgoose-had-a-farm-storybook.mp4"></video>
-      </article><article class="video-card"><h2><span>6</span>Five Little Geese Jumping on the Bed</h2><video controls poster="posters/five-little-geese-jumping-on-the-bed-storybook.jpg" preload="none" src="five-little-geese-jumping-on-the-bed-storybook.mp4"></video></article><article class="video-card"><h2><span>7</span>The Wheels on the Goose</h2><video controls poster="posters/the-wheels-on-the-goose-storybook.jpg" preload="none" src="the-wheels-on-the-goose-storybook.mp4"></video></article><article class="video-card"><h2><span>8</span>Hickory Dickory Goose</h2><video controls poster="posters/hickory-dickory-goose-storybook.jpg" preload="none" src="hickory-dickory-goose-storybook.mp4"></video></article><article class="video-card"><h2><span>9</span>Mary Had a Little Goose</h2><video controls poster="posters/mary-had-a-little-goose-storybook.jpg" preload="none" src="mary-had-a-little-goose-storybook.mp4"></video></article><article class="video-card"><h2><span>10</span>Rock-a-Bye Baby King</h2><video controls poster="posters/rock-a-bye-baby-king-storybook.jpg" preload="none" src="rock-a-bye-baby-king-storybook.mp4"></video></article><article class="video-card"><h2><span>11</span>The Goose Who Stole the Moon</h2><video controls poster="posters/the-goose-who-stole-the-moon-storybook.jpg" preload="none" src="the-goose-who-stole-the-moon-storybook.mp4"></video></article>
-    </div>
-    <p class="back"><a href="../">&larr; Back to The Golden Goose of Springfield</a></p>
-    <footer>
-      <p class="footer-line">The Golden Goose Never Flies Alone.</p>
-      <p class="footer-small">Golden Goose Nursery Rhymes &mdash; Volume 1</p>
-      <p class="footer-small"><a href="../receptionist/">Always Answered: AI receptionist for small businesses &rarr;</a></p>
-    </footer>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070707"><title>Nursery Rhymes | Golden Goose</title><meta name="description" content="Choose a storybook sing-along for little listeners.">
+<link rel="canonical" href="https://goldengoose413.com/nursery/"><meta property="og:title" content="Nursery Rhymes | Golden Goose"><meta property="og:description" content="Choose a storybook sing-along for little listeners.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://goldengoose413.com/nursery/"><meta property="og:image" content="https://goldengoose413.com/assets/goose.webp">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/Anton.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/style.css"><script src="../assets/site.js" defer></script>
+</head><body data-page="nursery" data-mode="live"><div id="root"><a class="skip" href="#main">Skip to content</a>
+ <header class="top"><div class="wrap top-in"><a href="/" class="logo" aria-label="Golden Goose home"><img src="../assets/mark.svg" alt="" width="48" height="48"><span>Golden Goose</span></a><nav id="navigation" aria-label="Main"><a href="/families/" class="" aria-current="page">Families</a><a href="/games/" class="" >Games</a><a href="/services/" class="" >Local Services</a><a href="/music/" class="" >Music &amp; Series</a><a href="/follow/" class="" >Follow</a></nav>
+ <a href="/shop/" class="btn shop-btn" ><svg class="ic bag-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16l1 14H3L4 7Z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>Shop</a>
+ <button id="menu" aria-expanded="false" type="button" aria-controls="navigation" aria-label="Open menu"><svg class="ic menu-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><svg class="ic close-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div></header><main id="main" tabindex="-1"><div class="wrap inner"><div class="crumb"><a href="/" class="" >Home</a> <span>/</span> <a href="/families/" class="" >Families &amp; Kids</a></div><section class="spot families-spot"><div class="spottext"><span class="label">Golden Goose</span><h1>Nursery Rhymes</h1><p>Choose a storybook sing-along for little listeners.</p></div><div class="spotpic"><img src="../assets/families.webp" alt="" fetchpriority="high" width="762" height="506" decoding="async"></div></section><h2 class="sect">Choose a video</h2><a href="https://goldengoose413.com/nursery/golden-goose-laid-an-egg-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Golden Goose Laid an Egg</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/ring-around-the-ringmaster-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Ring Around the Ringmaster</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/old-macgoose-had-a-farm-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Old MacGoose Had a Farm</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/five-little-geese-jumping-on-the-bed-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Five Little Geese Jumping on the Bed</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/the-wheels-on-the-goose-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>The Wheels on the Goose</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/hickory-dickory-goose-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Hickory Dickory Goose</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/mary-had-a-little-goose-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>Mary Had a Little Goose</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a><a href="https://goldengoose413.com/nursery/the-goose-who-stole-the-moon-storybook.mp4" class="row" target="_blank" rel="noopener noreferrer" ><span><b>The Goose Who Stole the Moon</b></span><strong><svg class="ic play-ic" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></svg>Watch</strong></a></div></main><footer><div class="wrap foot"><div><a href="/" class="logo" aria-label="Golden Goose home"><img src="../assets/mark.svg" alt="" width="48" height="48"><span>Golden Goose</span></a><p>© 2026 Golden Goose Entertainment &nbsp;·&nbsp; Springfield, MA</p></div>
+ <nav aria-label="Footer"><a href="/" class="" >Home</a><a href="/families/#book" class="" >Winter Tales</a><a href="/families/#kids" class="" >Kids’ arcade</a></nav></div></footer></div></body></html>

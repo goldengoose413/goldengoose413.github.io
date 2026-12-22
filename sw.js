@@ -146,7 +146,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (k) {
-        if (k !== CACHE) return caches.delete(k);
+        if (k.startsWith('gg-offline-') && k !== CACHE) return caches.delete(k);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -158,6 +158,27 @@ self.addEventListener('fetch', function (event) {
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return; /* fonts/analytics: network only */
 
+  // Let online visitors see new hub releases. Keep the game library cache-first.
+  var pages = ["/","/rides/","/tabletracks/","/families/","/burger/","/services/","/games/","/shop/","/receptionist/","/next-up-snack-co/","/out-and-about/","/live/","/nursery/","/podcast/","/follow/","/music/","/music/salsa-after-dark/","/music/out-of-the-box/","/music/daniels-circus-of-horrors/","/music/noahs-money-mastery-level-up/","/music/la-reina-de-la-casa/","/music/encore-volume-3/","/music/navidad-con-sazon/","/music/noahs-money-show/","/music/milton-vol-1/","/music/ringmaster-en-la-casa/"];
+  var cleanPath = url.pathname.replace(/index\.html$/, '');
+  if (pages.includes(cleanPath) || url.pathname.startsWith('/assets/')) {
+    event.respondWith((async function () {
+      var cache = await caches.open(CACHE);
+      try {
+        var response = await fetch(req, {cache:'no-cache'});
+        if (response.ok && !response.redirected) {
+          try { await cache.put(url.pathname, response.clone()); } catch (_) {}
+        }
+        return response;
+      } catch (error) {
+        var offline = await cache.match(url.pathname) || await cache.match(cleanPath+'index.html');
+        if (offline) return offline;
+        if (req.mode === 'navigate') return cache.match('/index.html');
+        throw error;
+      }
+    })());
+    return;
+  }
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(function (hit) {
       if (hit) return hit;
@@ -176,3 +197,4 @@ self.addEventListener('fetch', function (event) {
     })
   );
 });
+
