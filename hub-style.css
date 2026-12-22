@@ -138,3 +138,48 @@ body.home .hero.with-photo>*{min-width:0}
 body.home .hero h1{font-size:clamp(52px,7.8vw,108px)}
 body.home .hero-art::before{width:96%;inset:-14% -10% auto auto}
 body.home .tile-art img{object-position:center 8%}
+
+/* ============================================================
+   ARTWORK INTEGRATION — Dot's exported art (Dec 22)
+   Hero illustration (moon is in the art), goose logo lockups,
+   Explore 2x2 visual grid, Daniel & Carmen photo feature.
+   Every rule is body.home-scoped; burger/rides pages that share
+   this stylesheet render exactly as before.
+   ============================================================ */
+/* Header + footer logo lockups */
+body.home .brand{display:inline-flex;align-items:center;gap:12px}
+body.home .brand-logo{height:38px;width:auto;display:block}
+body.home .foot-brand{display:flex;align-items:center;gap:12px;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+body.home .foot-brand .brand-logo{height:36px}
+
+/* Hero — the art carries its own golden moon: drop the CSS disc and
+   the radial glow, and blend the art's black edges into the stage */
+body.home .hero{background:var(--ink)}
+body.home .hero-art{aspect-ratio:1/1.04}
+body.home .hero-art::before{display:none}
+body.home .hero-art::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(90deg,var(--ink) 0,rgba(5,5,5,0) 17%),linear-gradient(0deg,var(--ink) 0,rgba(5,5,5,0) 13%)}
+body.home .hero-art img{width:100%;height:100%;max-height:none;aspect-ratio:auto;object-fit:cover;object-position:60% 42%;border:none;border-radius:0;box-shadow:none}
+
+/* Explore — her 2x2 visual card grid */
+body.home .xgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:22px}
+body.home .xcard{position:relative;display:block;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0b0b0b;aspect-ratio:762/506}
+body.home .xcard>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s ease}
+body.home .xcard:hover>img{transform:scale(1.04)}
+body.home .xcard::after{content:"";position:absolute;inset:auto 0 0 0;height:58%;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.84));pointer-events:none}
+body.home .xchip{position:absolute;top:16px;left:16px;z-index:2;margin:0;background:rgba(10,10,10,.68)}
+body.home .xcard-text{position:absolute;left:22px;right:22px;bottom:18px;z-index:2;display:block}
+body.home .xcard-title{display:block;font-size:27px;font-weight:800;letter-spacing:-.01em;color:#fff;line-height:1.15}
+body.home .xcard-sub{display:block;font-size:15.5px;color:#d9d9d9;margin-top:3px}
+
+/* Follow feature — the Daniel & Carmen photo as a full-width banner card */
+body.home .feature-photo{grid-column:1/-1}
+body.home .feature-art{height:380px}
+body.home .feature-art img{object-position:center 55%}
+
+@media(max-width:760px){
+  body.home .hero-art{aspect-ratio:1/1;margin-top:6px}
+  body.home .hero-art img{object-position:58% 36%}
+  body.home .xgrid{grid-template-columns:1fr}
+  body.home .xcard{aspect-ratio:762/540}
+  body.home .feature-art{height:225px}
+}
