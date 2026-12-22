@@ -36,3 +36,23 @@ footer{border-top:1px solid #333;color:#aaa}
 .note{border-left:2px solid var(--gold);padding:12px 18px;background:#17140e;margin:24px 0}
 .menu-price{font:700 28px Georgia,serif;color:var(--cream)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* PR 01 — editorial polish; no navigation or commerce changes. */
+body{background:radial-gradient(ellipse at 50% 0%,#211a0d 0,transparent 42rem),var(--bg)}
+header{padding-block:20px;gap:20px}
+nav a{font-size:.9rem;font-weight:650;padding:6px 0}
+.hero{position:relative;padding:clamp(28px,5vw,68px);box-shadow:0 24px 70px #0008}
+.hero .eyebrow{font-size:.78rem;margin-bottom:18px}
+.hero h1{font-size:clamp(40px,6.5vw,80px);margin-bottom:22px}
+.hero p{font-size:1.08rem;max-width:48ch}
+.hero img{aspect-ratio:4/5;height:auto;max-height:440px;object-position:center}
+section{padding-top:24px;border-top:1px solid #39332a;margin-block:56px}
+section h2{color:var(--cream);font-size:clamp(28px,4vw,38px)}
+.section-sub{margin-bottom:24px}
+.tile{background:linear-gradient(150deg,#241e13 0%,#141414 58%);box-shadow:0 8px 24px #0003;gap:4px}
+.tile h3{line-height:1.25}
+.tile .go a{text-decoration:underline;text-underline-offset:4px}
+.button:hover{background:var(--cream);color:#080808}
+.button.ghost:hover{background:#302716;color:var(--cream)}
+a:focus-visible{outline:2px solid var(--cream);outline-offset:4px;border-radius:4px}
+@media(max-width:760px){header,main,footer{padding-inline:16px}.hero{margin-bottom:36px}.hero img{aspect-ratio:4/3;max-height:320px}section{margin-block:36px}.tile{min-height:0;padding:20px}.button{margin-right:4px}}
