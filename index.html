@@ -18,6 +18,11 @@
 .studio-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .studio-links a{color:#ffd46c;text-decoration:none;border:1px solid #554526;border-radius:24px;padding:11px 17px;font-size:15px;font-weight:700}
 .studio a:is(:hover,:focus-visible){border-color:#ffc037;background:#251d0b}
+ .spot-video{min-width:0;overflow:hidden;border:1px solid #353537;border-radius:18px;background:#151517;color:#fff;padding:20px}
+ .spot-video h3{margin:0;font-size:30px;line-height:1.1}
+ .spot-video p{margin:8px 0 16px;white-space:normal;overflow-wrap:break-word}
+ .spot-video .frame{position:relative;aspect-ratio:9/16;max-width:340px;margin:0 auto;border-radius:16px;overflow:hidden;background:#111;border:1px solid rgba(212,160,23,.4)}
+ .spot-video .frame video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
 @media(max-width:760px){.studio-grid{grid-template-columns:1fr}.studio-grid a{display:grid;grid-template-columns:31% 1fr}.studio-grid img{height:100%;min-height:132px}.studio-grid span{padding:15px}.studio-links a{font-size:14px}}
 </style><style>
 .kin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,385px),1fr));gap:18px}
@@ -67,7 +72,7 @@
 </section>
 <section class="studio" aria-labelledby="spotlight">
 <h2 class="sect" id="spotlight">In the spotlight</h2>
-<div class="studio-grid"><article class="spot-video"><h3>I Wanna Thank Me 🏆</h3><p>The Golden Goose of Springfield thanks the one who never quit: himself.</p><video controls preload="metadata" src="videos/thank-me.mp4"></video></article>
+<div class="studio-grid"><article class="spot-video"><h3>I Wanna Thank Me 🏆</h3><p>The Golden Goose of Springfield thanks the one who never quit: himself.</p><div class="frame"><video controls preload="metadata" poster="images/thank-me-poster.jpg" src="videos/thank-me.mp4"></video></div></article>
 <a href="/music/navidad-con-sazon/"><img src="/assets/navidad-con-sazon.webp" loading="lazy" alt=""><span><small>Christmas album</small><strong>Navidad con Sazón</strong>Listen to 12 tracks →</span></a>
 <a href="/podcast/"><img src="/assets/mic.webp" loading="lazy" alt=""><span><small>All 14 episodes</small><strong>The Podcast</strong>Start with The Goose →</span></a>
 <a href="https://www.instagram.com/sweetbetrayalseries"><img src="/assets/series.webp" loading="lazy" alt=""><span><small>Daily drama</small><strong>Sweet Betrayal</strong>Team Rio or Team Bruno? →</span></a>
