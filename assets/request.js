@@ -9,7 +9,7 @@
   const note=[q.get('ride'),q.get('vibe')].filter(Boolean).join(' · ');
   if(note)form.elements.notes.value=note.slice(0,150);
  }
- const booked=Date.now()<Date.parse('2027-03-20T00:00:00-04:00');
+ const booked=['rides','tabletracks'].includes(service)&&Date.now()<Date.parse('2027-03-20T00:00:00-04:00');
  if(!booked)document.querySelectorAll('[data-season]').forEach(el=>el.textContent='Send your request and we’ll follow up about availability.');
  const date=form.querySelector('[type=date]');
  if(date)date.min=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -29,7 +29,9 @@
    const done=document.createElement('div');
    done.className='receipt';done.tabIndex=-1;done.setAttribute('role','status');
    const title=document.createElement('h3');title.textContent='Request received';
-   const text=document.createElement('p');text.textContent='Thank you for considering us. '+(booked?'Due to high demand, the Golden Goose is fully booked until spring 2027. ':'')+'We’ll follow up when we have availability. No booking or payment has been made.';
+   const text=document.createElement('p');text.textContent=service==='receptionist'?'We’ll contact you to set up your free trial. Your trial hasn’t started and no payment has been taken.':
+    service==='snacks'?'Thanks for asking about Next Up Snack Co. Ordering is coming soon. No order has been placed.':
+    (booked?'We’re fully booked until spring 2027. ':'')+'We’ll follow up about availability. No booking or payment has been made.';
    const ref=document.createElement('p');ref.textContent='Reference '+result.reference+(result.emailed?' · Check your email for a copy.':' · Please keep this reference. Email delivery is unconfirmed.');
    done.append(title,text,ref);form.replaceWith(done);done.focus();
   }catch{btn.disabled=false;msg.textContent='We couldn’t confirm receipt. Please retry or email inboxhandledai@gmail.com.'}
