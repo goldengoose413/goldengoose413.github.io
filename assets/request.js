@@ -6,7 +6,7 @@
  if(service==='rides'){
   const riders=Number(q.get('riders'));
   if([1,2].includes(riders))form.elements.riders.value=riders;
-  const note=[q.get('ride'),q.get('vibe')].filter(Boolean).join(' · ');
+  const note=[q.get('ride'),q.get('vibe'),q.get('appearance')==='1'?'Golden Goose Special Appearance (+$25 per ride)':null].filter(Boolean).join(' · ');
   if(note)form.elements.notes.value=note.slice(0,150);
  }
  const booked=['rides','tabletracks'].includes(service)&&Date.now()<Date.parse('2027-03-20T00:00:00-04:00');
