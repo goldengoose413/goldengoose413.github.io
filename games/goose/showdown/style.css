@@ -153,3 +153,8 @@ body.dual-picking .fighter.selected{outline:2px solid var(--gold);outline-offset
 body.dual-picking .fighter.oppick{outline:2px solid #e4574d;outline-offset:2px}
 .settings{grid-template-columns:repeat(3,1fr)}
 @media(max-width:700px){.settings{grid-template-columns:1fr 1fr}}
+
+/* Mobile combat polish: usable touch targets without a controller. */
+.touch button.held,.touch button:active{background:#e4ba66!important;color:#100e11!important;outline:2px solid #fff4cd;outline-offset:-2px}
+.touch button{touch-action:none;user-select:none;-webkit-user-select:none}
+@media(max-width:700px) and (orientation:portrait){.playing .arena-shell{position:fixed;inset:0;z-index:20;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}.playing .arena-top{padding:6px 8px;flex-wrap:wrap;gap:4px}.playing .arena-top button{padding:7px 9px}.playing .arena-shell>.touch{display:flex;flex-direction:column;gap:8px;padding:8px}.playing .move-pad,.playing .strike-pad{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.playing .move-pad button,.playing .strike-pad button{grid-column:auto;grid-row:auto;padding:4px;min-height:48px;font-size:12px;letter-spacing:0}.playing .strike-pad button{white-space:normal}.playing .arena-bottom{padding:6px 8px}}
