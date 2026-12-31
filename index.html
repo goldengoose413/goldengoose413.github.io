@@ -427,6 +427,10 @@
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
+      .brand-links a:has(.profile-name) { display:flex; flex-wrap:wrap; align-items:center; gap:0 6px; min-height:44px; max-width:100%; text-decoration:none; }
+    .profile-name { overflow-wrap:anywhere; font-size:14px; text-decoration:underline; text-underline-offset:3px; text-decoration-color:var(--line-strong); }
+    .brand-links a:hover .profile-name { text-decoration-color:currentColor; }
+    .hero-instagram { display:inline-flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:4px 8px; margin-top:12px; min-height:44px; font-size:15px; font-weight:700; color:var(--text); }
   </style>
 </head>
 <body>
@@ -461,6 +465,7 @@
           <a class="btn btn-ghost" href="#music">Listen to the Music</a>
           <a class="btn btn-ghost" href="#follow">Follow the Family</a>
         </div>
+        <a class="hero-instagram" href="https://www.instagram.com/danielscircusofficial/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9b2d3a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5"/></svg>Instagram <span>@danielscircusofficial</span></a>
       </div>
     </div>
   </header>
@@ -478,10 +483,10 @@
             <h3>Daniel's Circus of Horrors</h3>
             <p class="desc">Original songs and full albums — the family, turned into music.</p>
             <div class="brand-links">
-              <a href="https://www.facebook.com/danielscircusofficial/" target="_blank" rel="noopener noreferrer">Facebook</a>
-              <a href="https://www.instagram.com/danielscircusofficial/" target="_blank" rel="noopener noreferrer">Instagram</a>
-              <a href="https://www.tiktok.com/@danielscircus" target="_blank" rel="noopener noreferrer">TikTok</a>
-              <a href="https://www.youtube.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.facebook.com/danielscircusofficial/" target="_blank" rel="noopener noreferrer">Facebook <span class="profile-name">@danielscircusofficial</span></a>
+              <a href="https://www.instagram.com/danielscircusofficial/" target="_blank" rel="noopener noreferrer">Instagram <span class="profile-name">@danielscircusofficial</span></a>
+              <a href="https://www.tiktok.com/@danielscircus" target="_blank" rel="noopener noreferrer">TikTok <span class="profile-name">@danielscircus</span></a>
+              <a href="https://www.youtube.com/@danielscircusofhorrors" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@danielscircusofhorrors</span></a>
               <a href="https://open.spotify.com/artist/1mVDHU1XytNaCYYpl62gku" target="_blank" rel="noopener noreferrer">Spotify</a>
               <a href="#music">Albums</a>
             </div>
@@ -491,8 +496,8 @@
             <h3>Scan for a Smile</h3>
             <p class="desc">Short videos, made to make you smile.</p>
             <div class="brand-links">
-              <a href="https://www.tiktok.com/@scanforasmile" target="_blank" rel="noopener noreferrer">TikTok</a>
-              <a href="https://www.youtube.com/@ScanForASmile" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.tiktok.com/@scanforasmile" target="_blank" rel="noopener noreferrer">TikTok <span class="profile-name">@scanforasmile</span></a>
+              <a href="https://www.youtube.com/@ScanForASmile" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@ScanForASmile</span></a>
             </div>
           </article>
 
@@ -500,8 +505,8 @@
             <h3>Garcia Family Stories</h3>
             <p class="desc">Daniel and Noah, traveling the world together.</p>
             <div class="brand-links">
-              <a href="https://www.youtube.com/@GarciaFamilyStories" target="_blank" rel="noopener noreferrer">YouTube</a>
-              <a href="https://www.tiktok.com/@garciafamilystories" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.youtube.com/@GarciaFamilyStories" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@GarciaFamilyStories</span></a>
+              <a href="https://www.tiktok.com/@garciafamilystories" target="_blank" rel="noopener noreferrer">TikTok <span class="profile-name">@garciafamilystories</span></a>
             </div>
           </article>
 
@@ -517,8 +522,8 @@
             <h3>Golden Goose Clips</h3>
             <p class="desc">The best clips &amp; Shorts. New clips daily.</p>
             <div class="brand-links">
-              <a href="https://www.youtube.com/@GoldenGooseClips" target="_blank" rel="noopener noreferrer">YouTube</a>
-              <a href="https://www.tiktok.com/@golden.goose.clip" target="_blank" rel="noopener noreferrer">TikTok</a>
+              <a href="https://www.youtube.com/@GoldenGooseClips" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@GoldenGooseClips</span></a>
+              <a href="https://www.tiktok.com/@golden.goose.clip" target="_blank" rel="noopener noreferrer">TikTok <span class="profile-name">@golden.goose.clip</span></a>
             </div>
           </article>
 
@@ -526,7 +531,7 @@
             <h3>Golden Goose Kitchen</h3>
             <p class="desc">Cooking with the Goose.</p>
             <div class="brand-links">
-              <a href="https://www.youtube.com/@GoldenGooseKitchen" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.youtube.com/@GoldenGooseKitchen" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@GoldenGooseKitchen</span></a>
             </div>
           </article>
 
@@ -534,7 +539,7 @@
             <h3>Golden Goose Stories</h3>
             <p class="desc">Stories &amp; series.</p>
             <div class="brand-links">
-              <a href="https://www.youtube.com/@GoldenGooseStories413" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.youtube.com/@GoldenGooseStories413" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@GoldenGooseStories413</span></a>
             </div>
           </article>
 
@@ -542,7 +547,7 @@
             <h3>Golden Goose Nursery</h3>
             <p class="desc">Songs &amp; stories for little ones.</p>
             <div class="brand-links">
-              <a href="https://www.youtube.com/@GoldenGooseNursery" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.youtube.com/@GoldenGooseNursery" target="_blank" rel="noopener noreferrer">YouTube <span class="profile-name">@GoldenGooseNursery</span></a>
               <a href="https://goldengoose413.com/nursery/">Nursery rhymes</a>
             </div>
           </article>
